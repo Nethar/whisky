@@ -16,6 +16,7 @@ const COLOR_SCALE = { '-3': '#f4e4a6', '-2': '#eecb6c', '-1': '#e3aa3d', '0': '#
 const colorFor = c => c == null || isNaN(c) ? null : COLOR_SCALE[String(Math.max(-3, Math.min(3, Math.round(c))))];
 
 let D = null; // loaded data
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '1';
 
 async function load() {
   const get = n => fetch(`data/${n}.json`).then(r => r.json());
@@ -102,6 +103,10 @@ const routes = [
   [/^\/kvizy\/(\w+)$/, m => quizGame(m[1])],
   [/^\/mapa$/, mapView],
   [/^\/hledat\/(.*)$/, m => searchView(decodeURIComponent(m[1]))],
+  [/^\/akce$/, akceHome],
+  [/^\/akce\/hradec$/, hkView],
+  [/^\/akce\/hradec\/(\d+)$/, m => hkEvent(+m[1])],
+  [/^\/akce\/bratrstvo$/, brView],
 ];
 let cleanup = null;
 async function route() {
@@ -1013,6 +1018,245 @@ function quoteNet(el, edges) {
   const svg = $('svg', el);
   svg.addEventListener('mouseover', e => { const g = e.target.closest('.qn'); if (!g) return; const id = g.dataset.id; svg.classList.add('focus'); $$('line', svg).forEach(l => l.classList.toggle('on', l.dataset.a === id || l.dataset.b === id)); });
   svg.addEventListener('mouseleave', () => { svg.classList.remove('focus'); });
+}
+
+// ---------- Soukromé akce (Hradecké degustace, Bratrstvo rašeliny) ----------
+let AK = null;
+const loadAkce = async () => AK ||= await fetch('data/akce.json?v=' + ASSET_V).then(r => r.json());
+const ROMAN_N = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+const akUser = name => D.users.find(u => u.name.toLowerCase() === String(name || '').toLowerCase());
+const akWho = name => { if (!name) return ''; const u = akUser(name); return u ? `<a href="#/u/${encodeURIComponent(u.id)}">${esc(name)}</a>` : esc(name); };
+const akBottle = (name, topic) => topic && D.T[topic] ? `<a href="#/lahev/${topic}" data-tip="Lahev v archivu fóra · ${plural(D.byTopic[topic]?.length || 0, 'recenze', 'recenze', 'recenzí')}">${esc(name)}</a>` : esc(name);
+const akWB = wb => wb ? `<a class="pill" href="https://www.whiskybase.com/whiskies/whisky/${wb}" target="_blank" rel="noopener">WhiskyBase</a>` : '';
+const akImg = (src, alt, cls = '') => `<img class="${cls}" src="img/akce/${src}" alt="${esc(alt)}" loading="lazy" data-zoom="img/akce/${src}">`;
+const akDate = s => s.replace(/\b0(\d)\./g, '$1.');
+const akYear = s => (s.match(/(\d{4})/) || [])[1];
+
+function akLightbox() {
+  const h = e => {
+    const im = e.target.closest('[data-zoom]');
+    if (!im) return;
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.innerHTML = `<img src="${im.dataset.zoom}" alt="${esc(im.alt)}"><p>${esc(im.alt)}</p>`;
+    box.addEventListener('click', () => box.remove());
+    document.addEventListener('keydown', function k(ev) { if (ev.key === 'Escape') { box.remove(); document.removeEventListener('keydown', k); } });
+    document.body.appendChild(box);
+  };
+  app.addEventListener('click', h);
+  return () => app.removeEventListener('click', h);
+}
+function akVideo(id, title) {
+  return `<button class="yt" data-yt="${esc(id)}" style="background-image:url(https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg)" aria-label="Přehrát video ${esc(title)}"><span>▶</span><em>${esc(title)}</em></button>`;
+}
+function akVideoClicks() {
+  const h = e => {
+    const b = e.target.closest('[data-yt]');
+    if (!b) return;
+    b.outerHTML = `<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>`;
+  };
+  app.addEventListener('click', h);
+  return () => app.removeEventListener('click', h);
+}
+function akCleanups(...fns) { cleanup = () => fns.forEach(f => f()); }
+
+// winners of a results table (rank sums: lower = better)
+function akWinner(t) {
+  if (!t.total || t.unit) return null;
+  const min = Math.min(...t.total.filter(x => x != null));
+  return t.cols.filter((_, i) => t.total[i] === min);
+}
+
+// which pair does a results column belong to (columns use short names)
+function akColPair(col, pairs) {
+  const k = w => norm(w).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(x => x.length >= 4).map(x => x.slice(0, 5));
+  const c = k(col);
+  return pairs.find(p => k(p.whisky).some(t => c.includes(t)));
+}
+function akBrought(evs) {
+  const res = [];
+  for (const e of evs) {
+    const t = e.tables.find(t => /whisky/i.test(t.name) && t.total);
+    if (!t) continue;
+    const sorted = [...t.total].sort((a, b) => a - b), n = t.total.length;
+    t.cols.forEach((c, i) => {
+      const p = akColPair(c, e.pairs);
+      if (!p || !p.who) return;
+      const rank = sorted.indexOf(t.total[i]);
+      res.push({ who: p.who, whisky: p.whisky, topic: p.topic, n: e.n, place: rank + 1, of: n, score: 1 - rank / Math.max(1, n - 1) });
+    });
+  }
+  return res;
+}
+
+async function akceHome() {
+  await loadAkce();
+  const hk = AK.hk.events.filter(e => !e.future), br = AK.br.events;
+  const hkB = hk.reduce((a, e) => a + e.pairs.length, 0), brB = br.reduce((a, e) => a + e.bottles.length, 0);
+  app.innerHTML = `<div class="kicker">Mimo fórum</div><h1>Soukromé akce</h1>
+  <p class="lead muted" style="max-width:62ch">Fórum nebyly jen recenze. Pár party se pravidelně scházelo u jednoho stolu, ochutnávalo, bodovalo a pak o tom psalo. Tyhle dvě akce měly i vlastní webové stránky, které tu žijí dál v novém kabátě.</p>
+  <div class="ak-doors">
+    <a class="ak-door" href="#/akce/hradec" style="--bg:url(../img/akce/hk/hruska.jpg)">
+      <div class="ak-door-img">${akImg('hk/hruska.jpg', 'Hruška dušená v čaji a bílém víně s GlenDronach 14 yo Sauternes')}</div>
+      <div class="ak-door-body"><div class="kicker">Párování whisky s jídlem</div><h2>Hradecké degustace</h2>
+      <p class="muted">${hk.length} večerů v Hradci Králové (${akYear(hk[0].date)}–${akYear(hk[hk.length - 1].date)}), ${hkB} lahví, ke každé chod od kuchaře. Všechno se bodovalo: whisky, jídlo i kombinace.</p><span class="btn-like">Prostřít ke stolu →</span></div>
+    </a>
+    <a class="ak-door" href="#/akce/bratrstvo">
+      <div class="ak-door-img ak-logo">${akImg('br/logo.png', 'Logo Bratrstva rašeliny')}</div>
+      <div class="ak-door-body"><div class="kicker">Runářov · Česká Lípa · Hradec</div><h2>Bratrstvo rašeliny</h2>
+      <p class="muted">${br.length} oficiálních degustací (${akYear(br[0].date)}–${akYear(br[br.length - 1].date)}), ${brB} lahví, které nikdo z nás předtím neochutnal. Tři ředitelé, vzácní hosté a hodně kouře.</p><span class="btn-like">Vstoupit do chatičky →</span></div>
+    </a>
+  </div>`;
+}
+
+async function hkView() {
+  await loadAkce();
+  const evs = AK.hk.events.filter(e => !e.future);
+  const pairs = evs.flatMap(e => e.pairs.map(p => ({ ...p, n: e.n })));
+  const people = AK.hk.people;
+  const brought = {};
+  for (const p of pairs) if (p.who) brought[p.who] = (brought[p.who] || 0) + 1;
+  const attend = {};
+  for (const e of evs) for (const t of e.tables.slice(0, 1)) for (const r of t.rows) attend[r.who] = (attend[r.who] || 0) + 1;
+  // hall of fame: winning whisky / dish / combo per evening
+  const fame = evs.map(e => {
+    const w = {};
+    for (const t of e.tables) {
+      const k = /jídlo/i.test(t.name) ? 'food' : /kombin/i.test(t.name) ? 'combo' : /whisky/i.test(t.name) ? 'whisky' : null;
+      if (k) w[k] = akWinner(t);
+    }
+    return { e, w };
+  }).filter(x => Object.keys(x.w).length);
+  const courses = pairs.filter(p => p.food && !/^\(/.test(p.food)).length;
+  const brRes = akBrought(evs);
+  app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › Hradecké degustace</p>
+  <section class="hero ak-hero">
+    <div>
+      <div class="kicker">Párování whisky s jídlem · Hradec Králové</div>
+      <h1>Hradecké degustace</h1>
+      <p class="lead">Od září 2014 jsme se pravidelně scházeli nad sklenkami a talíři. Každý přinesl lahev, kuchař k ní uvařil chod a pak se bodovalo, co se k čemu hodilo. Restaurace Locus, salamova kuchyně, letní kino Širák, mrazivý Šrámkův statek i italská večeře „al Castello della Regina“.</p>
+    </div>
+    <div class="counters">
+      <div class="counter"><b data-count="${evs.length}">0</b><span>degustací</span></div>
+      <div class="counter"><b data-count="${pairs.length}">0</b><span>lahví</span></div>
+      <div class="counter"><b data-count="${courses}">0</b><span>chodů</span></div>
+      <div class="counter"><b data-count="${Object.keys(brought).length}">0</b><span>dárců lahví</span></div>
+    </div>
+  </section>
+  <h2>Večer po večeru</h2>
+  <div class="ak-timeline">${evs.map(e => {
+    const img = e.pairs.find(p => p.img)?.img;
+    return `<a class="ak-tl" href="#/akce/hradec/${e.n}">${img ? akImg('hk/' + img, e.title) : '<div class="ak-noimg">🍽️</div>'}<b>${e.n}.</b><span>${esc(akDate(e.date))}</span><small>${plural(e.pairs.length, 'lahev', 'lahve', 'lahví')}</small></a>`;
+  }).join('')}${AK.hk.events.filter(e => e.future).map(e => `<div class="ak-tl ak-secret">${akImg('hk/' + e.group, 'Tajemství')}<b>${e.n}.</b><span>${esc(e.text.join(' '))}</span><small>XX. XX. 20XX</small></div>`).join('')}</div>
+  <h2>Síň slávy</h2>
+  <div class="panel"><p class="muted">Vítěz každého večera podle součtu pořadí všech účastníků (nejnižší součet vyhrává). Ne každý večer se bodovaly všechny tři kategorie.</p>
+  <div class="scroll-x"><table class="data ak-fame"><thead><tr><th>Večer</th><th>🥃 Whisky</th><th>🍽️ Jídlo</th><th>💞 Kombinace</th></tr></thead><tbody>
+  ${fame.map(({ e, w }) => `<tr><td><a href="#/akce/hradec/${e.n}">${e.n}. · ${esc(akYear(e.date))}</a></td><td>${(w.whisky || []).map(esc).join(', ')}</td><td>${(w.food || []).map(esc).join(', ')}</td><td>${(w.combo || []).map(esc).join(', ')}</td></tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="grid2">
+    <div class="panel"><h3>Kdo přinesl kolik lahví</h3>${Object.entries(brought).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(brought)) * 100}%"></i><b>${n}</b></div>`).join('')}</div>
+    <div class="panel"><h3>Kdo u toho byl nejčastěji</h3><p class="muted">Počítáno z bodovacích tabulek (ty máme pro ${evs.filter(e => e.tables.length).length} večerů).</p>${Object.entries(attend).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(attend)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
+  </div>
+  <div class="panel"><h3>Čí lahev chutnala nejvíc</h3><p class="muted">Průměrné umístění whisky, kterou kdo přinesl, v bodování whisky daného večera (100 % = vždycky vyhrála, 0 % = vždycky poslední). Jen pro večery, kdy se whisky bodovaly.</p>
+  ${(() => { const by = {}; for (const r of brRes) (by[r.who] ||= []).push(r); return Object.entries(by).map(([w, rs]) => [w, rs, rs.reduce((a, r) => a + r.score, 0) / rs.length]).sort((a, b) => b[2] - a[2]).map(([w, rs, sc]) => `<div class="ak-bar ak-bar-wide"><span>${akWho(w)}</span><i style="width:${Math.max(3, sc * 100).toFixed(0)}%" data-tip="${rs.map(r => `${r.n}. degustace: <b>${esc(r.whisky)}</b> – ${r.place}. z ${r.of}`).join('<br>')}"></i><b>${Math.round(sc * 100)} %</b></div>`).join(''); })()}
+  <p class="dim">Najeď na pruh a uvidíš jednotlivé lahve.</p></div>
+  <h2>Účastníci</h2><p class="muted">${esc(AK.hk.peopleIntro)}</p>
+  <div class="cards ak-people">${people.map(p => `<div class="card"><img class="ak-portrait" src="img/akce/hk/p_${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><h3>${akWho(p.name)}</h3><p class="muted">${esc(p.bio)}</p><div class="meta">${brought[p.name] ? plural(brought[p.name], 'lahev', 'lahve', 'lahví') + ' na stole' : ''}</div></div>`).join('')}</div>
+  <h2>Všechny lahve a chody</h2>
+  <div class="panel"><div class="scroll-x"><table class="data"><thead><tr><th>#</th><th>Whisky</th><th>Chod</th><th>Přinesl(a)</th></tr></thead><tbody>
+  ${pairs.map(p => `<tr><td><a href="#/akce/hradec/${p.n}">${p.n}.</a></td><td>${akBottle(p.whisky, p.topic)}${p.bonus ? ' <span class="pill">bonus</span>' : ''}</td><td>${esc(p.food || '')}</td><td>${akWho(p.who)}</td></tr>`).join('')}
+  </tbody></table></div></div>`;
+  animateCounters(app);
+  akCleanups(akLightbox());
+}
+
+// rank table rendered as a heat grid (1 = best) + total bar per column
+function akRankTable(t) {
+  if (t.unit) { // the frosty evening: how cold everyone felt
+    const max = Math.max(...t.rows.map(r => r.v[0]));
+    return `<div class="panel"><h3>❄️ Výsledky: zima</h3><p class="muted">Na mrazivé degustaci se místo jídla bodovalo, jak moc byla zima. Kolik stupňů kdo odhadl?</p>
+      <div class="ak-thermo">${t.rows.map(r => `<div><i style="height:${(r.v[0] / max * 100).toFixed(0)}%"></i><b>${String(r.v[0]).replace('.', ',')} °C</b><span>${akWho(r.who)}</span></div>`).join('')}</div>
+      <p class="muted">Průměr: <b>${String(t.total[0]).replace('.', ',')} °C</b></p></div>`;
+  }
+  const n = t.cols.length, win = akWinner(t) || [];
+  const tmax = Math.max(...t.total), tmin = Math.min(...t.total);
+  const cell = v => { if (v == null) return '<td></td>'; const k = (v - 1) / Math.max(1, n - 1); return `<td class="num" style="background:color-mix(in oklab, var(--amber) ${Math.round((1 - k) * 70)}%, var(--surface-2))">${String(v).replace('.', ',')}</td>`; };
+  return `<div class="panel"><h3>${esc(t.name)}</h3><p class="muted">Pořadí od každého účastníka (1 = nejlepší). Vítězí nejnižší součet.</p>
+  <div class="scroll-x"><table class="data ak-rank"><thead><tr><th></th>${t.cols.map((c, i) => `<th class="num ${win.includes(c) ? 'win' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>
+  ${t.rows.map(r => `<tr><td>${akWho(r.who)}</td>${r.v.map(cell).join('')}</tr>`).join('')}
+  <tr class="tot"><td>Součet</td>${t.total.map(v => `<td class="num">${String(v).replace('.', ',')}</td>`).join('')}</tr>
+  ${t.order ? `<tr class="tot"><td>Pořadí</td>${t.order.map((o, i) => `<td class="num">${win.includes(t.cols[i]) ? '🏆 ' : ''}${esc(o)}</td>`).join('')}</tr>` : ''}
+  </tbody></table></div>
+  <div class="ak-totals">${t.cols.map((c, i) => ({ c, v: t.total[i] })).sort((a, b) => a.v - b.v).map(({ c, v }) => `<div><span>${esc(c)}</span><i style="width:${(8 + (tmax - v) / Math.max(1, tmax - tmin) * 92).toFixed(0)}%"></i><b>${String(v).replace('.', ',')}</b></div>`).join('')}</div>
+  <details class="table-view"><summary>Jak číst graf</summary>Čím delší pruh, tím lépe se položka umístila (nižší součet pořadí).</details></div>`;
+}
+
+async function hkEvent(n) {
+  await loadAkce();
+  const evs = AK.hk.events, e = evs.find(x => x.n === n);
+  if (!e) { app.innerHTML = '<h1>Tahle degustace se nekonala</h1><p><a href="#/akce/hradec">Zpět na Hradecké degustace</a></p>'; return; }
+  const prev = evs.find(x => x.n === n - 1), next = evs.find(x => x.n === n + 1 && !x.future);
+  const nav = `<div class="ak-nav">${prev ? `<a href="#/akce/hradec/${prev.n}">← ${prev.n}. degustace</a>` : '<span></span>'}<a href="#/akce/hradec">Všechny degustace</a>${next ? `<a href="#/akce/hradec/${next.n}">${next.n}. degustace →</a>` : '<span></span>'}</div>`;
+  const courses = e.pairs.filter(p => p.food || p.img);
+  const extra = e.pairs.filter(p => !p.food && !p.img);
+  app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › <a href="#/akce/hradec">Hradecké degustace</a> › ${n}.</p>
+  ${e.group ? `<div class="ak-cover">${akImg('hk/' + e.group, e.title)}<div><div class="kicker">${esc(akDate(e.date))}</div><h1>${esc(e.title)}</h1></div></div>` : `<div class="kicker">${esc(akDate(e.date))}</div><h1>${esc(e.title)}</h1>`}
+  <div class="ak-text">${e.text.map(t => `<p>${esc(t).replaceAll(' · ', '<br>')}</p>`).join('')}</div>
+  ${courses.length ? `<h2>Menu</h2><ol class="ak-menu">${courses.map((p, i) => `<li class="ak-course">
+    <div class="ak-course-img">${p.img ? akImg('hk/' + p.img, `${p.food || ''} · ${p.whisky}`) : ''}${p.imgW ? akImg('hk/' + p.imgW, p.whisky, 'ak-w') : ''}</div>
+    <div><div class="kicker">${i + 1}. chod</div>${p.food ? `<h3>${esc(p.food)}</h3>` : ''}${p.foodOrig && p.foodOrig !== p.food ? `<p class="dim"><i>${esc(p.foodOrig)}</i></p>` : ''}
+    <p class="ak-dram">🥃 ${akBottle(p.whisky, p.topic)} ${akWB(p.wb)}${p.link ? ` <a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener">odkaz</a>` : ''}</p>
+    ${p.who ? `<p class="meta">přinesl(a) ${akWho(p.who)}</p>` : ''}</div></li>`).join('')}</ol>` : ''}
+  ${extra.length ? `<h2>${courses.length ? 'Navíc na stole' : 'Degustované lahve'}</h2><div class="panel">${extra.map(p => `<p class="ak-dram">🥃 ${akBottle(p.whisky, p.topic)} ${akWB(p.wb)}${p.bonus ? ' <span class="pill">bonusová lahev</span>' : ''}${p.who ? ` <span class="meta">· ${akWho(p.who)}</span>` : ''}</p>`).join('')}</div>` : ''}
+  ${e.recipes.length ? `<h2>Recepty</h2><p class="muted">Salam15 uvařil a nafotit zapomněl, tak aspoň recepty, ať si to můžete zkusit doma.</p><div class="grid2 ak-recipes">${e.recipes.map(r => `<div class="panel"><h3>${esc(r.title)}</h3><ul>${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p>${esc(r.steps)}</p></div>`).join('')}</div>` : ''}
+  ${e.tables.length ? `<h2>Bodování</h2>${e.tables.map(akRankTable).join('')}` : ''}
+  ${e.photos.length || e.videos ? `<h2>Fotky a videa</h2><div class="ak-gallery">${e.photos.map(p => akImg('hk/' + p, e.title)).join('')}${(e.videos || []).map(v => akVideo(v, e.title)).join('')}</div>` : ''}
+  ${nav}`;
+  akCleanups(akLightbox(), akVideoClicks());
+}
+
+async function brView() {
+  await loadAkce();
+  const { events, about } = AK.br;
+  const all = events.flatMap(e => e.bottles.map(b => ({ ...b, n: e.n })));
+  const by = {};
+  for (const b of all) if (b.who) by[b.who] = (by[b.who] || 0) + 1;
+  const places = {};
+  for (const e of events) places[e.place] = (places[e.place] || 0) + 1;
+  const guests = events.flatMap(e => e.notes.filter(x => /^Host/.test(x)).flatMap(x => x.replace(/^Host[ée]?:\s*/, '').split(/,\s*| a /)));
+  app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › Bratrstvo rašeliny</p>
+  <section class="hero ak-hero">
+    <div>
+      <div class="kicker">${about.claim.map(esc).join(' · ')}</div>
+      <h1>Bratrstvo rašeliny</h1>
+      <p class="lead">${esc(about.motto)}</p>
+      <div class="ak-pillars">${about.pillars.map(([h, t]) => `<div><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+    </div>
+    <div class="ak-brlogo">${akImg('br/logo.png', 'Bratrstvo rašeliny')}</div>
+  </section>
+  <div class="counters" style="grid-template-columns:repeat(3,1fr)">
+    <div class="counter"><b data-count="${events.length}">0</b><span>oficiálních degustací</span></div>
+    <div class="counter"><b data-count="${all.length}">0</b><span>lahví whisky</span></div>
+    <div class="counter"><b data-count="${guests.length}">0</b><span>exkluzivních hostů</span></div>
+  </div>
+  <div class="grid3 ak-facts">${about.facts.map(([h, t]) => `<div class="panel"><h3>${esc(h)}</h3><p class="muted">${esc(t)}</p></div>`).join('')}</div>
+  <h2>Ředitelé</h2><p class="muted">${esc(about.teamIntro)}</p>
+  <div class="cards">${about.team.map(([n, r, full, img, t]) => `<div class="card"><img class="ak-portrait" src="img/akce/br/t_${esc(img)}" alt="${esc(full)}" loading="lazy"><div class="kicker">${esc(r)}</div><h3>${akWho(n)}</h3><div class="meta">${esc(full)}</div><p class="muted">${esc(t)}</p><div class="meta">${by[n] ? plural(by[n], 'přinesená lahev', 'přinesené lahve', 'přinesených lahví') : ''}</div></div>`).join('')}</div>
+  <h2>Oddegustované lahve</h2>
+  ${events.map(e => `<section class="ak-br-ev panel" id="br${e.n}">
+    <div class="ak-br-head"><div><div class="kicker">${esc(e.place)} · ${esc(akDate(e.date))}</div><h3>${ROMAN_N[e.n]}. degustace</h3>${e.notes.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
+    ${e.video ? `<div class="ak-br-video">${akVideo(e.video, ROMAN_N[e.n] + '. degustace')}</div>` : ''}</div>
+    ${e.photos?.length ? `<div class="ak-strip">${e.photos.map(p => akImg('br/' + p, ROMAN_N[e.n] + '. degustace · ' + e.place)).join('')}</div>` : ''}
+    <div class="ak-shelf">${e.bottles.map(b => `<div class="ak-bt">${akImg('br/' + b.img, b.name)}<div>${akBottle(b.name, b.topic)}</div>${b.who ? `<small>${akWho(b.who)}</small>` : ''}${b.wb ? `<small>${akWB(b.wb)}</small>` : ''}</div>`).join('')}</div>
+  </section>`).join('')}
+  <div class="grid2">
+    <div class="panel"><h3>Kdo kolik lahví přinesl</h3>${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(by)) * 100}%"></i><b>${n}</b></div>`).join('')}<p class="dim">U X. degustace nevíme, kdo co přinesl.</p></div>
+    <div class="panel"><h3>Kde se degustovalo</h3>${Object.entries(places).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<div class="ak-bar"><span>${esc(p)}</span><i style="width:${n / Math.max(...Object.values(places)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
+  </div>
+  <h2>Co o nás říkají kolegové</h2>
+  <div class="grid2 ak-quotes">${about.quotes.map(q => `<blockquote class="panel">„${esc(q)}“<footer class="dim">člen fóra, který si nepřál být jmenován</footer></blockquote>`).join('')}</div>`;
+  animateCounters(app);
+  akCleanups(akLightbox(), akVideoClicks());
 }
 
 // ---------- boot ----------

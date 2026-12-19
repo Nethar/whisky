@@ -1,0 +1,3513 @@
+{
+ "hk": {
+  "events": [
+   {
+    "n": 1,
+    "title": "1. hradecká degustace",
+    "date": "22. 9. 2014",
+    "text": [
+     "První hradecká degustace se odehrála v září 2014. Oproti klasickým whisky degustacím se jednalo o pilotní díl projektu kladoucího si za cíl párovat vynikající whisky s vynikajícím jídlem.",
+     "Hradec už delší dobu toužil po setkávání se lidí z blízkého okolí nad sklenkami whisky, díky salámovým známostem se mohla akce odehrát ve v té době teprve vznikající restauraci Locus."
+    ],
+    "pairs": [
+     {
+      "whisky": "Bowmore Mariner",
+      "food": "Kuřecí játra na majoránce s bagetou",
+      "who": "Nethar",
+      "wb": 3276,
+      "img": "degu1_1.jpg",
+      "topic": 626
+     },
+     {
+      "whisky": "James E. Pepper 1776 Straight Rye",
+      "food": "Grilovaná žebra s pečenými brambůrky",
+      "who": "josé",
+      "wb": 38554,
+      "img": "degu1_2.jpg",
+      "topic": 1464
+     },
+     {
+      "whisky": "Dalmore 15 yo",
+      "food": "Jelení ragú se špekovým knedlíkem",
+      "who": "Jerry1",
+      "wb": 34644,
+      "img": "degu1_3.jpg",
+      "topic": 314
+     },
+     {
+      "whisky": "Balmenach 10 yo Duncan Taylor NC2",
+      "food": "Filátko ze pstruha s vanilkovou kaší",
+      "who": "salam15",
+      "wb": 25617,
+      "img": "degu1_4.jpg",
+      "topic": 1473
+     },
+     {
+      "whisky": "GlenDronach 14 yo Sauternes Finish",
+      "food": "Hruška dušená v čaji a bílém víně",
+      "who": "zombice",
+      "wb": 17050,
+      "img": "degu1_5.jpg",
+      "topic": 343
+     }
+    ],
+    "tables": [],
+    "photos": [
+     "teaser01.jpg",
+     "degu01_photo1.jpg"
+    ],
+    "recipes": [],
+    "group": "degu1people.jpg"
+   },
+   {
+    "n": 2,
+    "title": "2. hradecká degustace",
+    "date": "16. 2. 2015",
+    "text": [
+     "První setkání bylo velmi příjemné a inspirující, takže jsme se bez dlouhého rozmýšlení dohodli, že akce nesmí být zapomenuta a měla by se opakovat pravidelně.",
+     "Oproti původnímu plánu na sraz whisky milovníků pouze z blízkého okolí Hradce Králové se jí účastní naši přátelé z celé republiky."
+    ],
+    "pairs": [
+     {
+      "whisky": "Bunnahabhain Eirigh Na Greine",
+      "food": "Panenka plněná fáší ze sušených švestek a červeného vína s citrusovou marmeládou podávaná s rozpečenou bagetkou",
+      "who": "Jerry1",
+      "wb": 56836,
+      "img": "degu2_1.jpg",
+      "topic": 1609
+     },
+     {
+      "whisky": "Port Charlotte An Turas Mor",
+      "food": "Pošírovaný losos na zeleném čaji podávaný se salátkem s vlašskými ořechy",
+      "who": "Nethar",
+      "wb": 17677,
+      "img": "degu2_2.jpg",
+      "topic": 309
+     },
+     {
+      "whisky": "Nikka Pure Malt Black",
+      "food": "Zapečené králičí ragú s omáčkou Supreme z hlívy ústřičné",
+      "who": "josé",
+      "wb": 55973,
+      "img": "degu2_3.jpg",
+      "topic": 281
+     },
+     {
+      "whisky": "Longrow 1994",
+      "food": "Filírovaný filet z mořského vlka podávaný s pečenou bramborou na másle",
+      "who": "salam15",
+      "wb": 688,
+      "img": "degu2_4.jpg",
+      "topic": 1611
+     },
+     {
+      "whisky": "Glen Grant 16 yo",
+      "food": "Sněhové noky s vanilkovou omáčkou",
+      "who": "Botana",
+      "wb": 17493,
+      "img": "degu2_5.jpg",
+      "topic": 1610
+     }
+    ],
+    "tables": [],
+    "photos": [
+     "teaser02.jpg",
+     "degu02_photo1.jpg",
+     "degu02_photo4.jpg",
+     "degu02_photo3.jpg",
+     "degu02_photo2.jpg"
+    ],
+    "recipes": [],
+    "group": "degu2people.jpg"
+   },
+   {
+    "n": 3,
+    "title": "3. hradecká degustace",
+    "date": "7. 9. 2015",
+    "text": [
+     "Na třetí degustaci jsme se sešli v plné šestici - salam15, Botana, Jerry1, zombice, josé a Nethar (zleva doprava) - a to nejprve na rozehřátí v Pivovarské bráně.",
+     "Šest účastníků znamenalo více o jeden chod a jeden vzorek whisky než na předchozích degustacích, ale ani to naše odhodlání neotupilo. Naopak, vlilo to radost do našich srdcí!"
+    ],
+    "pairs": [
+     {
+      "whisky": "Glenkinchie 1990 DE",
+      "food": "Grilovaný váleček z panenky v ořechovém mantlu s višňovou omáčkou a pečenou bramborou na másle s bylinkami",
+      "who": "zombice",
+      "wb": 13765,
+      "img": "degu3_1.jpg",
+      "topic": 1799
+     },
+     {
+      "whisky": "Talisker 2001 DE",
+      "food": "Pečené kachní prsíčko na brusinkách s čokoládovou omáčkou a vanilkovou kaší",
+      "who": "Nethar",
+      "wb": 36535,
+      "img": "degu3_2.jpg",
+      "topic": 1500
+     },
+     {
+      "whisky": "Tomatin 18 yo",
+      "food": "Konfitovaná hovězí oháňka se švestkovým pyré, mandlovou kroketou a mátovou omáčkou",
+      "who": "Botana",
+      "wb": 11380,
+      "img": "degu3_3.jpg",
+      "topic": 1251
+     },
+     {
+      "whisky": "Double Barrel Mortlach Laphroaig DL",
+      "food": "Špalíček uzeného lososa obalený v černém a bílém sezamovém semínku podávaný s pyré z červené řepy",
+      "who": "josé",
+      "wb": 28741,
+      "img": "degu3_4.jpg",
+      "topic": 1807
+     },
+     {
+      "whisky": "Oban 1997 DE",
+      "food": "Pečené stehýnko z bažanta s mandlovo-arašídovou nádivkou, podávané s hříbkovou raviolou",
+      "who": "salam15",
+      "wb": 36853,
+      "img": "degu3_5.jpg",
+      "topic": 1798
+     },
+     {
+      "whisky": "Clynelish 1992 DE",
+      "food": "Banánový mousse s hruškovým pyré, meruňkovým sorbetem a čokoládovou hlínou",
+      "who": "Jerry1",
+      "wb": 3440,
+      "img": "degu3_6.jpg",
+      "topic": 1676
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Glenkinchie",
+       "Talisker",
+       "Tomatin",
+       "Double Barrel",
+       "Oban",
+       "Clynelish"
+      ],
+      "rows": [
+       {
+        "who": "salam15",
+        "v": [
+         6.0,
+         1.0,
+         5.0,
+         4.0,
+         3.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Botana",
+        "v": [
+         5.0,
+         1.0,
+         3.0,
+         6.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         4.0,
+         1.0,
+         6.0,
+         2.0,
+         3.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         6.0,
+         3.0,
+         4.0,
+         2.0,
+         1.0,
+         5.0
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         6.0,
+         1.0,
+         5.0,
+         3.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         6.0,
+         1.0,
+         3.0,
+         2.0,
+         5.0,
+         4.0
+        ]
+       }
+      ],
+      "total": [
+       33.0,
+       8.0,
+       26.0,
+       19.0,
+       20.0,
+       20.0
+      ],
+      "order": [
+       "6.",
+       "1.",
+       "5.",
+       "2.",
+       "3. - 4.",
+       "3. - 4."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "Panenka",
+       "Kachna",
+       "Oháňka",
+       "Losos",
+       "Bažant",
+       "Mousse"
+      ],
+      "rows": [
+       {
+        "who": "salam15",
+        "v": [
+         2.5,
+         1.0,
+         2.5,
+         4.0,
+         5.0,
+         6.0
+        ]
+       },
+       {
+        "who": "Botana",
+        "v": [
+         4.0,
+         1.0,
+         3.0,
+         2.0,
+         5.0,
+         6.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         5.0,
+         1.0,
+         3.0,
+         6.0,
+         2.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         2.5,
+         2.5,
+         4.0,
+         1.0,
+         6.0,
+         5.0
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         1.5,
+         3.5,
+         5.0,
+         1.5,
+         3.5,
+         6.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         5.0,
+         3.0,
+         1.0,
+         2.0,
+         4.0,
+         6.0
+        ]
+       }
+      ],
+      "total": [
+       20.5,
+       12.0,
+       18.5,
+       16.5,
+       25.5,
+       33.0
+      ],
+      "order": [
+       "4.",
+       "1.",
+       "3.",
+       "2.",
+       "5.",
+       "6."
+      ]
+     }
+    ],
+    "photos": [
+     "teaser03.jpg",
+     "degu03_photo1.jpg",
+     "degu03_photo2.jpg",
+     "degu03_photo3.jpg",
+     "degu03_photo4.jpg",
+     "degu03_photo5.jpg"
+    ],
+    "recipes": [],
+    "group": "degu3people.jpg"
+   },
+   {
+    "n": 4,
+    "title": "4. hradecká degustace",
+    "date": "8. 2. 2016",
+    "text": [
+     "V únoru 2016 jsme absolvovali už čtvrtou hradeckou degustaci. Sestava byla tentokrát (zleva) Karel, josé, salam15, Jerry1, Botana a Nethar.",
+     "Bohužel restaurace Locus prozatím skončila, nicméně salam nás ochotně uvítal u sebe doma. Kuchař Honza nezaváhal a uvařil nám stejně skvěle jako jindy i v těchto nových podmínkách. · Jak je vidět na úvodní fotografii, nevynechali jsme procházku na tradiční \"roztančení\" do Pivovarské brány."
+    ],
+    "pairs": [
+     {
+      "whisky": "Arran Port Cask Finish",
+      "food": "Kachní játra s višňovým želé podávaná s křehkým salátkem z mungo klíčků s mangem",
+      "who": "Botana",
+      "wb": 66261,
+      "img": "degu4_1.jpg",
+      "topic": 1347
+     },
+     {
+      "whisky": "Caol Ila Natural Cask Strength",
+      "food": "Tartar z uzeného lososa s lupínkem z tramezzina a čerstvou sakurou",
+      "who": "Jerry1",
+      "wb": 4275,
+      "img": "degu4_2.jpg",
+      "topic": 994
+     },
+     {
+      "whisky": "Aberlour A'bunadh batch #45",
+      "food": "Dančí ragú se zázvorem a bramborovými nudlemi ovoněnými tyrolským špekem",
+      "who": "Nethar",
+      "wb": 40888,
+      "img": "degu4_3.jpg",
+      "topic": 1253
+     },
+     {
+      "whisky": "Bruichladdich Bere Barley",
+      "food": "Hovězí roštěná marinovaná v limetě a třtinovém cukru s fenyklem a celerovým pyré",
+      "who": "Karel",
+      "wb": 43974,
+      "img": "degu4_4.jpg",
+      "topic": 2041
+     },
+     {
+      "whisky": "Glenfarclas 18 yo",
+      "food": "Kachní prsíčko Sous Vide s pečenou hruškou a bramborovou pěnou s barevným pepřem",
+      "who": "salam15",
+      "wb": 39581,
+      "img": "degu4_5.jpg",
+      "topic": 1409
+     },
+     {
+      "whisky": "Ron Quorhum 30 yo",
+      "food": "Vanilkový dortík s citrusovou pěnou, čokoládou a praženým kokosem",
+      "who": "josé",
+      "wb": null,
+      "img": "degu4_6.jpg",
+      "link": "http://www.rumratings.com/brands/833-ron-quorhum-30-year-rum",
+      "topic": null
+     },
+     {
+      "whisky": "Edradour 2003 Natural Cask Strength",
+      "food": null,
+      "who": "Karel",
+      "wb": 58696,
+      "img": null,
+      "bonus": true,
+      "topic": 2040
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Arran",
+       "Caol Ila",
+       "Aberlour",
+       "Bruichladdich",
+       "Glenfarclas",
+       "Quorhum",
+       "Edradour"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         6.0,
+         7.0,
+         1.0,
+         3.0,
+         4.0,
+         5.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         4.5,
+         2.5,
+         1.0,
+         4.5,
+         6.0,
+         7.0,
+         2.5
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         3.5,
+         5.0,
+         1.0,
+         7.0,
+         6.0,
+         2.0,
+         3.5
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         5.5,
+         1.0,
+         5.5,
+         4.0,
+         7.0,
+         3.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         4.5,
+         2.5,
+         1.0,
+         6.5,
+         6.5,
+         4.5,
+         2.5
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         6.0,
+         3.0,
+         1.0,
+         5.0,
+         2.0,
+         7.0,
+         4.0
+        ]
+       }
+      ],
+      "total": [
+       30.0,
+       21.0,
+       10.5,
+       30.0,
+       31.5,
+       28.5,
+       16.5
+      ],
+      "order": [
+       "5. - 6.",
+       "3.",
+       "1.",
+       "5. - 6.",
+       "7.",
+       "4.",
+       "2."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "Kachní játra",
+       "Tartar losos",
+       "Dančí ragú",
+       "Hovězí roštěná",
+       "Kachní prsíčko",
+       "Vanilkový dortík"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         6.0,
+         2.0,
+         1.0,
+         4.0,
+         3.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         2.0,
+         4.0,
+         2.0,
+         2.0,
+         6.0,
+         5.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         6.0,
+         5.0,
+         1.0,
+         2.0,
+         4.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         6.0,
+         4.0,
+         1.0,
+         2.0,
+         5.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         5.0,
+         1.0,
+         2.0,
+         4.0,
+         6.0,
+         3.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         3.0,
+         6.0,
+         2.0,
+         4.0,
+         1.0,
+         5.0
+        ]
+       }
+      ],
+      "total": [
+       28.0,
+       22.0,
+       9.0,
+       18.0,
+       25.0,
+       24.0
+      ],
+      "order": [
+       "6.",
+       "3.",
+       "1.",
+       "2.",
+       "5.",
+       "4."
+      ]
+     }
+    ],
+    "photos": [
+     "teaser04.jpg",
+     "degu04_photo1.jpg",
+     "degu04_photo2.jpg"
+    ],
+    "recipes": [],
+    "group": "degu4people.jpg"
+   },
+   {
+    "n": 5,
+    "title": "5. hradecká degustace",
+    "date": "24. 10. 2016",
+    "text": [
+     "Jako už velcí párovací profesionálové jsme v říjnu uspořádali pátou hradeckou whisky degustaci.",
+     "Opět jsme se roztančili v Pivovarské bráně a následně pojídali a popíjeli u salama doma. · Ctěnými účastníky abecedně byly: Botana, Jerry1, josé, Karel, Nethar, salam15 a zombice."
+    ],
+    "pairs": [
+     {
+      "whisky": "Gold Cock 24 yo 1992 Black Stuff",
+      "food": "Medailonek z panenky se štěpem ze sušených švestek a rukolovým salátkem",
+      "who": "Jerry1",
+      "wb": 82791,
+      "img": "degu5_1.jpg",
+      "topic": 2170
+     },
+     {
+      "whisky": "Glengoyne 18 yo",
+      "food": "Pstruh s citronovou omáčkou, bramborovým pyré a želé z máty",
+      "who": "zombice",
+      "wb": 43853,
+      "img": "degu5_2.jpg",
+      "topic": 1992
+     },
+     {
+      "whisky": "Glendronach 15 yo Tawny Port",
+      "food": "Hovězí uzený jazyk s višňovou omáčkou a roubovaným kynutým knedlíkem",
+      "who": "Botana",
+      "wb": 22066,
+      "img": "degu5_3.jpg",
+      "topic": 376
+     },
+     {
+      "whisky": "Ardmore 12 yo Port Casks Finish",
+      "food": "Klokaní filet na bílém pepři a zeleném čaji se šťouchanými bramborami a omáčkou z lesních plodů",
+      "who": "josé",
+      "wb": 73170,
+      "img": "degu5_4.jpg",
+      "topic": 2289
+     },
+     {
+      "whisky": "Macallan Sienna",
+      "food": "Hovězí tataráček s křepelčím vajíčkem, kapary a salátkem se zázvorovým dipem",
+      "who": "salam15",
+      "wb": 41336,
+      "img": "degu5_5.jpg",
+      "topic": 1264
+     },
+     {
+      "whisky": "Edradour 1995 SV SFTC Burgundy Finish",
+      "food": "Karamelovo-vanilkový dortík s višní v čokoládě a švestkovým přelivem",
+      "who": "Nethar",
+      "wb": 62343,
+      "img": "degu5_6.jpg",
+      "topic": 2304
+     },
+     {
+      "whisky": "Longmorn 16 yo",
+      "food": null,
+      "who": "Karel",
+      "wb": 617,
+      "img": null,
+      "bonus": true,
+      "topic": 257
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Gold Cock",
+       "Edradour",
+       "Sienna",
+       "Ardmore",
+       "GlenDronach",
+       "Glengoyne",
+       "Longmorn"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         7.0,
+         1.0,
+         2.0,
+         4.0,
+         3.0,
+         6.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         7.0,
+         4.0,
+         2.0,
+         6.0,
+         3.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         6.5,
+         4.5,
+         1.5,
+         3.0,
+         4.5,
+         1.5,
+         6.5
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         6.5,
+         2.0,
+         4.5,
+         4.5,
+         2.0,
+         6.5,
+         2.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         6.0,
+         3.0,
+         1.0,
+         2.0,
+         5.0,
+         4.0,
+         7.0
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         7.0,
+         4.0,
+         2.0,
+         3.0,
+         1.0,
+         5.0,
+         6.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         7.0,
+         2.0,
+         6.0,
+         4.0,
+         1.0,
+         3.0,
+         5.0
+        ]
+       }
+      ],
+      "total": [
+       47.0,
+       20.5,
+       19.0,
+       26.5,
+       19.5,
+       31.0,
+       32.5
+      ],
+      "order": [
+       "7.",
+       "3.",
+       "1.",
+       "4.",
+       "2.",
+       "5.",
+       "6."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "Medailonek",
+       "Pstruh",
+       "Uzený jazyk",
+       "Klokaní filet",
+       "Hovězí tataráček",
+       "Dortík"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         5.0,
+         2.0,
+         4.0,
+         3.0,
+         1.0,
+         6.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         1.0,
+         4.0,
+         3.0,
+         2.0,
+         6.0,
+         5.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         5.0,
+         3.0,
+         1.0,
+         2.0,
+         6.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         3.5,
+         5.0,
+         6.0,
+         1.5,
+         1.5,
+         3.5
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         2.0,
+         5.0,
+         3.0,
+         1.0,
+         6.0,
+         4.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         6.0,
+         5.0,
+         3.0,
+         2.0,
+         1.0,
+         4.0
+        ]
+       }
+      ],
+      "total": [
+       22.5,
+       24.0,
+       20.0,
+       11.5,
+       21.5,
+       26.5
+      ],
+      "order": [
+       "4.",
+       "5.",
+       "2.",
+       "1.",
+       "3.",
+       "6."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky kombinace",
+      "cols": [
+       "Medailonek + Gold Cock",
+       "Pstruh + Glengoyne",
+       "Uzený jazyk + GlenDronach",
+       "Klokaní filet + Ardmore",
+       "Tataráček + Sienna",
+       "Dortík + Edradour"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         6.0,
+         5.0,
+         1.0,
+         4.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         3.0,
+         6.0,
+         2.0,
+         1.0,
+         5.0,
+         4.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         5.0,
+         3.0,
+         1.0,
+         2.0,
+         6.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         4.0,
+         6.0,
+         5.0,
+         1.5,
+         3.0,
+         1.5
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         5.0,
+         4.0,
+         1.0,
+         2.0,
+         6.0,
+         3.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         6.0,
+         5.0,
+         3.0,
+         1.0,
+         2.0,
+         4.0
+        ]
+       }
+      ],
+      "total": [
+       29.0,
+       29.0,
+       13.0,
+       11.5,
+       24.0,
+       19.5
+      ],
+      "order": [
+       "5.-6.",
+       "5.-6.",
+       "2.",
+       "1.",
+       "4.",
+       "3."
+      ]
+     }
+    ],
+    "photos": [
+     "degu05_photo1.jpg",
+     "degu05_photo2.jpg"
+    ],
+    "recipes": [],
+    "group": "degu5people.jpg",
+    "videos": [
+     "AI_w9xiMrjE"
+    ]
+   },
+   {
+    "n": 6,
+    "title": "6. hradecká degustace",
+    "date": "23. 05. 2017",
+    "text": [
+     "Tentokrát byla hradecká degustace uspořádána v hospodě u letního kina Širák. V těchto nových prostorách jsme si pochutnali na šesti chodech, které doprovodilo celkem osm lahví whisky.",
+     "Účastníci byli matadoři Botana, Jerry1, josé, Karel, Nethar, salam15. Tým pražských zombic tentokrát reprezentovala Ivča a z dalekého Krnova jsme měli tu čest přivítat Petra."
+    ],
+    "pairs": [
+     {
+      "whisky": "Glen Spey 12 yo Flora & Fauna",
+      "food": "Bramborové placky s restovanými ořechy a trhaným bůčkem pečeném na červeném ovoci",
+      "who": "Karel",
+      "wb": 2925,
+      "img": "degu6_1.jpg",
+      "topic": 1078
+     },
+     {
+      "whisky": "Bowmore 10 yo Inspired by the Devil’s Casks",
+      "food": "Avokádový tatarák se sušeným špekem a ořechovým lívancem",
+      "who": "Jerry1",
+      "wb": 86300,
+      "img": "degu6_2.jpg",
+      "topic": 2703
+     },
+     {
+      "whisky": "Benromach 2007 Peat Smoke",
+      "food": "Kuřecí játra na citrusech s jablečným pyré",
+      "who": "salam15",
+      "wb": 89070,
+      "img": "degu6_3.jpg",
+      "topic": 2751
+     },
+     {
+      "whisky": "Compass Box Canto Cask 35",
+      "food": "(intermezzo bez jídla)",
+      "who": "Petr",
+      "wb": 8406,
+      "img": "degu6_4.jpg",
+      "topic": 1740
+     },
+     {
+      "whisky": "Yamazaki Distiller's Reserve",
+      "food": "Pěčená kuřecí rolka s kokosovou nádivkou a gratinovanými hruškami",
+      "who": "Ivča",
+      "wb": 52854,
+      "img": "degu6_5.jpg",
+      "topic": 1546
+     },
+     {
+      "whisky": "Craigellachie 19 yo",
+      "food": "Grilovaná kachní prsa marinovaná v medu a zázvoru se smetanovou bramborovou kaší",
+      "who": "josé",
+      "wb": 63552,
+      "img": "degu6_6.jpg",
+      "topic": 2858
+     },
+     {
+      "whisky": "Old Pulteney 21 yo",
+      "food": "Crème brûlée",
+      "who": "Botana",
+      "wb": 19037,
+      "img": "degu6_7.jpg",
+      "topic": 731
+     },
+     {
+      "whisky": "Edradour 1996 SV Straight From The Cask Sherry",
+      "food": "(finále bez jídla)",
+      "who": "Nethar",
+      "wb": 62334,
+      "img": "degu6_8.jpg",
+      "topic": 2684
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Glen Spey",
+       "Bowmore",
+       "Benromach",
+       "Canto",
+       "Yamazaki",
+       "Craigellachie",
+       "Old Pulteney",
+       "Edradour"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         6.0,
+         1.0,
+         5.0,
+         8.0,
+         3.0,
+         7.0,
+         2.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Ivča",
+        "v": [
+         7.0,
+         2.0,
+         4.0,
+         1.0,
+         3.0,
+         6.0,
+         8.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         2.0,
+         3.0,
+         4.0,
+         1.0,
+         5.0,
+         8.0,
+         7.0,
+         6.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         6.0,
+         4.0,
+         3.0,
+         8.0,
+         7.0,
+         5.0,
+         2.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         8.0,
+         4.0,
+         7.0,
+         2.0,
+         6.0,
+         5.0,
+         1.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         8.0,
+         7.0,
+         5.0,
+         1.0,
+         6.0,
+         3.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Petr",
+        "v": [
+         8.0,
+         3.0,
+         4.0,
+         2.0,
+         1.0,
+         6.0,
+         5.0,
+         7.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         6.0,
+         8.0,
+         2.0,
+         3.0,
+         4.0,
+         5.0,
+         7.0,
+         1.0
+        ]
+       }
+      ],
+      "total": [
+       51.0,
+       32.0,
+       34.0,
+       26.0,
+       35.0,
+       45.0,
+       36.0,
+       29.0
+      ],
+      "order": [
+       "8.",
+       "3.",
+       "4.",
+       "1.",
+       "5.",
+       "7.",
+       "6.",
+       "2."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "Placky s bůčkem",
+       "Avokádo tatarák",
+       "Kuřecí játra",
+       "Kuřecí rolka",
+       "Kachní prsa",
+       "Crème brûlée"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         4.0,
+         2.0,
+         5.0,
+         6.0,
+         3.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Ivča",
+        "v": [
+         2.0,
+         5.0,
+         3.0,
+         4.0,
+         1.0,
+         6.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         3.0,
+         4.0,
+         6.0,
+         5.0,
+         1.0,
+         2.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         2.0,
+         5.0,
+         4.0,
+         3.0,
+         1.0,
+         6.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         1.0,
+         6.0,
+         5.0,
+         4.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         3.0,
+         5.0,
+         6.0,
+         4.0,
+         2.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Petr",
+        "v": [
+         4.0,
+         5.0,
+         3.0,
+         2.0,
+         1.0,
+         6.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         2.0,
+         6.0,
+         3.0,
+         4.0,
+         1.0,
+         5.0
+        ]
+       }
+      ],
+      "total": [
+       21.0,
+       38.0,
+       35.0,
+       32.0,
+       12.0,
+       30.0
+      ],
+      "order": [
+       "2.",
+       "6.",
+       "5.",
+       "4.",
+       "1.",
+       "3."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky kombinace",
+      "cols": [
+       "Glen Spey + Placky bůček",
+       "Bowmore + Avokado",
+       "Benromach + Játra",
+       "Yamazaki + Rolka",
+       "Craigellachie + Prsa",
+       "Old Pulteney + Crème brûlée"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         4.0,
+         2.0,
+         6.0,
+         5.0,
+         3.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Ivča",
+        "v": [
+         3.0,
+         2.0,
+         5.0,
+         4.0,
+         1.0,
+         6.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         1.0,
+         4.0,
+         5.0,
+         6.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         1.0,
+         6.0,
+         3.0,
+         2.0,
+         4.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         1.0,
+         5.0,
+         2.0,
+         4.0,
+         6.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         4.0,
+         6.0,
+         2.0,
+         5.0,
+         3.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Petr",
+        "v": [
+         4.0,
+         5.0,
+         3.0,
+         2.0,
+         1.0,
+         6.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         3.0,
+         6.0,
+         1.0,
+         4.0,
+         2.0,
+         5.0
+        ]
+       }
+      ],
+      "total": [
+       21.0,
+       36.0,
+       27.0,
+       32.0,
+       22.0,
+       30.0
+      ],
+      "order": [
+       "1.",
+       "6.",
+       "3.",
+       "5.",
+       "2.",
+       "4."
+      ]
+     }
+    ],
+    "photos": [
+     "degu06_photo1.jpg",
+     "degu06_photo2.jpg"
+    ],
+    "recipes": [],
+    "group": "degu6people.jpg",
+    "videos": [
+     "PH8QLIYbyLE"
+    ]
+   },
+   {
+    "n": 7,
+    "title": "7. hradecká degustace",
+    "date": "27. 11. 2017",
+    "text": [
+     "Na sedmou degustaci došlo opět ke změně umístění, přesunuli jsme se do Piletic do krásného dřevěného Šrámkova statku. Zima byla taková, že jsme s jídlem hodně pospíchali a rychle se přesunuli do tepla na afterparty.",
+     "Sestava degustace, přezdívané mrazivá, byla už klasická: Botana, Jerry1, josé, Karel, Nethar, Petr, salam15, zombice."
+    ],
+    "pairs": [
+     {
+      "whisky": "Miltonduff 12 yo",
+      "food": "Kachní terina v citrusovém mantlu s flambovaným banánem",
+      "who": "zombice",
+      "wb": 14264,
+      "img": "degu7_1.jpg",
+      "topic": 2999
+     },
+     {
+      "whisky": "Royal Lochnagar 12 yo",
+      "food": "Jehněčí tatarák s ořechovou plackou a marinovanými jablky",
+      "who": "Botana",
+      "wb": 92640,
+      "img": "degu7_2.jpg",
+      "topic": 1170
+     },
+     {
+      "whisky": "Edradour 2002 Barolo SFTC",
+      "food": "Kuřecí stehýnko v chlebové krustě s praženými mandlemi a šťouchanými bramborami pečenými na šalvěji",
+      "who": "Karel",
+      "wb": 98397,
+      "img": "degu7_3.jpg",
+      "topic": 3029
+     },
+     {
+      "whisky": "Miltonduff 19 yo Càrn Mòr",
+      "food": "Konfitované kachní stehno s tvarohovými noky a perníkovou omáčkou",
+      "who": "Jerry1",
+      "wb": 79423,
+      "img": "degu7_4.jpg",
+      "topic": 3000
+     },
+     {
+      "whisky": "Glen Deveron 16 yo",
+      "food": "Zadělávané telecí dršťky s čerstvou majoránkou a marinovanými žampiony",
+      "who": "salam15",
+      "wb": 41786,
+      "img": "degu7_5.jpg",
+      "topic": 3001
+     },
+     {
+      "whisky": "Hazelburn 13 yo Oloroso",
+      "food": "Makové lívance s omáčkou z červených plodů a lanýži z griliáše",
+      "who": "josé",
+      "wb": 94266,
+      "img": "degu7_6.jpg",
+      "topic": 3024
+     },
+     {
+      "whisky": "Edradour 1996 Côtes de Provence SFTC",
+      "food": null,
+      "who": "Nethar",
+      "wb": 22731,
+      "img": "degu7_7.jpg",
+      "topic": 3065
+     },
+     {
+      "whisky": "BenRiach Peated Cask Strength Batch 1",
+      "food": null,
+      "who": "Petr",
+      "wb": 94418,
+      "img": null,
+      "topic": 3091
+     }
+    ],
+    "tables": [
+     {
+      "unit": "°C",
+      "name": "Výsledky",
+      "cols": [
+       "Zima"
+      ],
+      "rows": [
+       {
+        "who": "Botana",
+        "v": [
+         6.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         14.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         14.2
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         13.9
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         13.0
+        ]
+       },
+       {
+        "who": "Petr",
+        "v": [
+         10.5
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         14.3
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         16.5
+        ]
+       }
+      ],
+      "total": [
+       12.8
+      ],
+      "order": null
+     }
+    ],
+    "photos": [],
+    "recipes": [],
+    "group": "degu7people.jpg"
+   },
+   {
+    "n": 8,
+    "title": "8. hradecká degustace",
+    "date": "18. 06. 2018",
+    "text": [
+     "Osmá akce se odehrávala opět na Šrámkově statku a zúčastnilo se jí šest hladovců: Jerry1, josé, Karel, Nethar, salam15, Ivča.",
+     "Navždy zůstane vryta v našich myslích jako degustace, kde průměrný stupeň přežranosti dosáhl nesnesitelných mezí. Chutnalo to skvěle, ale pak nám bylo strašně :-)"
+    ],
+    "pairs": [
+     {
+      "whisky": "Glenfiddich 19 yo Age of Discovery - Bourbon",
+      "food": "Kuřecí stehno pečené v medu se salátkem z hrušek, mladé kukuřice a rukoly",
+      "who": "Nethar",
+      "wb": 33372,
+      "img": "degu8_1.jpg",
+      "topic": 3620
+     },
+     {
+      "whisky": "Springbank 12 yo Cask Strength – Batch 2",
+      "food": "Pečené hovězí žebírko na pomerančích podávané s pikantními fazolemi s čokoládou a čerstvými bylinkami",
+      "who": "Jerry1",
+      "wb": 22225,
+      "img": "degu8_2.jpg",
+      "topic": 1115
+     },
+     {
+      "whisky": "Aberfeldy 18 yo",
+      "food": "Restované tagliatelle na citronu a bazalce s pečeným králičím hřbetem v perníkové fáši",
+      "who": "Karel",
+      "wb": 55924,
+      "img": "degu8_3.jpg",
+      "topic": 3385
+     },
+     {
+      "whisky": "Booker's 07 + 2 months",
+      "food": "Zadělávané kachní žaludky doplněné marmeládou z trešní a špekovým knedlíkem",
+      "who": "josé",
+      "wb": 63910,
+      "img": "degu8_4.jpg",
+      "topic": 3386
+     },
+     {
+      "whisky": "Big Peat Fèis Ìle 2017",
+      "food": "Uzené kachní prsíčko marinované v červených plodech s celerovým pyré",
+      "who": "salam15",
+      "wb": 94949,
+      "img": "degu8_5.jpg",
+      "topic": 3391
+     },
+     {
+      "whisky": "Aberlour 16 yo",
+      "food": "Marcipánová panna cotta s jahodami máčenými v čokoládě",
+      "who": "Ivča",
+      "wb": 46209,
+      "img": "degu8_6.jpg",
+      "topic": 3395
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Glenfiddich",
+       "Springbank",
+       "Aberfeldy",
+       "Booker's",
+       "Big Peat",
+       "Aberlour"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         2.0,
+         3.0,
+         6.0,
+         4.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         4.0,
+         1.0,
+         3.0,
+         6.0,
+         2.0,
+         5.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         4.0,
+         1.0,
+         3.0,
+         5.0,
+         2.0,
+         6.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         5.0,
+         3.0,
+         4.0,
+         6.0,
+         1.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         1.0,
+         2.0,
+         4.0,
+         5.0,
+         3.0,
+         6.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         5.0,
+         1.0,
+         4.0,
+         6.0,
+         2.0,
+         3.0
+        ]
+       }
+      ],
+      "total": [
+       21.0,
+       11.0,
+       24.0,
+       32.0,
+       15.0,
+       23.0
+      ],
+      "order": [
+       "3.",
+       "1.",
+       "5.",
+       "6.",
+       "2.",
+       "4."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "Kuřecí stehno",
+       "Hovězí žebírko",
+       "Tagliatelle",
+       "Kachní žaludky",
+       "Kachní prsíčko",
+       "Panna Cotta"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         3.0,
+         4.0,
+         6.0,
+         2.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         3.0,
+         1.0,
+         4.0,
+         2.0,
+         6.0,
+         5.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         6.0,
+         2.0,
+         3.0,
+         5.0,
+         1.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         4.0,
+         1.0,
+         3.0,
+         2.0,
+         6.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         2.0,
+         1.0,
+         6.0,
+         5.0,
+         4.0,
+         3.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         3.0,
+         2.0,
+         4.0,
+         1.0,
+         5.0,
+         6.0
+        ]
+       }
+      ],
+      "total": [
+       21.0,
+       11.0,
+       26.0,
+       17.0,
+       27.0,
+       24.0
+      ],
+      "order": [
+       "3.",
+       "1.",
+       "5.",
+       "2.",
+       "6.",
+       "4."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky kombinace",
+      "cols": [
+       "Glenfiddich + Kuřecí stehno",
+       "Springbank + Hovězí žebírko",
+       "Aberfeldy + Tagliatelle",
+       "Booker's + Kachní žaludky",
+       "Big Peat + Kachní prsíčko",
+       "Aberlour + Panna Cotta"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         2.0,
+         5.5,
+         5.5,
+         3.0,
+         4.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         4.0,
+         1.0,
+         3.0,
+         2.0,
+         6.0,
+         5.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         3.0,
+         1.0,
+         2.0,
+         6.0,
+         5.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         2.0,
+         1.0,
+         4.0,
+         6.0,
+         3.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         5.0,
+         1.0,
+         4.0,
+         6.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         3.0,
+         1.0,
+         5.0,
+         2.0,
+         6.0,
+         4.0
+        ]
+       }
+      ],
+      "total": [
+       19.0,
+       10.5,
+       23.5,
+       25.0,
+       26.0,
+       22.0
+      ],
+      "order": [
+       "2.",
+       "1.",
+       "4.",
+       "5.",
+       "6.",
+       "3."
+      ]
+     }
+    ],
+    "photos": [
+     "degu08_photo1.jpg",
+     "degu08_photo2.jpg",
+     "degu08_photo3.jpg",
+     "degu08_photo4.jpg"
+    ],
+    "recipes": [],
+    "group": "degu8people.jpg"
+   },
+   {
+    "n": 9,
+    "title": "9. hradecká degustace",
+    "date": "17. 01. 2020",
+    "text": [
+     "Po maximální nasycenosti při 8. degustaci jsme si museli rok a půl odpočinout. Během této doby jsme definitivně ztratili pro HK degu kuchaře Honzu.",
+     "Leč vše zachránil kuchařský mistr salam15, který se akce ujal u něho doma jako hostitel a kuchař v jedné osobě. Bylo to tak šokující a výborné, že jsme zapomněli fotit. Lidé byli také velmi líní bodovat a hodnotit."
+    ],
+    "pairs": [
+     {
+      "whisky": "Glenfarclas 2002",
+      "wb": 117037,
+      "topic": 4946
+     },
+     {
+      "whisky": "Glengoyne The Legacy Series",
+      "wb": 125088,
+      "topic": 5010
+     },
+     {
+      "whisky": "Glen Els Manque",
+      "wb": 90539,
+      "topic": 7121
+     },
+     {
+      "whisky": "Port Askaig 100° Proof SMS",
+      "wb": 133932,
+      "topic": 5883
+     },
+     {
+      "whisky": "Dalmore Port Wood Reserve",
+      "wb": 111966,
+      "topic": 4269
+     }
+    ],
+    "tables": [],
+    "photos": [
+     "degu09_photo1.jpg"
+    ],
+    "recipes": [
+     {
+      "title": "Kachní paštika",
+      "ingredients": [
+       "500 g kachních jater",
+       "500 g prorostlého bůčku",
+       "100 g vepřového/kachního sádla",
+       "3 velké cibule",
+       "300 ml portského",
+       "bobkový list",
+       "nové koření",
+       "hřebíček",
+       "jalovec"
+      ],
+      "steps": "Cibuli nadrobno na sádle zesklovatět. Z bůčku okrájet tučné části, rozkrájet na menší kostky a škvařit s cibulí. Když je dost vyškvařeno, přidat zbytek bůčku, nechat zatáhnout. Přidat játra a následně zalít portským a dodat koření. Nechat dusit cca 40 minut a poté rozmixovat."
+     },
+     {
+      "title": "Jehněčí s rozinkami (8 osob)",
+      "ingredients": [
+       "1,2 kg jehněčí plece",
+       "2 – 3 cibule",
+       "200 ml bílého vína",
+       "2 brambory",
+       "500 ml vývaru",
+       "100 g rozinek",
+       "Chinese Five Spice",
+       "listové těsto",
+       "vejce"
+      ],
+      "steps": "Očistit jehněčí od loje, nakrájet na kostky a orestovat. Odložit. Ve výpeku osmahnout do zlatova cibuli na drobno, zasypat Five Spice a lehce orestovat, podlít vínem. Přidat jehněčí, rozinky a zalít vývarem, dusit do měkka, cca 40 – 50 minut. 20 minut před koncem přidat na kostičky nakrájené brambory. Zredukovat, aby tekutiny nebylo moc. Vyválet listové těsto, formu vyložit pečícím papírem, na těsto nalít směs, překrýt dalším plátem listového těsta – plát přilepit rozšlehaným vejcem. Uprostřed krycího těsta udělat otvor a vložit do něj ruličku z pečícího papíru pro odvod par při pečení. Těsto potřít rozšlehaným vejcem. Péct na 220 stupňů cca 10 minut, pak stáhnout na 200 a dělat dalších 30 minut."
+     },
+     {
+      "title": "Kachna na meruňkách (8 osob)",
+      "ingredients": [
+       "4 kachní stehna",
+       "dvě cibule",
+       "100 g sušených meruněk",
+       "50 g rozinek",
+       "2 jablka",
+       "200 ml portského vína",
+       "skořice"
+      ],
+      "steps": "Stehna nasolit, napepřit, podlít a upéct (180 stupňů cca 1,5 hod). Meruňky a rozinky namočit do portského. Cibuli na drobno udělat na másle do zlatova. Když jsou stehna hotová slít výpek, portské s meruňkami a rozinkami, cibuli a přivést k varu. Poté přidat nastrouhaná (oloupaná) jablka a špetku skořice. Stehna zatím zbavit kůže a vykostit, maso nakrájet na drobno a přidat do omáčky a vše zredukovat na potřebnou konzistenci. V případě potřeby odebrat přebytečný tuk papírovými utěrkami. Dochutit solí a citronovou šťávou."
+     },
+     {
+      "title": "Pomerančová Panna Cotta (8 osob)",
+      "ingredients": [
+       "2 pomeranče",
+       "1,2 l smetany ke šlehání",
+       "300 g cukru",
+       "2 vanilkové lusky",
+       "5 plátku želatiny",
+       "175 ml mléka",
+       "5 cl Cointreau"
+      ],
+      "steps": "Vymačkat šťávu z pomerančů. Kůru pokrájet na menší kusy. Přivést k varu 800 ml smetany, 140 g cukru, 2 vanilkové lusky, pomerančovou kůru. Mírným varem zredukovat na 2/3 původního objemu. Želatinu naložit do mléka. Když změkne, vyndat z mléka, mléko zahřát, vrátit do něj želatinu a nechat rozpustit. V mléce rozpuštěnou želatinu vlít do smetany a promíchat. Smetanu přecedit přes síto a nechat vychladnout. Zbytek smetany (400 ml) vyšlehat a vmíchat do vychladlé smetany. Směs přelít do mísy a nechat alespoň 5 hodin v lednici. Na nepřilnavé pánvi smíchat 160 g cukru s trochou vody, přivést prudce k varu a vařit, dokud směs nezačne karamelizovat. Přilít pomerančovou šťávu a Cointreau a zahřívat, dokud se karamel, který tepelným šokem ztuhl, nerozpustí, zredukovat do sirupové konzistence (stopa za vařečkou „mizí“ trochu neochotně). Nechat vychladnout a dát do lednice."
+     }
+    ],
+    "group": "degu9people.jpg"
+   },
+   {
+    "n": 10,
+    "title": "10. hradecká degustace",
+    "date": "27. 08. 2021",
+    "text": [
+     "Una Cena Tradizionale Italiana · al Castello Della Regina · Tradiční italská večeře v Hradci Králové",
+     "O několik koronavirových vln později jsme se sešli plni protilátek ke kulaté desáté degustaci. Organizace se opět ujal mistr salámů, tentokrát v italském stylu."
+    ],
+    "pairs": [
+     {
+      "whisky": "Glenlivet 12 yo Illicit Still",
+      "wb": 178296,
+      "food": "Foie gras s citronovým krémem",
+      "foodOrig": "Foie Gras con Cagliata di Limone",
+      "img": "degu10_1b.jpg",
+      "imgW": "degu10_1a.jpg",
+      "topic": 5250
+     },
+     {
+      "whisky": "Mannochmore 10 yo 2009 TSCL",
+      "wb": 153143,
+      "food": "Milánské (šafránové) risotto",
+      "foodOrig": "Risotto Milanese",
+      "img": "degu10_2b.jpg",
+      "imgW": "degu10_2a.jpg",
+      "topic": 5877
+     },
+     {
+      "whisky": "M&H Elements Red Wine Cask",
+      "wb": 164296,
+      "food": "Těstoviny se sýrem Taleggio a lanýžem",
+      "foodOrig": "Pasta con Taleggio e Tartuffo",
+      "img": "degu10_3b.jpg",
+      "imgW": "degu10_3a.jpg",
+      "topic": 5417
+     },
+     {
+      "whisky": "Nc'nean Organic",
+      "wb": 172080,
+      "food": "Kachní prsa na pomerančích",
+      "foodOrig": "Anatra All'Arancia",
+      "img": "degu10_4b.jpg",
+      "imgW": "degu10_4a.jpg",
+      "topic": 5880
+     },
+     {
+      "whisky": "Tullibardine The Murray",
+      "wb": 165893,
+      "food": "Krém brýle",
+      "foodOrig": "Crème Brûlée",
+      "img": "degu10_5b.jpg",
+      "imgW": "degu10_5a.jpg",
+      "topic": 5881
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Glenlivet",
+       "Mannochmore",
+       "Milk&Honey",
+       "Nc'nean",
+       "Tullibardine"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         5.0,
+         1.0,
+         4.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         1.0,
+         2.0,
+         4.0,
+         5.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         1.0,
+         4.0,
+         5.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         2.0,
+         4.0,
+         3.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         2.0,
+         3.0,
+         1.0,
+         5.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         3.0,
+         1.0,
+         2.0,
+         5.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Honza",
+        "v": [
+         4.0,
+         1.0,
+         3.0,
+         5.0,
+         2.0
+        ]
+       }
+      ],
+      "total": [
+       18.0,
+       16.0,
+       22.0,
+       29.0,
+       20.0
+      ],
+      "order": [
+       "2.",
+       "1.",
+       "4.",
+       "5.",
+       "3."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "Foie Gras",
+       "Risotto",
+       "Těstoviny",
+       "Kachna",
+       "Crème Brûlée"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         2.0,
+         5.0,
+         4.0,
+         1.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         3.0,
+         5.0,
+         1.0,
+         2.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         2.0,
+         4.0,
+         1.0,
+         3.0,
+         5.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         4.0,
+         5.0,
+         1.0,
+         3.0,
+         2.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         4.0,
+         3.0,
+         2.0,
+         1.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         4.0,
+         5.0,
+         3.0,
+         1.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Honza",
+        "v": [
+         2.0,
+         4.0,
+         1.0,
+         3.0,
+         5.0
+        ]
+       }
+      ],
+      "total": [
+       21.0,
+       31.0,
+       13.0,
+       14.0,
+       26.0
+      ],
+      "order": [
+       "3.",
+       "5.",
+       "1.",
+       "2.",
+       "4."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky kombinace",
+      "cols": [
+       "Foieglivet",
+       "Risochmore",
+       "Pasta&Honey",
+       "Kachnean",
+       "Crème Bardine"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         3.0,
+         5.0,
+         4.0,
+         1.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         1.0,
+         3.0,
+         5.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         1.0,
+         4.0,
+         5.0,
+         3.0,
+         2.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         3.0,
+         5.0,
+         1.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         4.0,
+         5.0,
+         1.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         3.0,
+         5.0,
+         4.0,
+         2.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Honza",
+        "v": [
+         1.0,
+         4.0,
+         5.0,
+         2.0,
+         3.0
+        ]
+       }
+      ],
+      "total": [
+       16.0,
+       31.0,
+       25.0,
+       18.0,
+       15.0
+      ],
+      "order": [
+       "2.",
+       "5.",
+       "4.",
+       "3.",
+       "1."
+      ]
+     }
+    ],
+    "photos": [],
+    "recipes": [],
+    "group": "degu10people.jpg"
+   },
+   {
+    "n": 11,
+    "title": "11. hradecká degustace",
+    "date": "01. 04. 2022",
+    "text": [
+     "Nebyl to aprílový žert, 11. degustace se opravdu uskutečnila a dobrot bylo k snědku i pití opět závratné množství.",
+     "Po skončení oficiální části, které se už tradičně ujal Mr. Chef Salám, jsme se ještě přesunuli na pár koktejlů do baru Blind Lion."
+    ],
+    "pairs": [
+     {
+      "whisky": "Tamdhu Gran Reserva",
+      "wb": 120838,
+      "food": "Roastbeef se zapečenou bagetou",
+      "foodOrig": null,
+      "img": "degu11_1a.jpg",
+      "imgW": "degu11_1b.jpg",
+      "topic": 6005
+     },
+     {
+      "whisky": "Tomatin 10 yo 2011 Single Cask",
+      "wb": 198565,
+      "food": "Grilované sušené švestky s blanšírovanou slaninou a Langres",
+      "foodOrig": null,
+      "img": "degu11_2b.jpg",
+      "imgW": "degu11_2a.jpg",
+      "topic": 6002
+     },
+     {
+      "whisky": "Glenturret 15 yo",
+      "wb": 167027,
+      "food": "Vlámská karbonáda se smetanovou bramborovou kaší",
+      "foodOrig": null,
+      "img": "degu11_3a.jpg",
+      "imgW": "degu11_3b.jpg",
+      "topic": 6004
+     },
+     {
+      "whisky": "Starward Barrossa Valley Single Barrel",
+      "wb": 188420,
+      "food": "Gravlax se zapečenou bagetou a pomazánkou z kozího sýra",
+      "foodOrig": null,
+      "img": "degu11_4a.jpg",
+      "imgW": "degu11_4b.jpg",
+      "topic": 6003
+     },
+     {
+      "whisky": "Highland park 13 yo Single Cask",
+      "wb": 197330,
+      "food": "Čokoládový fondant s vanilkovou zmrzlinou",
+      "foodOrig": null,
+      "img": "degu11_5b.jpg",
+      "imgW": "degu11_5a.jpg",
+      "topic": 6006
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Tamdhu",
+       "Tomatin",
+       "Glenturret",
+       "Starward",
+       "Highland Park"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         5.0,
+         1.0,
+         2.0,
+         4.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         3.0,
+         5.0,
+         1.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         2.0,
+         4.0,
+         1.0,
+         5.0,
+         3.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         2.0,
+         3.0,
+         1.0,
+         4.0,
+         5.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         3.0,
+         5.0,
+         1.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         1.0,
+         5.0,
+         4.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         4.0,
+         2.0,
+         1.0,
+         5.0,
+         3.0
+        ]
+       }
+      ],
+      "total": [
+       20.0,
+       25.0,
+       11.0,
+       28.0,
+       21.0
+      ],
+      "order": [
+       "2.",
+       "4.",
+       "1.",
+       "5.",
+       "3."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "Roastbeef",
+       "Grilované švestky",
+       "Karbonáda",
+       "Gravlax",
+       "Fondant"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         5.0,
+         3.0,
+         1.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         2.0,
+         5.0,
+         3.0,
+         4.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         3.0,
+         5.0,
+         1.0,
+         2.0,
+         4.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         5.0,
+         1.0,
+         3.0,
+         2.0,
+         4.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         3.0,
+         4.0,
+         1.0,
+         5.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         5.0,
+         4.0,
+         3.0,
+         1.0,
+         2.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         4.0,
+         3.0,
+         5.0,
+         2.0,
+         1.0
+        ]
+       }
+      ],
+      "total": [
+       27.0,
+       25.0,
+       17.0,
+       20.0,
+       16.0
+      ],
+      "order": [
+       "5.",
+       "4.",
+       "2.",
+       "3.",
+       "1."
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky kombinace",
+      "cols": [
+       "Roastdhu",
+       "Grilmatin",
+       "Glenturbonáda",
+       "Starwlax",
+       "Fondant Park"
+      ],
+      "rows": [
+       {
+        "who": "Ivča",
+        "v": [
+         5.0,
+         3.0,
+         1.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         4.0,
+         3.0,
+         1.0,
+         5.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         3.0,
+         5.0,
+         1.0,
+         2.0,
+         4.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         4.0,
+         2.0,
+         3.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         2.0,
+         3.0,
+         1.0,
+         5.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Nethar",
+        "v": [
+         5.0,
+         2.0,
+         4.0,
+         3.0,
+         1.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         4.0,
+         3.0,
+         2.0,
+         5.0,
+         1.0
+        ]
+       }
+      ],
+      "total": [
+       27.0,
+       21.0,
+       13.0,
+       29.0,
+       15.0
+      ],
+      "order": [
+       "4.",
+       "3.",
+       "1.",
+       "5.",
+       "2."
+      ]
+     }
+    ],
+    "photos": [
+     "degu11_photo1.jpg",
+     "degu11_photo2.jpg",
+     "degu11_photo3.jpg",
+     "degu11_photo4.jpg",
+     "degu11_photo5.jpg",
+     "degu11_photo6.jpg"
+    ],
+    "recipes": [],
+    "group": "degu11people.jpg"
+   },
+   {
+    "n": 12,
+    "title": "12. hradecká degustace",
+    "date": "XX. XX. 20XX",
+    "text": [
+     "Bude?",
+     "Nebude?"
+    ],
+    "pairs": [],
+    "tables": [],
+    "photos": [],
+    "recipes": [],
+    "future": true,
+    "group": "secret.jpg"
+   }
+  ],
+  "people": [
+   {
+    "img": "botana.png",
+    "name": "Botana",
+    "bio": "K pití (whisky) mě přivedla moje žena. Už jako malý jsem pároval různé pochutiny - chleba s máslem, párek s hořčicí, apod., párování whisky s jídlem, tak byl jen další logický krok. Jelikož jsem z Pardubic, nemohu se bavit s ostatními u jednoho stolu, občas mi ale hodí do kouta nějaké zbytky - jsou to dobří kamarádi! Po whisky mi vždycky vyhládne, proto si na cestu domů z degustace připravuji chleba se Salámem."
+   },
+   {
+    "img": "jerry.png",
+    "name": "Jerry1",
+    "bio": "Tento účastník zatím nedolal svůj profil. Myslíme si o něm, že je z vesnice Mokrá a že absolvuje denně minimálně dvě degustace whisky, vína či čehokoliv jiného. Zbožňuje cestování vlakem a autobusem, což je jediný důvod, proč jezdí na Hradecké degustace."
+   },
+   {
+    "img": "jose.png",
+    "name": "josé",
+    "bio": "Rád se scházím s přáteli nad sklenkou něčeho dobrého. Tady v Hradci jsou to přátelé z fóra, výborná whisky a navíc úžasná jídla. Toto vše magicky spojené v harmonickou a fantasticky fungující kombinaci mi jednou za čas dá zapomenout na starosti všedních dnů a povznese mě do blažených výšin opojení smyslů z vrcholného gastro-společenského zážitku. Vždy se sem rád vracím a už teď hořím nedočkavostí na příští akci."
+   },
+   {
+    "img": "karel.png",
+    "name": "Karel",
+    "bio": "Tento účastník zatím nedolal svůj profil. Myslíme si o něm, že je z Brna a že má rád rašelinné whisky. Namátkou například Lagavulin."
+   },
+   {
+    "img": "nethar.png",
+    "name": "Nethar",
+    "bio": "Whisky nemám vůbec rád. Navíc skoro nejím. Přesto chodím na tuto akci, abych mohl machrovat na Facebooku. Je to degustace hlavně pro Hradečáky, ale dobrosrdečně jsme dovolili se zúčastnit i kamarádům z chudých vesnic (Pardubice, Praha, Brno). Když zrovna nepohrdám whisky, administruji diskuzní fórum o whisce nebo si čtu o whisce, případně běhám a myslím na whisky. Minule žena říkala, že mám zmínit i rodinu: Jsme na diskuzním fóru jako jedna rodina."
+   },
+   {
+    "img": "salam.png",
+    "name": "salam15",
+    "bio": "Párování mne provází životem od malička. Nejdřív jsem se spároval s Netharem, ale v pubertě jsme oba pochopili, že mnohem zajímavější je párování s ženami opačného pohlaví. Zhruba od té doby, co jsem se oženil, páruji whisky s jídlem, samozřejmě především se salámem."
+   },
+   {
+    "img": "zombice.png",
+    "name": "zombice",
+    "bio": "Tento účastník zatím nedodal svůj profil. Myslíme si o něm, že je z Prahy, což je hlavní město České republiky (si myslíme). Když byl ještě mladý, tak hodně běhal, aby stihl včas oběhnout všechny slevové akce v Travel Free shopech. Teď už je starý, tak pouze sklízí plody své dosavadní práce."
+   }
+  ],
+  "peopleIntro": "Tito hrdinové se účastní párování whisky s jídlem. Nezaleknou se žádného zvířete a žádné rostliny. Vše spořádají!"
+ },
+ "br": {
+  "events": [
+   {
+    "n": 1,
+    "date": "11. 6. 2009",
+    "place": "Runářov",
+    "bottles": [
+     {
+      "name": "Aberlour 10 yo",
+      "who": "Hunter",
+      "img": "0102.png",
+      "wb": 27,
+      "topic": 16
+     },
+     {
+      "name": "Bowmore 12 yo",
+      "who": "Króča",
+      "img": "0103.png",
+      "wb": 35533,
+      "topic": 150
+     },
+     {
+      "name": "Bushmills Three Woods",
+      "who": "Króča",
+      "img": "0101.png",
+      "wb": 17450,
+      "topic": 1444
+     },
+     {
+      "name": "Scapa 14 yo",
+      "who": "Hunter",
+      "img": "0104.png",
+      "wb": 279,
+      "topic": 64
+     }
+    ],
+    "notes": [],
+    "photos": [
+     "f1-1.jpg",
+     "f1-2.jpg"
+    ]
+   },
+   {
+    "n": 2,
+    "date": "25. 7. 2010",
+    "place": "Česká Lípa",
+    "bottles": [
+     {
+      "name": "Ardbeg 10 yo",
+      "who": "Hunter",
+      "img": "0201.png",
+      "wb": 12364,
+      "topic": 18
+     },
+     {
+      "name": "Connemara Peated Malt",
+      "who": "Hunter",
+      "img": "0202.png",
+      "wb": 13372,
+      "topic": 28
+     },
+     {
+      "name": "Glenmorangie 10 yo",
+      "who": "Króča",
+      "img": "0203.png",
+      "wb": 52,
+      "topic": 55
+     },
+     {
+      "name": "Maker's Mark",
+      "who": "Króča",
+      "img": "0204.png",
+      "wb": 15797,
+      "topic": 53
+     }
+    ],
+    "notes": [],
+    "photos": []
+   },
+   {
+    "n": 3,
+    "date": "9. 7. 2011",
+    "place": "Runářov",
+    "bottles": [
+     {
+      "name": "Big Peat",
+      "who": "Nethar",
+      "img": "0301.png",
+      "wb": null,
+      "topic": 205
+     },
+     {
+      "name": "Caol Ila 13 yo Chieftain's",
+      "who": "Króča",
+      "img": "0302.png",
+      "wb": null,
+      "topic": 217
+     },
+     {
+      "name": "Edradour 12 yo Caledonia",
+      "who": "Króča",
+      "img": "0303.png",
+      "wb": null,
+      "topic": 216
+     },
+     {
+      "name": "Mackmyra The First Edition",
+      "who": "Hunter",
+      "img": "0304.png",
+      "wb": null,
+      "topic": 50
+     },
+     {
+      "name": "Nikka from the Barrel",
+      "who": "Hunter",
+      "img": "0305.png",
+      "wb": null,
+      "topic": 210
+     },
+     {
+      "name": "Sazerac Rye",
+      "who": "Nethar",
+      "img": "0306.png",
+      "wb": null,
+      "topic": 206
+     }
+    ],
+    "notes": [],
+    "video": "jyQrKTsSxT4",
+    "photos": [
+     "f3-1.jpg",
+     "f3-2.jpg",
+     "f3-3.jpg",
+     "f3-4.jpg",
+     "f3-5.jpg",
+     "f3-6.jpg"
+    ]
+   },
+   {
+    "n": 4,
+    "date": "5. 11. 2011",
+    "place": "Hradec Králové",
+    "bottles": [
+     {
+      "name": "Blanton's Single Barrel",
+      "who": "Króča",
+      "img": "0401.png",
+      "wb": null,
+      "topic": 4839
+     },
+     {
+      "name": "Hibiki 12 yo",
+      "who": "Nethar",
+      "img": "0402.png",
+      "wb": null,
+      "topic": 455
+     },
+     {
+      "name": "Glenfarclas 15 yo",
+      "who": "Hunter",
+      "img": "0403.png",
+      "wb": null,
+      "topic": 38
+     },
+     {
+      "name": "Laphroaig 1997 MM",
+      "who": "Nethar",
+      "img": "0404.png",
+      "wb": null,
+      "topic": 524
+     },
+     {
+      "name": "Talisker 1999 DE",
+      "who": "Hunter",
+      "img": "0405.png",
+      "wb": null,
+      "topic": 401
+     },
+     {
+      "name": "Wild Turkey Rare Breed",
+      "who": "Króča",
+      "img": "0406.png",
+      "wb": null,
+      "topic": 479
+     }
+    ],
+    "notes": [],
+    "video": "2sX1-OAyYtk",
+    "photos": [
+     "f4-1.jpg",
+     "f4-2.jpg",
+     "f4-3.jpg",
+     "f4-4.jpg"
+    ]
+   },
+   {
+    "n": 5,
+    "date": "19. 5. 2012",
+    "place": "Česká Lípa",
+    "bottles": [
+     {
+      "name": "BenRiach Authenticus 21 yo",
+      "who": "Hunter",
+      "img": "0501.png",
+      "wb": null,
+      "topic": 706
+     },
+     {
+      "name": "Blair Athol 1997 Signatory",
+      "who": "Nethar",
+      "img": "0502.png",
+      "wb": null,
+      "topic": 813
+     },
+     {
+      "name": "Braeval 1998 Douglas Laing",
+      "who": "Nethar",
+      "img": "0503.png",
+      "wb": null,
+      "topic": 812
+     },
+     {
+      "name": "Bruichladdich 1992 Fino",
+      "who": "Króča",
+      "img": "0504.png",
+      "wb": null,
+      "topic": 810
+     },
+     {
+      "name": "Bruichladdich 1992 Pedro Ximenez",
+      "who": "Króča",
+      "img": "0505.png",
+      "wb": null,
+      "topic": 811
+     },
+     {
+      "name": "Bruichladdich Infinity III",
+      "who": "Hunter",
+      "img": "0506.png",
+      "wb": null,
+      "topic": 536
+     }
+    ],
+    "notes": [],
+    "video": "oBxs9gBs5kk",
+    "photos": [
+     "f5-1.jpg",
+     "f5-2.jpg",
+     "f5-3.jpg",
+     "f5-4.jpg"
+    ]
+   },
+   {
+    "n": 6,
+    "date": "13. 10. 2012",
+    "place": "Runářov",
+    "bottles": [
+     {
+      "name": "Bowmore 16 yo 1991 Port Matured",
+      "who": "Króča",
+      "img": "0601.png",
+      "wb": null,
+      "topic": 983
+     },
+     {
+      "name": "Dalwhinnie 1981 DE",
+      "who": "Nethar",
+      "img": "0602.png",
+      "wb": null,
+      "topic": 832
+     },
+     {
+      "name": "Glenfiddich Snow Phoenix",
+      "who": "Hunter",
+      "img": "0603.png",
+      "wb": null,
+      "topic": 393
+     },
+     {
+      "name": "Kilchoman Machir Bay",
+      "who": "Petr",
+      "img": "0604.png",
+      "wb": null,
+      "topic": 963
+     },
+     {
+      "name": "Mortlach 1989 BA",
+      "who": "Jerry1",
+      "img": "0605.png",
+      "wb": null,
+      "topic": null
+     }
+    ],
+    "notes": [
+     "Hosté: Petr a Jerry1"
+    ],
+    "video": "5j2lt_8leYc",
+    "photos": [
+     "f6-1.jpg",
+     "f6-2.jpg",
+     "f6-3.jpg",
+     "f6-4.jpg",
+     "f6-5.jpg",
+     "f6-6.jpg",
+     "f6-7.jpg",
+     "f6-8.jpg",
+     "f6-9.jpg"
+    ]
+   },
+   {
+    "n": 7,
+    "date": "1. 6. 2013",
+    "place": "Hradec Králové",
+    "bottles": [
+     {
+      "name": "Bennachie 21 yo",
+      "who": "Hunter",
+      "img": "0701.png",
+      "wb": null,
+      "topic": 1110
+     },
+     {
+      "name": "BenRiach 18 yo Gaja Barolo",
+      "who": "Hunter",
+      "img": "0702.png",
+      "wb": null,
+      "topic": 1117
+     },
+     {
+      "name": "Caol Ila 1993 Ian MacLeod",
+      "who": "Króča",
+      "img": "0703.png",
+      "wb": null,
+      "topic": null
+     },
+     {
+      "name": "Edradour 2003 Burgundy Batch 1",
+      "who": "Króča",
+      "img": "0704.png",
+      "wb": null,
+      "topic": 1140
+     },
+     {
+      "name": "Laphroaig 10 yo 1999 MM",
+      "who": "Nethar",
+      "img": "0705.png",
+      "wb": null,
+      "topic": 98
+     },
+     {
+      "name": "Sullivans Cove Double Cask",
+      "who": "Nethar",
+      "img": "0706.png",
+      "wb": null,
+      "topic": 1046
+     }
+    ],
+    "notes": [],
+    "photos": [
+     "f7-1.jpg",
+     "f7-2.jpg",
+     "f7-3.jpg"
+    ]
+   },
+   {
+    "n": 8,
+    "date": "21. 9. 2013",
+    "place": "Česká Lípa",
+    "bottles": [
+     {
+      "name": "Aberlour 2003 White Oak",
+      "who": "zombice",
+      "img": "0801.png",
+      "wb": null,
+      "topic": 1131
+     },
+     {
+      "name": "Bladnoch 1992 Berry Bros & Rudd",
+      "who": "Hunter",
+      "img": "0802.png",
+      "wb": null,
+      "topic": null
+     },
+     {
+      "name": "Bruichladdich 12 yo B&T 125th",
+      "who": "Nethar",
+      "img": "0803.png",
+      "wb": null,
+      "topic": 1112
+     },
+     {
+      "name": "Bunnahabhain 1997 WFY",
+      "who": "Hunter",
+      "img": "0804.png",
+      "wb": null,
+      "topic": 1158
+     },
+     {
+      "name": "Glenturret 10 yo",
+      "who": "Nethar",
+      "img": "0805.png",
+      "wb": null,
+      "topic": 1108
+     },
+     {
+      "name": "Springbank 12 yo CS Batch 2",
+      "who": "Króča",
+      "img": "0806.png",
+      "wb": null,
+      "topic": 1115
+     },
+     {
+      "name": "Nikka Taketsuru 12 yo",
+      "who": "zombice",
+      "img": "0807.png",
+      "wb": null,
+      "topic": 1133
+     },
+     {
+      "name": "Tullibardine Port Finish",
+      "who": "Króča",
+      "img": "0808.png",
+      "wb": null,
+      "topic": 1114
+     }
+    ],
+    "notes": [
+     "Host: zombice"
+    ],
+    "photos": [
+     "f8-1.jpg",
+     "f8-2.jpg"
+    ]
+   },
+   {
+    "n": 9,
+    "date": "27. 9. 2014",
+    "place": "Runářov",
+    "bottles": [
+     {
+      "name": "Balvenie 17 yo Peated Cask",
+      "who": "Króča",
+      "img": "0901.png",
+      "wb": null,
+      "topic": 917
+     },
+     {
+      "name": "Bowmore White Sands",
+      "who": "Rescue",
+      "img": "0902.png",
+      "wb": null,
+      "topic": 1530
+     },
+     {
+      "name": "Lagavulin 1996 DE",
+      "who": "Nethar",
+      "img": "0903.png",
+      "wb": null,
+      "topic": 1501
+     },
+     {
+      "name": "Laphroaig CS #006",
+      "who": "petr.domansky",
+      "img": "0904.png",
+      "wb": null,
+      "topic": 1529
+     },
+     {
+      "name": "McCarthy's Oregon 3 yo",
+      "who": "Króča",
+      "img": "0905.png",
+      "wb": null,
+      "topic": 1541
+     },
+     {
+      "name": "Poit Dhubh 12 yo",
+      "who": "Hunter",
+      "img": "0906.png",
+      "wb": null,
+      "topic": 1495
+     },
+     {
+      "name": "Talisker 2001 DE",
+      "who": "Nethar",
+      "img": "0907.png",
+      "wb": null,
+      "topic": 1500
+     },
+     {
+      "name": "Te Bheag Nan Eilean",
+      "who": "Hunter",
+      "img": "0908.png",
+      "wb": null,
+      "topic": 1494
+     }
+    ],
+    "notes": [
+     "Téma: rašelina",
+     "Hosté: Petr Domanský a Rescue"
+    ],
+    "video": "emupi3clNDk",
+    "photos": [
+     "f9-1.jpg",
+     "f9-2.jpg",
+     "f9-3.jpg",
+     "f9-4.jpg",
+     "f9-5.jpg"
+    ]
+   },
+   {
+    "n": 10,
+    "date": "16.–17. 10. 2015",
+    "place": "Hradec Králové",
+    "notes": [
+     "Téma: sherry"
+    ],
+    "photos": [
+     "f10-1.jpg",
+     "f10-2.jpg",
+     "f10-3.jpg",
+     "f10-4.jpg",
+     "f10-5.jpg"
+    ],
+    "bottles": [
+     {
+      "name": "Glendronach 1996",
+      "who": null,
+      "img": "1001.png",
+      "wb": 18797,
+      "topic": 1250
+     },
+     {
+      "name": "Glenfarclas 21 yo",
+      "who": null,
+      "img": "1002.png",
+      "wb": 139,
+      "topic": 1875
+     },
+     {
+      "name": "Kilkerran Work in Progress",
+      "who": null,
+      "img": "1003.png",
+      "wb": 55185,
+      "topic": 2024
+     },
+     {
+      "name": "Slyrs Oloroso Faß",
+      "who": null,
+      "img": "1004.png",
+      "wb": 54578,
+      "topic": 30
+     },
+     {
+      "name": "Tobermory 15 yo",
+      "who": null,
+      "img": "1005.png",
+      "wb": 2948,
+      "topic": 1876
+     },
+     {
+      "name": "Tullibardine 1993 Sherry Wood",
+      "who": null,
+      "img": "1006.png",
+      "wb": 20616,
+      "topic": 2025
+     }
+    ]
+   }
+  ],
+  "about": {
+   "claim": [
+    "Degustujeme whisky",
+    "A dobře se bavíme!"
+   ],
+   "facts": [
+    [
+     "Oficiální degustace",
+     "V současné době se scházíme každý rok střídavě u jednoho ze členů Bratrstva, abychom strávili minimálně jeden společný večer nad lahodnou whisky."
+    ],
+    [
+     "Lahve whisky",
+     "Sadu lahví na každou degustaci pečlivě sestavujeme, diskutujeme, dbáme na zajímavost každé z nich. Podmínkou je, že danou whisky všichni ochutnáváme na degustaci poprvé v životě."
+    ],
+    [
+     "Exkluzivní hosté",
+     "Jsme rádi, když naše pozvání přijmou zajímaví hosté, se kterými poté společně degustujeme. Pozvánky jsou vzácné, hosté se neopakují."
+    ]
+   ],
+   "motto": "Jedinečné okamžiky, jedinečné lahve whisky, jedineční lidé :-)",
+   "pillars": [
+    [
+     "Rašelina",
+     "Milujeme rašelinné whisky. Milujeme nerašelinné whisky. Milujeme whisky!"
+    ],
+    [
+     "Zodpovědnost",
+     "Každá degustace má pevná pravidla, pečlivé plánování, statistické výstupy. Jsme prostě mocní!"
+    ],
+    [
+     "Vždy připraveni",
+     "Najdete nás téměř každý den na diskuzním fóru. Když nepijeme, jsme online. Když pijeme, jsme taky online!"
+    ]
+   ],
+   "teamIntro": "Očicháváme, píšeme, pijeme, píšeme, necháváme doznívat, píšeme. Whisky je naše vášeň!",
+   "team": [
+    [
+     "Nethar",
+     "Hradecký ředitel",
+     "Martin Doležal",
+     "nethar.png",
+     "Má rád whisky a počítače, proto se stal administrátorem diskuzního fóra. Ve volném čase (když nepije) běhá, rád cestuje a čte dobré knihy. Sherry a rašelina jsou dva styly, které momentálně zbožňuje."
+    ],
+    [
+     "Hunter",
+     "Českolipský ředitel",
+     "Roman Závodský",
+     "hunter.png",
+     "Zakládající člen Bratrstva rašeliny. Moderátor diskuzního fóra. Ve volném čase, když nepije whisky, pije něco jiného nebo neomylně nalezne jakoukoliv kešku ukrytou do 1000 km od České Lípy."
+    ],
+    [
+     "Króča",
+     "Olomoucký ředitel",
+     "Jan Kročil",
+     "kroca.png",
+     "Zakládající člen Bratrstva rašeliny. Mistr kulinářský a hostitel v legendární runářovské chatičce, kde se odehrávají ty nejkouřovější degustace."
+    ]
+   ],
+   "quotes": [
+    "Nevěřil jsem tomu, ale fakt toho tolik vypijou.",
+    "Když jsem je poprve uviděl, hned mi to bylo jasný! Ptáte se co? No comment...",
+    "Jejich recenze jsou neskutečně kvalitní a inspirující. Neznám erudovanější odborníky na whisky v České republice, kteří se scházejí v chatičce v Runářově.",
+    "Vzhlížím k nim s úctou a pokorou. Jakmile ušetřím na nějakou láhev navíc, hned jim ji pošlu k recenzi. Vezměte si ze mě příklad, je to pro lidstvo!"
+   ]
+  }
+ }
+}

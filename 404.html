@@ -10,7 +10,9 @@
   const t = q.get('t'), f = q.get('f'), u = q.get('u');
   const p = q.get('p') || (location.hash.match(/^#p(\d+)/) || [])[1];
   let target = '#/';
-  if (/lahve\.php/.test(path)) target = '#/lahve';
+  if (/^\/bratrstvo/.test(path)) target = '#/akce/bratrstvo';
+  else if (/^\/(hkdegu|hradeckedegustace)/.test(path)) target = '#/akce/hradec';
+  else if (/lahve\.php/.test(path)) target = '#/lahve';
   else if (/\/forum\/recenze/.test(path)) target = '#/recenze';
   else if (/viewtopic\.php/.test(path) && (t || p)) {
     let tid = t;

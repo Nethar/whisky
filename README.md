@@ -48,3 +48,8 @@ python3 -m http.server
 
 Po změně `assets/` zvyšte `?v=` u odkazů v `index.html`, ať prohlížeče nevezmou starou verzi z mezipaměti
 (GitHub Pages ji drží až 10 minut).
+
+## Soukromé akce
+`#/akce` (odkaz v patičce) obsahuje předělané samostatné weby Hradeckých degustací a Bratrstva rašeliny.
+Data: `python3 tools/private_events.py <hkdegu> <bratrstvo/web/bratrstvo> data/akce.json`, obrázky v `img/akce/`.
+Ze skrytých fór se nic nepřebírá, jen obsah obou dříve veřejných webů.

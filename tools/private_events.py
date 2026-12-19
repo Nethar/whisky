@@ -1,0 +1,262 @@
+"""Convert the old standalone sites (Hradecké degustace, Bratrstvo rašeliny) into data/akce.json.
+Usage: python3 tools/private_events.py HKDEGU_DIR BRATRSTVO_WEB_DIR OUT_JSON
+"""
+import re, sys, json, html
+from bs4 import BeautifulSoup
+
+PEOPLE_PHOTOS = set()  # Martin 2026-12-20: the old sites were public, keep all photos
+
+def txt(s): return re.sub(r'\s+', ' ', html.unescape(s)).strip()
+
+def lines(p):
+    """split a <p> into text lines on <br>, keeping first link per line"""
+    out = []; cur = []; link = None
+    for el in p.children:
+        if getattr(el, 'name', None) == 'br':
+            out.append((txt(''.join(cur)), link)); cur = []; link = None
+        elif getattr(el, 'name', None) == 'img':
+            continue
+        else:
+            s = el.get_text() if hasattr(el, 'get_text') else str(el)
+            if getattr(el, 'name', None) == 'a' and not link: link = el.get('href')
+            if getattr(el, 'name', None) and el.find('a') and not link: link = el.find('a').get('href')
+            cur.append(s)
+    out.append((txt(''.join(cur)), link))
+    return [(t, l) for t, l in out if t]
+
+def num(s):
+    s = s.replace(',', '.').replace('°C', '').replace('\xa0', ' ').strip()
+    try: return float(s)
+    except ValueError: return None
+
+def wbid(u):
+    m = re.search(r'whisky/(\d+)', u or ''); return int(m.group(1)) if m else None
+
+def hk(dirn):
+    raw = open(dirn + '/index.html', encoding='utf-8').read()
+    chunks = re.split(r'(?=<section id=")', raw)
+    secs = {}
+    for c in chunks:
+        m = re.match(r'<section id="([^"]+)"', c)
+        if m: secs[m.group(1)] = BeautifulSoup(c, 'html.parser')
+    events = []
+    for n in range(1, 13):
+        s = secs.get(f'degustace{n}')
+        if not s: continue
+        h2 = s.find('h2'); date = txt(h2.find_next('p').get_text())
+        paras = []
+        for d in s.find_all('div', class_=re.compile(r'4u')):
+            if d.find('header'): continue
+            for p in d.find_all('p'):
+                t = txt(p.get_text('\n')).strip()
+                if t: paras.append(txt(p.decode_contents().replace('<br>', ' · ').replace('<br/>', ' · ')))
+        paras = [BeautifulSoup(x, 'html.parser').get_text() for x in paras]
+        ev = {'n': n, 'title': txt(h2.get_text()), 'date': date, 'text': paras, 'pairs': [], 'tables': [], 'photos': [], 'recipes': []}
+        if date.startswith('XX'): ev['future'] = True
+        g = s.find('span', class_='image')
+        if g and g.find('img'): ev['group'] = g.find('img')['src'].split('/')[-1]
+        j = secs.get(f'degustace{n}_jidla')
+        if j and n == 9:
+            p = j.find('p'); cur = None; mode = 'list'
+            for t, l in lines(p) + [('', None)]:
+                pass
+            # parse bold-separated blocks
+            blocks = re.split(r'<b>(.*?)</b>', p.decode_contents())
+            # blocks: [pre, title1, body1, title2, body2...]
+            for i in range(1, len(blocks), 2):
+                title = txt(blocks[i]); body = BeautifulSoup(blocks[i+1].replace('<br/>', '\n').replace('<br>', '\n'), 'html.parser')
+                if title.startswith('Degustované'):
+                    for a in body.find_all('a'):
+                        ev['pairs'].append({'whisky': txt(a.get_text()), 'wb': wbid(a.get('href'))})
+                else:
+                    ls = [txt(x) for x in body.get_text().split('\n') if txt(x)]
+                    ing = []; steps = []
+                    for x in ls:
+                        (ing if len(x) < 40 and not x.endswith('.') else steps).append(x)
+                    ev['recipes'].append({'title': title, 'ingredients': ing, 'steps': ' '.join(steps)})
+        elif j:
+            for row in j.find_all('div', class_='row'):
+                cells = [c for c in row.find_all('div', recursive=False)]
+                ps = [c.find('p') for c in cells if c.find('p')]
+                ps = [p for p in ps if txt(p.get_text()) or p.find('img')]
+                if not ps: continue
+                if n >= 10 and len(ps) == 2:  # whisky cell + food cell
+                    a = ps[0].find('a'); img_w = ps[0].find('img'); img_f = ps[1].find('img')
+                    fl = [t for t, _ in lines(ps[1])]
+                    ev['pairs'].append({'whisky': txt(a.get_text()) if a else lines(ps[0])[0][0], 'wb': wbid(a.get('href') if a else None),
+                        'food': fl[-1] if fl else None, 'foodOrig': fl[0] if len(fl) > 1 else None,
+                        'img': img_f['src'].split('/')[-1] if img_f else None, 'imgW': img_w['src'].split('/')[-1] if img_w else None})
+                    continue
+                for p in ps:
+                    img = p.find('img'); ls = lines(p)
+                    if not ls: continue
+                    who = None; link = None; bonus = False; note = None
+                    if ls[-1][0].startswith('('):
+                        m = re.match(r'\((.*?)[;)]', ls[-1][0]); who = m.group(1).split(',')[0].strip() if m else None
+                        bonus = 'bonus' in ls[-1][0]; link = ls[-1][1]; ls = ls[:-1]
+                    whisky = (ls[0][0] if ls else None)
+                    if whisky and whisky.startswith('Admore'): whisky = 'Ardmore' + whisky[6:]  # typo on the old site
+                    food = ls[1][0] if len(ls) > 1 else None
+                    pr = {'whisky': whisky, 'food': food, 'who': who, 'wb': wbid(link), 'img': img['src'].split('/')[-1] if img else None}
+                    if link and 'whiskybase' not in link: pr['link'] = link
+                    if bonus: pr['bonus'] = True
+                    ev['pairs'].append(pr)
+        v = secs.get(f'degustace{n}_vysledky') or secs.get(f'degustace{n}_vysledek')
+        if v:
+            for tb in v.find_all('table'):
+                h = tb.find_previous(['h3', 'h4']); name = txt(h.get_text()) if h else 'Výsledky'
+                rows = [[txt(td.get_text()) for td in tr.find_all(['td', 'th'])] for tr in tb.find_all('tr')]
+                head = rows[0][1:]; people = []; total = None; order = None
+                for r in rows[1:]:
+                    if not r or not any(r): continue
+                    if r[0] in ('Celkem', 'Průměr'): total = [num(x) for x in r[1:]]
+                    elif r[0] in ('', 'Pořadí') and r[1:2] and (r[1] == 'Pořadí' or r[0] == 'Pořadí'):
+                        order = r[2:] if r[1] == 'Pořadí' else r[1:]
+                    else: people.append({'who': {'Jerry': 'Jerry1', 'Salam': 'salam15'}.get(r[0], r[0]), 'v': [num(x) for x in r[1:]]})
+                head = [re.sub(r'\s*\+\s*\+\s*', ' + ', x) for x in head]
+                unit = '°C' if '°C' in tb.get_text() else None
+                ev['tables'].append({'unit': unit, 'name': name, 'cols': head, 'rows': people, 'total': total, 'order': order})
+        # photos for this tasting from #photo section and inline (degu11)
+        events.append(ev)
+    # extra photos
+    ph = [i['src'].split('/')[-1] for i in BeautifulSoup(raw, 'html.parser').find_all('img') if '/photos/' in i['src']]
+    ph = [p for p in dict.fromkeys(ph) if p[:-4] not in PEOPLE_PHOTOS]
+    for p in ph:
+        m = re.match(r'degu(\d+)_photo', p) or re.match(r'teaser0?(\d+)', p)
+        n = int(m.group(1))
+        for ev in events:
+            if ev['n'] == n: ev['photos'].append(p)
+    videos = re.findall(r'youtube\.com/embed/([\w-]+)', raw)
+    # attach videos by order in #photo: AI_w9 after degu05 photos (=> 5), PH8Q after degu06 (=> 6)
+    vid_map = {}
+    for m in re.finditer(r'(degu(\d+)_photo\d|youtube\.com/embed/([\w-]+))', secs['photo'].decode()):
+        if m.group(2): last = int(m.group(2))
+        else: vid_map[m.group(3)] = last
+    for vid, n in vid_map.items():
+        for ev in events:
+            if ev['n'] == n: ev.setdefault('videos', []).append(vid)
+    people = []
+    for s in secs['people'].find_all('section'):
+        if s.get('id') == 'people': continue
+        people.append({'img': s.find('img')['src'].split('/')[-1], 'name': txt(s.find('h3').get_text()), 'bio': txt(s.find('p').get_text()).strip('"„“ ')})
+    intro = txt(secs['people'].find('header').find('p').get_text())
+    return {'events': events, 'people': people, 'peopleIntro': intro}
+
+ROMAN = {'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6, 'VII': 7, 'VIII': 8, 'IX': 9, 'X': 10}
+
+def br(dirn):
+    raw = open(dirn + '/index.html', encoding='utf-8').read()
+    soup = BeautifulSoup(raw, 'html.parser')
+    events = []; cur = None
+    lah = soup.find(id='lahve')
+    for el in lah.find_all(['h3', 'h4', 'h5', 'p', 'div', 'img', 'a']):
+        pass
+    text = lah.decode()
+    # walk tokens: headings with "degustace", bottle blocks with img bottles/xxxx
+    toks = re.split(r'(<img[^>]*bottles/\d+\.png[^>]*>)', text)
+    head_re = re.compile(r'([IVX]+)\. degustace, ([\d. ]+), ([^<]+)')
+    for i, t in enumerate(toks):
+        if 'bottles/' in t and t.startswith('<img'):
+            code = re.search(r'bottles/(\d+)\.png', t).group(1)
+            nxt = BeautifulSoup(toks[i+1], 'html.parser')
+            links = nxt.find_all('a'); words = [txt(x) for x in nxt.get_text('\n').split('\n') if txt(x)]
+            name = words[0]; who = words[2] if len(words) > 2 else None
+            wb = None; topic = None
+            for a in links:
+                h = a.get('href', '')
+                if 'whiskybase' in h: wb = wbid(h)
+                m = re.search(r'[?&]t=(\d+)', h)
+                if m: topic = int(m.group(1))
+            cur['bottles'].append({'name': name, 'who': who, 'img': code + '.png', 'wb': wb, 'topic': topic})
+            # headings inside the tail of this token
+            for m in head_re.finditer(BeautifulSoup(toks[i+1], 'html.parser').get_text(' ')):
+                pass
+        seg = BeautifulSoup(t, 'html.parser').get_text('\n')
+        for line in [txt(x) for x in seg.split('\n') if txt(x)]:
+            m = head_re.match(line)
+            if m:
+                cur = {'n': ROMAN[m.group(1)], 'date': m.group(2).strip(), 'place': m.group(3).strip(), 'bottles': [], 'notes': []}
+                events.append(cur)
+            elif cur and (line.startswith('Host') or line.startswith('Téma')):
+                cur['notes'].append(line)
+    vids = {}
+    for m in re.finditer(r'<h3>([IVX]+)\. degustace</h3>\s*<iframe[^>]*embed/([\w-]+)', raw):
+        vids[ROMAN[m.group(1)]] = m.group(2)
+    for e in events:
+        if e['n'] in vids: e['video'] = vids[e['n']]
+    photos = {}
+    for m in re.finditer(r'prettyPhotoImages/degu(\d+)-(\d+)\.jpg', raw):
+        photos.setdefault(int(m.group(1)), []).append(f'f{m.group(1)}-{m.group(2)}.jpg')
+    for e in events: e['photos'] = list(dict.fromkeys(photos.get(e['n'], [])))
+    about = {
+        'claim': ['Degustujeme whisky', 'A dobře se bavíme!'],
+        'facts': [
+            ['Oficiální degustace', 'V současné době se scházíme každý rok střídavě u jednoho ze členů Bratrstva, abychom strávili minimálně jeden společný večer nad lahodnou whisky.'],
+            ['Lahve whisky', 'Sadu lahví na každou degustaci pečlivě sestavujeme, diskutujeme, dbáme na zajímavost každé z nich. Podmínkou je, že danou whisky všichni ochutnáváme na degustaci poprvé v životě.'],
+            ['Exkluzivní hosté', 'Jsme rádi, když naše pozvání přijmou zajímaví hosté, se kterými poté společně degustujeme. Pozvánky jsou vzácné, hosté se neopakují.']],
+        'motto': 'Jedinečné okamžiky, jedinečné lahve whisky, jedineční lidé :-)',
+        'pillars': [
+            ['Rašelina', 'Milujeme rašelinné whisky. Milujeme nerašelinné whisky. Milujeme whisky!'],
+            ['Zodpovědnost', 'Každá degustace má pevná pravidla, pečlivé plánování, statistické výstupy. Jsme prostě mocní!'],
+            ['Vždy připraveni', 'Najdete nás téměř každý den na diskuzním fóru. Když nepijeme, jsme online. Když pijeme, jsme taky online!']],
+        'teamIntro': 'Očicháváme, píšeme, pijeme, píšeme, necháváme doznívat, píšeme. Whisky je naše vášeň!',
+        'team': [
+            ['Nethar', 'Hradecký ředitel', 'Martin Doležal', 'nethar.png', 'Má rád whisky a počítače, proto se stal administrátorem diskuzního fóra. Ve volném čase (když nepije) běhá, rád cestuje a čte dobré knihy. Sherry a rašelina jsou dva styly, které momentálně zbožňuje.'],
+            ['Hunter', 'Českolipský ředitel', 'Roman Závodský', 'hunter.png', 'Zakládající člen Bratrstva rašeliny. Moderátor diskuzního fóra. Ve volném čase, když nepije whisky, pije něco jiného nebo neomylně nalezne jakoukoliv kešku ukrytou do 1000 km od České Lípy.'],
+            ['Króča', 'Olomoucký ředitel', 'Jan Kročil', 'kroca.png', 'Zakládající člen Bratrstva rašeliny. Mistr kulinářský a hostitel v legendární runářovské chatičce, kde se odehrávají ty nejkouřovější degustace.']],
+        'quotes': [
+            'Nevěřil jsem tomu, ale fakt toho tolik vypijou.',
+            'Když jsem je poprve uviděl, hned mi to bylo jasný! Ptáte se co? No comment...',
+            'Jejich recenze jsou neskutečně kvalitní a inspirující. Neznám erudovanější odborníky na whisky v České republice, kteří se scházejí v chatičce v Runářově.',
+            'Vzhlížím k nim s úctou a pokorou. Jakmile ušetřím na nějakou láhev navíc, hned jim ji pošlu k recenzi. Vezměte si ze mě příklad, je to pro lidstvo!'],
+    }
+    return {'events': events, 'about': about}
+
+
+def add_bratrstvo_x(br):
+    """X. degustace (sherry) is only in bratrstvo/degu10/lahve.txt and the bottle images"""
+    names = [('Glendronach 1996', 18797), ('Glenfarclas 21 yo', 139), ('Kilkerran Work in Progress', 55185),
+             ('Slyrs Oloroso Faß', 54578), ('Tobermory 15 yo', 2948), ('Tullibardine 1993 Sherry Wood', 20616)]
+    br['events'].append({'n': 10, 'date': '16.–17. 10. 2015', 'place': 'Hradec Králové', 'notes': ['Téma: sherry'],
+        'photos': [f'f10-{i}.jpg' for i in range(1, 6)], 'bottles': [{'name': n, 'who': None, 'img': f'10{i+1:02d}.png', 'wb': w, 'topic': None} for i, (n, w) in enumerate(names)]})
+
+def link_bottles(out, datadir):
+    """attach forum bottle topic id (= #/lahev/<id>) by WhiskyBase id, else by name"""
+    import unicodedata
+    reviews = json.load(open(datadir + '/reviews.json')); topics = json.load(open(datadir + '/topics.json'))
+    forums = {f['id']: f for f in json.load(open(datadir + '/forums.json'))}
+    T = {t['id']: t for t in topics}
+    bywb = {}
+    for r in reviews:
+        if r.get('wb') and str(r['wb']).isdigit(): bywb.setdefault(int(r['wb']), {}).setdefault(r['t'], 0); bywb[int(r['wb'])][r['t']] += 1
+    def nz(s): return re.sub(r'[^a-z0-9 ]', ' ', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode())
+    STOP = {'yo', 'year', 'old', 'years', 'y', 'the', 'single', 'malt', 'whisky', 'cask', 'sv', 'sftc'}
+    def toks(s): return {w for w in re.sub(r'\bde\b', 'distillers edition', nz(s)).split() if w not in STOP}
+    bott = [t for t in topics if forums.get(t['f'], {}).get('section') in ('whisky', 'spirits')]
+    btoks = [(t, toks(t['title'])) for t in bott]
+    def find(name, wb):
+        if wb and wb in bywb: return max(bywb[wb].items(), key=lambda x: x[1])[0]
+        q = toks(name)
+        if not q: return None
+        first = nz(name).split()[0]
+        best = None; bs = 0
+        for t, tt in btoks:
+            if first not in tt: continue
+            sc = len(q & tt) / len(q | tt)
+            if sc > bs: best, bs = t, sc
+        return best['id'] if best and bs >= 0.6 else None
+    for e in out['hk']['events']:
+        for p in e['pairs']: p['topic'] = find(p['whisky'], p.get('wb'))
+    MANUAL = {"Caol Ila 13 yo Chieftain's": 217, 'Mackmyra The First Edition': 50, 'Braeval 1998 Douglas Laing': 812,
+              'Bruichladdich 12 yo B&T 125th': 1112, 'Laphroaig CS #006': 1529}
+    for e in out['br']['events']:
+        for b in e['bottles']:
+            if not b.get('topic') or b['topic'] not in T: b['topic'] = MANUAL.get(b['name']) or find(b['name'], b.get('wb'))
+    for e in out['hk']['events']:  # images that never existed on the old site
+        for p in e['pairs']:
+            if p.get('img') == 'degu7_8.jpg': p['img'] = None
+
+if __name__ == '__main__':
+    out = {'hk': hk(sys.argv[1]), 'br': br(sys.argv[2])}
+    add_bratrstvo_x(out['br']); link_bottles(out, sys.argv[4] if len(sys.argv) > 4 else 'data')
+    json.dump(out, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
