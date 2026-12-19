@@ -1093,7 +1093,8 @@ function akBrought(evs) {
 function akReveal() {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
   $$('.ak-anim', app).forEach((el, i) => {
-    $$('.ak-bar i, .ak-bt, .ak-totals > div', el).forEach((c, j) => c.style.setProperty('--d', (j * 70) + 'ms'));
+    $$('.ak-bar i, .ak-bt', el).forEach((c, j) => c.style.setProperty('--d', (j * 70) + 'ms'));
+    $$(':scope.ak-totals > div', el).forEach((c, j) => c.style.setProperty('--d', (j * 550) + 'ms')); // results announced slowly, worst first
     io.observe(el);
   });
   return () => io.disconnect();
