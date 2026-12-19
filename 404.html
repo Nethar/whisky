@@ -18,7 +18,6 @@
     target = tid ? `#/t/${tid}${p ? '?p=' + p : ''}` : '#/forum';
   } else if (/viewforum\.php/.test(path) && f) target = `#/f/${f}`;
   else if (/memberlist\.php/.test(path) && u) target = `#/u/${u}`;
-  else if (/\/forum/.test(path)) target = '#/forum';
   location.replace('/' + target);
 })();
 </script></body></html>
