@@ -1089,6 +1089,51 @@ function akBrought(evs) {
   return res;
 }
 
+// reveal-on-scroll: adds .in to .ak-anim elements once visible
+function akReveal() {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+  $$('.ak-anim', app).forEach((el, i) => {
+    $$('.ak-bar i, .ak-bt, .ak-totals > div', el).forEach((c, j) => c.style.setProperty('--d', (j * 70) + 'ms'));
+    io.observe(el);
+  });
+  return () => io.disconnect();
+}
+// crossfading slideshow of group photos; image shown whole over its own blurred copy
+function akSlides(el, slides) {
+  el.innerHTML = slides.map((s, i) => `<a class="ak-slide${i ? '' : ' on'}" href="${s.href}"><span class="ak-slide-bg" style="background-image:url('${s.img}')"></span><img src="${s.img}" alt="${esc(s.title)}" ${i > 1 ? 'loading="lazy"' : ''}><span class="ak-slide-cap"><b>${esc(s.title)}</b>${esc(s.sub)}</span></a>`).join('') +
+    `<div class="ak-dots">${slides.map((_, i) => `<button aria-label="Snímek ${i + 1}" class="${i ? '' : 'on'}" data-i="${i}"></button>`).join('')}</div>`;
+  let cur = 0;
+  const go = i => { cur = (i + slides.length) % slides.length; $$('.ak-slide', el).forEach((s, k) => s.classList.toggle('on', k === cur)); $$('.ak-dots button', el).forEach((b, k) => b.classList.toggle('on', k === cur)); };
+  let t = setInterval(() => go(cur + 1), 4500);
+  el.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; e.preventDefault(); clearInterval(t); go(+b.dataset.i); t = setInterval(() => go(cur + 1), 6000); });
+  return () => clearInterval(t);
+}
+// small step race: who brought how many bottles, evening by evening
+function akRace(el, steps, series, linkName) {
+  const names = Object.keys(series), N = steps.length, rowH = 30;
+  el.innerHTML = `<div class="ak-race-head"><button class="btn ghost ak-play">▶ Přehrát</button><b class="ak-race-step"></b></div><div class="ak-race" style="height:${names.length * rowH}px">${names.map(n => `<div class="ak-race-row" data-n="${esc(n)}"><span>${linkName(n)}</span><i></i><b></b></div>`).join('')}</div>`;
+  const rows = Object.fromEntries($$('.ak-race-row', el).map(r => [r.dataset.n, r]));
+  const draw = k => {
+    const vals = names.map(n => [n, series[n][k]]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const max = Math.max(1, vals[0][1]);
+    vals.forEach(([n, v], r) => { const row = rows[n]; row.style.transform = `translateY(${r * rowH}px)`; row.style.opacity = v ? 1 : .35; $('i', row).style.width = (v / max * 100) + '%'; $('b', row).textContent = v; });
+    $('.ak-race-step', el).textContent = steps[k];
+  };
+  let k = N - 1, t = null;
+  draw(k);
+  const play = () => { clearInterval(t); k = 0; draw(0); t = setInterval(() => { if (++k >= N) { clearInterval(t); t = null; return; } draw(k); }, 900); };
+  $('.ak-play', el).addEventListener('click', play);
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: .4 });
+  io.observe(el);
+  return () => { clearInterval(t); io.disconnect(); };
+}
+function akCumulative(events, key) {
+  const who = {};
+  events.forEach((e, i) => e[key].forEach(b => { if (b.who) (who[b.who] ||= Array(events.length).fill(0))[i]++; }));
+  for (const w in who) for (let i = 1; i < events.length; i++) who[w][i] += who[w][i - 1];
+  return who;
+}
+
 async function akceHome() {
   await loadAkce();
   const hk = AK.hk.events.filter(e => !e.future), br = AK.br.events;
@@ -1143,6 +1188,7 @@ async function hkView() {
       <div class="counter"><b data-count="${Object.keys(brought).length}">0</b><span>dárců lahví</span></div>
     </div>
   </section>
+  <div class="ak-slides" id="ak-slides"></div>
   <h2>Večer po večeru</h2>
   <div class="ak-timeline">${evs.map(e => {
     const img = e.pairs.find(p => p.img)?.img || e.photos[0] || e.group;
@@ -1153,11 +1199,12 @@ async function hkView() {
   <div class="scroll-x"><table class="data ak-fame"><thead><tr><th>Večer</th><th>🥃 Whisky</th><th>🍽️ Jídlo</th><th>💞 Kombinace</th></tr></thead><tbody>
   ${fame.map(({ e, w }) => `<tr><td><a href="#/akce/hradec/${e.n}">${e.n}. · ${esc(akYear(e.date))}</a></td><td>${(w.whisky || []).map(esc).join(', ')}</td><td>${(w.food || []).map(esc).join(', ')}</td><td>${(w.combo || []).map(esc).join(', ')}</td></tr>`).join('')}
   </tbody></table></div></div>
-  <div class="grid2">
+  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru.</p><div id="ak-race"></div></div>
+  <div class="grid2 ak-anim">
     <div class="panel"><h3>Kdo přinesl kolik lahví</h3>${Object.entries(brought).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(brought)) * 100}%"></i><b>${n}</b></div>`).join('')}</div>
     <div class="panel"><h3>Kdo u toho byl nejčastěji</h3><p class="muted">Počítáno z bodovacích tabulek (ty máme pro ${evs.filter(e => e.tables.length).length} večerů).</p>${Object.entries(attend).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(attend)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
   </div>
-  <div class="panel"><h3>Čí lahev chutnala nejvíc</h3><p class="muted">Průměrné umístění whisky, kterou kdo přinesl, v bodování whisky daného večera (100 % = vždycky vyhrála, 0 % = vždycky poslední). Jen pro večery, kdy se whisky bodovaly.</p>
+  <div class="panel ak-anim"><h3>Čí lahev chutnala nejvíc</h3><p class="muted">Průměrné umístění whisky, kterou kdo přinesl, v bodování whisky daného večera (100 % = vždycky vyhrála, 0 % = vždycky poslední). Jen pro večery, kdy se whisky bodovaly.</p>
   ${(() => { const by = {}; for (const r of brRes) (by[r.who] ||= []).push(r); return Object.entries(by).map(([w, rs]) => [w, rs, rs.reduce((a, r) => a + r.score, 0) / rs.length]).sort((a, b) => b[2] - a[2]).map(([w, rs, sc]) => `<div class="ak-bar ak-bar-wide"><span>${akWho(w)}</span><i style="width:${Math.max(3, sc * 100).toFixed(0)}%" data-tip="${rs.map(r => `${r.n}. degustace: <b>${esc(r.whisky)}</b> – ${r.place}. z ${r.of}`).join('<br>')}"></i><b>${Math.round(sc * 100)} %</b></div>`).join(''); })()}
   <p class="dim">Najeď na pruh a uvidíš jednotlivé lahve.</p></div>
   <h2>Účastníci</h2><p class="muted">${esc(AK.hk.peopleIntro)}</p>
@@ -1167,7 +1214,9 @@ async function hkView() {
   ${pairs.map(p => `<tr><td><a href="#/akce/hradec/${p.n}">${p.n}.</a></td><td>${akBottle(p.whisky, p.topic)}${p.bonus ? ' <span class="pill">bonus</span>' : ''}</td><td>${esc(p.food || '')}</td><td>${akWho(p.who)}</td></tr>`).join('')}
   </tbody></table></div></div>`;
   animateCounters(app);
-  akCleanups(akLightbox());
+  const slides = evs.filter(e => e.group).map(e => ({ img: 'img/akce/hk/' + e.group, href: '#/akce/hradec/' + e.n, title: e.title, sub: ' · ' + akDate(e.date) }));
+  akCleanups(akLightbox(), akReveal(), akSlides($('#ak-slides'), slides),
+    akRace($('#ak-race'), evs.map(e => `${e.n}. degustace · ${akDate(e.date)}`), akCumulative(evs, 'pairs'), akWho));
 }
 
 // rank table rendered as a heat grid (1 = best) + total bar per column
@@ -1187,7 +1236,7 @@ function akRankTable(t) {
   <tr class="tot"><td>Součet</td>${t.total.map(v => `<td class="num">${String(v).replace('.', ',')}</td>`).join('')}</tr>
   ${t.order ? `<tr class="tot"><td>Pořadí</td>${t.order.map((o, i) => `<td class="num">${win.includes(t.cols[i]) ? '🏆 ' : ''}${esc(o)}</td>`).join('')}</tr>` : ''}
   </tbody></table></div>
-  <div class="ak-totals">${t.cols.map((c, i) => ({ c, v: t.total[i] })).sort((a, b) => a.v - b.v).map(({ c, v }) => `<div><span>${esc(c)}</span><i style="width:${(8 + (tmax - v) / Math.max(1, tmax - tmin) * 92).toFixed(0)}%"></i><b>${String(v).replace('.', ',')}</b></div>`).join('')}</div>
+  <div class="ak-totals ak-anim">${t.cols.map((c, i) => ({ c, v: t.total[i] })).sort((a, b) => a.v - b.v).map(({ c, v }) => `<div class="${v === tmin ? 'win' : ''}"><span>${v === tmin ? '🏆 ' : ''}${esc(c)}</span><i style="width:${(8 + (tmax - v) / Math.max(1, tmax - tmin) * 92).toFixed(0)}%"></i><b>${String(v).replace('.', ',')}</b></div>`).reverse().join('')}</div>
   <details class="table-view"><summary>Jak číst graf</summary>Čím delší pruh, tím lépe se položka umístila (nižší součet pořadí).</details></div>`;
 }
 
@@ -1219,7 +1268,7 @@ async function hkEvent(n) {
     if (ev.key === 'ArrowRight' && next) location.hash = `#/akce/hradec/${next.n}`;
   };
   document.addEventListener('keydown', keys);
-  akCleanups(akLightbox(), akVideoClicks(), () => document.removeEventListener('keydown', keys));
+  akCleanups(akLightbox(), akReveal(), () => document.removeEventListener('keydown', keys));
 }
 
 async function brView() {
@@ -1254,16 +1303,17 @@ async function brView() {
     <div class="ak-br-head"><div><div class="kicker">${esc(e.place)} · ${esc(akDate(e.date))}</div><h3>${ROMAN_N[e.n]}. degustace</h3>${e.notes.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
 </div>
     ${e.photos?.length ? `<div class="ak-strip">${e.photos.map(p => akImg('br/' + p, ROMAN_N[e.n] + '. degustace · ' + e.place)).join('')}</div>` : ''}
-    <div class="ak-shelf">${e.bottles.map(b => `<div class="ak-bt">${akImg('br/' + b.img, b.name)}<div>${akBottle(b.name, b.topic)}</div>${b.who ? `<small>${akWho(b.who)}</small>` : ''}${b.wb ? `<small>${akWB(b.wb)}</small>` : ''}</div>`).join('')}</div>
+    <div class="ak-shelf ak-anim">${e.bottles.map(b => `<div class="ak-bt">${akImg('br/' + b.img, b.name)}<div>${akBottle(b.name, b.topic)}</div>${b.who ? `<small>${akWho(b.who)}</small>` : ''}${b.wb ? `<small>${akWB(b.wb)}</small>` : ''}</div>`).join('')}</div>
   </section>`).join('')}
-  <div class="grid2">
+  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, degustace po degustaci (u X. degustace nevíme, kdo co přinesl).</p><div id="ak-race"></div></div>
+  <div class="grid2 ak-anim">
     <div class="panel"><h3>Kdo kolik lahví přinesl</h3>${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(by)) * 100}%"></i><b>${n}</b></div>`).join('')}<p class="dim">U X. degustace nevíme, kdo co přinesl.</p></div>
     <div class="panel"><h3>Kde se degustovalo</h3>${Object.entries(places).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<div class="ak-bar"><span>${esc(p)}</span><i style="width:${n / Math.max(...Object.values(places)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
   </div>
   <h2>Co o nás říkají kolegové</h2>
   <div class="grid2 ak-quotes">${about.quotes.map(q => `<blockquote class="panel">„${esc(q)}“<footer class="dim">člen fóra, který si nepřál být jmenován</footer></blockquote>`).join('')}</div>`;
   animateCounters(app);
-  akCleanups(akLightbox(), akVideoClicks());
+  akCleanups(akLightbox(), akReveal(), akRace($('#ak-race'), events.map(e => `${ROMAN_N[e.n]}. degustace · ${e.place}`), akCumulative(events, 'bottles'), akWho));
 }
 
 // ---------- boot ----------
