@@ -193,12 +193,19 @@ function reviewCard(r, note = '') {
       <div style="margin-top:6px">${r.score ? `<span class="pill score">${esc(r.score)} b.</span>` : ''}${r.abv ? `<span class="pill">${String(r.abv).replace('.', ',')} %</span>` : ''}</div>
     </div></a>`;
 }
+const RANK_TIER = { 'admin.png': 3, 'moderator.png': 3, 'guru.png': 3, 'profesional.png': 3, 'znalec.png': 2, 'newmake.png': 1, 'abstinent.png': 0, 'ozdoba.png': 2, 'zlobicak.png': 1, 'pravopysec.png': 1, 'hacker.png': 1 };
+const GLASS = '<svg viewBox="0 0 12 16" width="9" height="12" aria-hidden="true"><path d="M2 1h8l-.8 9a3 3 0 0 1-6.4 0z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2.6 6h6.8l-.5 4a2.4 2.4 0 0 1-5.8 0z" fill="currentColor"/><path d="M6 13v2M3.5 15h5" stroke="currentColor" stroke-width="1.2"/></svg>';
+function rankBadge(u, big) {
+  if (!u?.rank) return '';
+  const n = RANK_TIER[u.rankImg] ?? 1, staff = /admin|moderator/.test(u.rankImg || '');
+  return `<span class="rank-badge ${staff ? 'staff' : ''} ${big ? 'big' : ''}" title="${esc(u.rank)}">${GLASS.repeat(n)}<span>${esc(u.rank)}</span></span>`;
+}
 function initials(n) { return esc((n || '?').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase() || '?'); }
 function avatarColor(id) { const h = hash(id) % 360; return `hsl(${(h % 60) + 15} 65% ${45 + (h % 20)}%)`; }
 function userCard(u) {
   return `<a class="card ucard ${u.deleted ? 'gone' : ''}" href="#/u/${encodeURIComponent(u.id)}">
     <div class="avatar" style="background:${avatarColor(u.id)}">${initials(u.name)}</div>
-    <div><b>${esc(u.name)}</b>${u.deleted ? '<span class="badge-gone">bývalý člen</span>' : ''}
+    <div><b>${esc(u.name)}</b>${u.deleted ? '<span class="badge-gone">bývalý člen</span>' : ''} ${rankBadge(u)}
       <div class="meta">${plural(u.reviews, 'recenze', 'recenze', 'recenzí')} · ${plural(u.posts, 'příspěvek', 'příspěvky', 'příspěvků')}</div>
       <div class="meta">${year(u.first)}–${year(u.last)}</div></div></a>`;
 }
@@ -388,7 +395,7 @@ async function topicView(id, asBottle, page = 1) {
     ${pager()}
     <div>${posts.slice((page - 1) * PAGE, page * PAGE).map(p => {
       const u = D.U[p.u];
-      return `<article class="post" id="p${p.id}"><div class="who">${userLink(p.u)}${u?.deleted ? '<div class="badge-gone">bývalý člen</div>' : ''}${u?.rankImg ? `<img src="assets/ranks/${esc(u.rankImg)}" alt="${esc(u.rank)}" title="${esc(u.rank)}">` : ''}<div>${date(p.t)}</div></div><div class="body">${p.h}</div></article>`;
+      return `<article class="post" id="p${p.id}"><div class="who">${userLink(p.u)}${u?.deleted ? '<div class="badge-gone">bývalý člen</div>' : ''}${rankBadge(u)}<div>${date(p.t)}</div></div><div class="body">${p.h}</div></article>`;
     }).join('')}</div>
     ${pager()}`;
   for (const img of $$('img.ext', app)) img.addEventListener('error', () => img.replaceWith(Object.assign(document.createElement('span'), { className: 'att', textContent: '🖼 obrázek už není dostupný' })));
@@ -437,7 +444,7 @@ function userView(id) {
   const days = Math.round((u.last - u.first) / 86400);
   app.innerHTML = `<div class="hero" style="grid-template-columns:auto 1fr;gap:24px;padding-top:10px">
     <div class="avatar" style="width:110px;height:110px;font-size:2.6rem;background:${avatarColor(u.id)}">${initials(u.name)}</div>
-    <div><div class="kicker">${u.deleted ? 'Bývalý člen' : esc(u.rank || 'Člen fóra')}</div><h1>${esc(u.name)} ${u.rankImg ? `<img class="rank-img" style="height:26px" src="assets/ranks/${esc(u.rankImg)}" alt="">` : ''}</h1>
+    <div><div class="kicker">${u.deleted ? 'Bývalý člen' : 'Člen fóra'}</div><h1>${esc(u.name)}</h1>${rankBadge(u, true)}
     <p class="muted">${u.reg ? `Registrace ${date(u.reg)} · ` : ''}první příspěvek ${date(u.first)}, poslední ${date(u.last)} (${fmt(days)} dní na fóru)</p></div></div>
     <div class="counters" style="grid-template-columns:repeat(4,1fr)">
       <div class="counter"><b data-count="${u.posts}">0</b><span>příspěvků</span></div>
@@ -469,8 +476,8 @@ function searchView(q) {
   const users = D.users.filter(u => norm(u.name).includes(n)).slice(0, 30);
   const topics = D.topics.filter(t => norm(t.title).includes(n) && D.F[t.f].section === 'general').slice(0, 40);
   app.innerHTML = `<h1>Hledání: ${esc(q)}</h1>
-  ${users.length ? `<h2>Lidé</h2><div class="cards">${users.map(userCard).join('')}</div>` : ''}
-  <h2>Lahve (${bottles.length})</h2><div class="cards">${bottles.map(b => `<a class="card bcard" href="#/lahev/${b.id}">${bottleSVG(b.id, b.color, 46, 92)}<div><h3>${esc(b.title)}</h3><div class="meta">${esc(forumLabel(b.f))} · ${plural(b.reviews.length, 'recenze', 'recenze', 'recenzí')}</div></div></a>`).join('') || '<p class="dim">Nic.</p>'}</div>
+  ${users.length ? `<h2>Lidé (${users.length})</h2><div class="cards">${users.map(userCard).join('')}</div>` : ''}
+  <h2>Lahve, které mají „${esc(q)}“ v názvu (${bottles.length})</h2>${users.length ? `<p class="muted">Recenze lidí najdete v jejich profilu nebo <a href="#/recenze?u=${encodeURIComponent(users[0].id)}&v=table">v tabulce recenzí</a>.</p>` : ''}<div class="cards">${bottles.map(b => `<a class="card bcard" href="#/lahev/${b.id}">${bottleSVG(b.id, b.color, 46, 92)}<div><h3>${esc(b.title)}</h3><div class="meta">${esc(forumLabel(b.f))} · ${plural(b.reviews.length, 'recenze', 'recenze', 'recenzí')}</div></div></a>`).join('') || '<p class="dim">Nic.</p>'}</div>
   ${topics.length ? `<h2>Vlákna</h2>${topics.map(t => `<div><a href="#/t/${t.id}">${esc(t.title)}</a> <span class="dim">· ${esc(forumLabel(t.f))}</span></div>`).join('')}` : ''}`;
 }
 
