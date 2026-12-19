@@ -129,7 +129,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .rv-list { display: grid; gap: 12px; }
 
 /* posts */
-.post { display: grid; grid-template-columns: 170px 1fr; gap: 20px; border-bottom: 1px solid var(--line); padding: 20px 0; }
+.post { display: grid; grid-template-columns: 190px 1fr; gap: 20px; border-bottom: 1px solid var(--line); padding: 20px 0; }
 @media (max-width: 700px) { .post { grid-template-columns: 1fr; gap: 6px; } }
 .post .who { font-size: .85rem; color: var(--text-secondary); }
 .post .who a { font-weight: 600; font-size: .95rem; }
@@ -206,3 +206,6 @@ details.table-view summary { cursor: pointer; color: var(--text-secondary); }
 .post .who .rank-badge { margin-top: 6px; }
 a.card.ucard, a.card.bcard, a.card.rv-card { display: grid; }
 .ucard .rank-badge { display: flex; width: fit-content; margin: 4px 0; }
+.post .who .rank-badge { white-space: normal; max-width: 100%; line-height: 1.25; }
+.post .who { min-width: 0; }
+.post .who .rank-badge { width: fit-content; border-radius: 10px; }

@@ -416,6 +416,7 @@ async function topicView(id, asBottle, page = 1) {
       return `<article class="post" id="p${p.id}"><div class="who">${userLink(p.u)}${u?.deleted ? '<div class="badge-gone">bývalý člen</div>' : ''}${rankBadge(u)}<div>${date(p.t)}</div></div><div class="body">${p.h}</div></article>`;
     }).join('')}</div>
     ${pager()}`;
+  for (const sw of $$('.swatch[data-c]', app)) { const c = colorFor(parseFloat(String(sw.dataset.c).replace(',', '.'))); if (c) sw.style.background = c; }
   for (const img of $$('img.ext', app)) img.addEventListener('error', () => img.replaceWith(Object.assign(document.createElement('span'), { className: 'att', textContent: '🖼 obrázek už není dostupný' })));
   if (target) requestAnimationFrame(() => { const el = $('#p' + target); if (el) { el.scrollIntoView({ block: 'start' }); el.style.background = '#2a1c0f'; } });
 }
