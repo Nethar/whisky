@@ -240,3 +240,60 @@ a.card.ucard, a.card.bcard, a.card.rv-card { display: grid; }
 .ms { margin: 6px 0; }
 .qnet.focus line { stroke-opacity: .06; }
 .qnet.focus line.on { stroke-opacity: .85; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .top { position: static; flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px 8px; }
+  .brand { font-size: 1rem; }
+  .brand svg { width: 24px; height: 24px; }
+  .brand small { display: none; }
+  #search { order: 2; flex: 1; width: auto; }
+  #search input { width: 100%; padding: 7px 12px; }
+  #nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 2px; margin: 0 -14px; padding: 0 14px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #nav::-webkit-scrollbar { display: none; }
+  #nav a { white-space: nowrap; padding: 5px 11px; font-size: .92rem; }
+  main { padding: 18px 14px 40px; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.35rem; }
+  .panel { padding: 16px 14px; }
+  .hero { padding: 16px 0 8px; gap: 20px; }
+  .counters, .counters[style] { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .counter { padding: 14px; }
+  .counter b { font-size: 1.7rem; }
+  .filters { position: static; padding: 10px; gap: 8px; }
+  .filters input[type=search] { min-width: 0; width: 100%; flex-basis: 100%; }
+  .filters select { max-width: 100%; flex: 1 1 45%; }
+  .race-controls { flex-wrap: wrap; gap: 10px; }
+  .race-controls input[type=range] { order: 3; flex-basis: 100%; }
+  .race-date { font-size: 1.5rem; min-width: 0; text-align: left; flex: 1; }
+  .race-controls .btn { padding: 8px 14px; }
+  .review dl { grid-template-columns: 1fr; gap: 2px; padding: 6px 12px 12px; }
+  .review dt { padding-top: 8px; }
+  .bottle-head { grid-template-columns: 64px 1fr; gap: 16px; }
+  .bottle-head svg { width: 64px; height: 128px; }
+  .bottle-head h1 { font-size: 1.6rem; }
+  .post.hl { padding: 14px; }
+  .shelf a { width: 54px; }
+  .hbars .hb { grid-template-columns: 64px 1fr 48px; }
+  #mapside { position: static; max-height: none; }
+  .hero[style] { grid-template-columns: auto 1fr !important; }
+  .hero[style] .avatar { width: 72px; height: 72px; }
+  .tag-wb { margin-bottom: 6px; }
+  .rv-card { padding: 14px; gap: 10px; }
+  .frow { padding: 10px; }
+  .frow.sub { padding-left: 22px !important; }
+  .cloud span { font-size: 85% ; }
+  #tip { display: none; }
+}
+@media (max-width: 760px) { #nav { flex: 0 0 calc(100% + 28px); } }
+@media (max-width: 760px) {
+  #nav { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .bottle-head { align-items: start; }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .top { gap: 14px; }
+  #nav a { padding: 6px 8px; font-size: .9rem; }
+  #search input { width: 150px; }
+  .brand small { display: none; }
+}

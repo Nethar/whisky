@@ -108,7 +108,7 @@ async function route() {
   if (cleanup) { cleanup(); cleanup = null; }
   const [path, qs] = location.hash.slice(1).split('?');
   const params = new URLSearchParams(qs || '');
-  for (const a of $$('#nav a')) a.classList.toggle('on', path.startsWith(a.getAttribute('href').slice(1)));
+  for (const a of $$('#nav a')) { const on = path.startsWith(a.getAttribute('href').slice(1)); a.classList.toggle('on', on); if (on && innerWidth <= 760) a.scrollIntoView({ inline: 'center', block: 'nearest' }); }
   for (const [re, fn] of routes) {
     const m = (path || '/').match(re);
     if (m) {
@@ -174,7 +174,7 @@ function home() {
   <div class="grid2">
     <div>
       <h2>Nejnovější recenze</h2>
-      <div class="rv-list">${latest.map(reviewCard).join('')}</div>
+      <div class="rv-list">${latest.map(r => reviewCard(r)).join('')}</div>
     </div>
     <div>
       <h2>${today.length ? 'Tento den v historii' : 'Nejaktivnější recenzenti'}</h2>
@@ -346,7 +346,7 @@ function reviewTimeline(el, list) {
   const counts = {};
   for (const r of list) counts[r.u] = (counts[r.u] || 0) + 1;
   const lanes = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 20).map(x => x[0]);
-  const W = 1100, lh = 26, H = lanes.length * lh + 40, x0 = 120;
+  const W = Math.max(640, el.clientWidth || 1100), lh = 26, H = lanes.length * lh + 40, x0 = 110;
   const t0 = Math.min(...list.map(r => r.time)), t1 = Math.max(...list.map(r => r.time));
   const sx = t => x0 + (t - t0) / Math.max(1, t1 - t0) * (W - x0 - 10);
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
@@ -520,13 +520,14 @@ function monthLabel(m) { const [y, mm] = m.split('-'); return `${MONTHS[+mm - 1]
 
 function areaChart(el, months, series, legendEl) {
   const keys = ['whisky', 'spirits', 'general'].filter(k => series[k]);
-  const W = 1100, H = 260, L = 44, B = 24, T = 10;
+  const W = Math.max(320, el.clientWidth || 1100), H = W < 600 ? 200 : 260, L = 44, B = 24, T = 10;
   const totals = months.map((_, i) => keys.reduce((a, k) => a + series[k][i], 0));
   const max = niceMax(Math.max(...totals));
   const sx = i => L + i / (months.length - 1) * (W - L - 10), sy = v => H - B - v / max * (H - B - T);
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Příspěvky po měsících">`;
   for (let k = 0; k <= 4; k++) { const v = max * k / 4; s += `<g class="grid"><line x1="${L}" x2="${W - 10}" y1="${sy(v)}" y2="${sy(v)}"/></g><text x="${L - 6}" y="${sy(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
-  months.forEach((m, i) => { if (m.endsWith('-01')) s += `<text x="${sx(i)}" y="${H - 6}" text-anchor="middle">${m.slice(0, 4)}</text>`; });
+  const step = W < 600 ? 3 : 1;
+  months.forEach((m, i) => { if (m.endsWith('-01') && +m.slice(0, 4) % step === 0) s += `<text x="${sx(i)}" y="${H - 6}" text-anchor="middle">${m.slice(0, 4)}</text>`; });
   const acc = months.map(() => 0);
   for (const k of keys) {
     const top = months.map((_, i) => acc[i] + series[k][i]);
@@ -542,7 +543,7 @@ function areaChart(el, months, series, legendEl) {
 }
 
 function barSeries(el, months, vals) {
-  const W = 1100, H = 150, L = 36, B = 22;
+  const W = Math.max(320, el.clientWidth || 1100), H = 150, L = 36, B = 22, step = W < 600 ? 3 : 1;
   const max = niceMax(Math.max(...vals));
   const bw = (W - L) / months.length;
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
@@ -550,7 +551,7 @@ function barSeries(el, months, vals) {
   months.forEach((m, i) => {
     const h = vals[i] / max * (H - B - 10);
     if (vals[i]) s += `<rect x="${L + i * bw + 1}" y="${H - B - h}" width="${Math.max(1, bw - 2)}" height="${h}" rx="2" fill="var(--series-1)" data-tip="${monthLabel(m)}: <b>${vals[i]}</b>"/>`;
-    if (m.endsWith('-01')) s += `<text x="${L + i * bw}" y="${H - 6}">${m.slice(0, 4)}</text>`;
+    if (m.endsWith('-01') && +m.slice(0, 4) % step === 0) s += `<text x="${L + i * bw}" y="${H - 6}">${m.slice(0, 4)}</text>`;
   });
   el.innerHTML = s + '</svg>';
 }
@@ -622,15 +623,16 @@ function race(root, userMonthly) {
   const ids = Object.keys(userMonthly);
   const cum = {};
   for (const id of ids) { let a = 0; cum[id] = userMonthly[id].map(v => (a += v)); }
-  const N = 12, W = 1100, rowH = 34, H = N * rowH + 10, L = 150;
   const el = $('.rc', root);
+  const W = Math.max(320, el.clientWidth || 1100), small = W < 600;
+  const N = small ? 10 : 12, rowH = small ? 28 : 34, H = N * rowH + 10, L = small ? 84 : 150;
   el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}"></svg>`;
   const svg = $('svg', el);
   const bars = {};
   for (const id of ids) {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.style.transition = 'transform .45s ease, opacity .45s';
-    g.innerHTML = `<rect x="${L}" y="4" height="${rowH - 8}" rx="4" fill="${colorFor(D.U[id]?.avgColor) || avatarColor(id)}"></rect><text x="${L - 8}" y="${rowH / 2 + 4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(D.U[id]?.name)}</text><text class="v" y="${rowH / 2 + 4}" style="font-size:12px"></text>`;
+    g.innerHTML = `<rect x="${L}" y="4" height="${rowH - 8}" rx="4" fill="${colorFor(D.U[id]?.avgColor) || avatarColor(id)}"></rect><text x="${L - 8}" y="${rowH / 2 + 4}" text-anchor="end" style="font-size:${small ? 12 : 13}px;fill:var(--text-primary)">${esc(D.U[id]?.name)}</text><text class="v" y="${rowH / 2 + 4}" style="font-size:12px"></text>`;
     g.style.opacity = 0;
     svg.appendChild(g);
     bars[id] = g;
@@ -648,7 +650,7 @@ function race(root, userMonthly) {
         const v = val(id);
         g.style.opacity = 1;
         g.style.transform = `translateY(${rank[id] * rowH}px)`;
-        const w = Math.max(2, v / max * (W - L - 70));
+        const w = Math.max(2, v / max * (W - L - (small ? 44 : 70)));
         g.firstChild.setAttribute('width', w);
         const t = g.querySelector('.v'); t.setAttribute('x', L + w + 6); t.textContent = fmt(Math.round(v));
       } else { g.style.opacity = 0; g.style.transform = `translateY(${N * rowH}px)`; }
@@ -677,11 +679,11 @@ function race(root, userMonthly) {
 function lifelines(el) {
   const list = D.users.filter(u => u.posts >= 30).sort((a, b) => a.first - b.first);
   const t0 = Math.min(...list.map(u => u.first)), t1 = Math.max(...list.map(u => u.last));
-  const W = 1100, rh = 13, L = 110, H = list.length * rh + 30;
+  const W = Math.max(340, el.clientWidth || 1100), rh = 13, L = 96, H = list.length * rh + 30, ystep = W < 600 ? 3 : 1;
   const sx = t => L + (t - t0) / (t1 - t0) * (W - L - 10);
   const maxP = Math.max(...list.map(u => u.posts));
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}">`;
-  for (let y = year(t0) + 1; y <= year(t1); y++) { const x = sx(Date.UTC(y, 0, 1) / 1000); s += `<line x1="${x}" x2="${x}" y1="0" y2="${H - 20}" stroke="#2a2219"/><text x="${x}" y="${H - 5}" text-anchor="middle">${y}</text>`; }
+  for (let y = year(t0) + 1; y <= year(t1); y++) { if (y % ystep) continue; const x = sx(Date.UTC(y, 0, 1) / 1000); s += `<line x1="${x}" x2="${x}" y1="0" y2="${H - 20}" stroke="#2a2219"/><text x="${x}" y="${H - 5}" text-anchor="middle">${y}</text>`; }
   list.forEach((u, i) => {
     const y = i * rh + 8, sw = 2 + Math.sqrt(u.posts / maxP) * 8;
     s += `<a href="#/u/${encodeURIComponent(u.id)}"><g data-tip="<b>${esc(u.name)}</b><br>${date(u.first)} – ${date(u.last)}<br>${fmt(u.posts)} příspěvků, ${fmt(u.reviews)} recenzí">
