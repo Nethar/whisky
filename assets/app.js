@@ -578,9 +578,12 @@ function statsView() {
   const active = users.filter(u => u.posts >= 1);
   const onePost = active.filter(u => u.posts === 1).length;
   app.innerHTML = `<h1>Statistiky</h1>
-  <div class="panel"><h3>Závod v počtu příspěvků</h3><p class="muted">Kumulativní počet příspěvků (bez skrytých sekcí). Pusťte si to a sledujte, jak se střídali tahouni fóra.</p>
-    <div class="race-controls"><button class="btn" id="race-play">▶ Přehrát</button><input type="range" id="race-pos" min="0" max="${stats.months.length - 1}" value="${stats.months.length - 1}"><div class="race-date" id="race-date"></div></div>
-    <div id="race"></div></div>
+  <div class="panel" id="race-posts"><h3>Závod v počtu příspěvků</h3><p class="muted">Kumulativní počet příspěvků (bez skrytých sekcí). Pusťte si to a sledujte, jak se střídali tahouni fóra.</p>
+    <div class="race-controls"><button class="btn rp">▶ Přehrát</button><input type="range" class="rs" min="0" max="${stats.months.length - 1}" value="${stats.months.length - 1}"><div class="race-date rd"></div></div>
+    <div class="rc"></div></div>
+  <div class="panel" id="race-reviews"><h3>Závod v počtu recenzí</h3><p class="muted">Kumulativní počet recenzí. Kdo kdy nasadil tempo a kdo vydržel nejdéle?</p>
+    <div class="race-controls"><button class="btn rp">▶ Přehrát</button><input type="range" class="rs" min="0" max="${stats.months.length - 1}" value="${stats.months.length - 1}"><div class="race-date rd"></div></div>
+    <div class="rc"></div></div>
   <div class="panel"><h3>Kdo kdy přišel a odešel</h3><p class="muted">Každá čára je jeden člověk s aspoň 30 příspěvky: od prvního po poslední příspěvek. Tloušťka podle počtu příspěvků.</p><div id="life"></div></div>
   <div class="grid2">
     <div class="panel"><h3>Kdy se psalo</h3><p class="muted">Den v týdnu × hodina. Čím světlejší, tím víc příspěvků.</p><div id="heat"></div></div>
@@ -594,7 +597,12 @@ function statsView() {
     <div class="panel"><h3>Nejvěrnější</h3><p class="muted" style="font-size:.85rem">Nejdelší doba mezi prvním a posledním příspěvkem.</p>${rankList([...active].sort((a, b) => (b.last - b.first) - (a.last - a.first)).slice(0, 10), u => ((u.last - u.first) / 31557600).toFixed(1).replace('.', ',') + ' let')}</div>
     <div class="panel"><h3>Jednou a dost</h3><div class="bignum">${fmt(onePost)}</div><p class="muted">lidí napsalo za celou dobu přesně jeden příspěvek. Ahoj a sbohem!</p></div>
   </div>`;
-  race();
+  const ix = Object.fromEntries(stats.months.map((m, i) => [m, i]));
+  const revMonthly = {};
+  for (const r of D.reviews) { const d = new Date(r.time * 1000); const m = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; (revMonthly[r.u] ||= stats.months.map(() => 0))[ix[m]]++; }
+  for (const k in revMonthly) if (revMonthly[k].reduce((a, b) => a + b, 0) < 10) delete revMonthly[k];
+  const stops = [race($('#race-posts'), stats.userMonthly), race($('#race-reviews'), revMonthly)];
+  cleanup = () => stops.forEach(f => f());
   lifelines($('#life'));
   heatmap($('#heat'), stats.heat);
   const yrs = {};
@@ -605,20 +613,20 @@ function rankList(list, val) {
   return `<ol style="padding-left:1.4em;margin:0">${list.map(u => `<li style="margin:3px 0">${userLink(u.id)} <span class="muted" style="float:right">${val(u)}</span></li>`).join('')}</ol>`;
 }
 
-function race() {
-  const { months, userMonthly } = D.stats;
+function race(root, userMonthly) {
+  const { months } = D.stats;
   const ids = Object.keys(userMonthly);
   const cum = {};
   for (const id of ids) { let a = 0; cum[id] = userMonthly[id].map(v => (a += v)); }
   const N = 12, W = 1100, rowH = 34, H = N * rowH + 10, L = 150;
-  const el = $('#race');
-  el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" id="race-svg"></svg>`;
-  const svg = $('#race-svg');
+  const el = $('.rc', root);
+  el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}"></svg>`;
+  const svg = $('svg', el);
   const bars = {};
   for (const id of ids) {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.style.transition = 'transform .45s ease, opacity .45s';
-    g.innerHTML = `<rect x="${L}" y="4" height="${rowH - 8}" rx="4" fill="${avatarColor(id)}"></rect><text x="${L - 8}" y="${rowH / 2 + 4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(D.U[id]?.name)}</text><text class="v" y="${rowH / 2 + 4}" style="font-size:12px"></text>`;
+    g.innerHTML = `<rect x="${L}" y="4" height="${rowH - 8}" rx="4" fill="${colorFor(D.U[id]?.avgColor) || avatarColor(id)}"></rect><text x="${L - 8}" y="${rowH / 2 + 4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(D.U[id]?.name)}</text><text class="v" y="${rowH / 2 + 4}" style="font-size:12px"></text>`;
     g.style.opacity = 0;
     svg.appendChild(g);
     bars[id] = g;
@@ -641,16 +649,16 @@ function race() {
         const t = g.querySelector('.v'); t.setAttribute('x', L + w + 6); t.textContent = fmt(Math.round(v));
       } else { g.style.opacity = 0; g.style.transform = `translateY(${N * rowH}px)`; }
     }
-    $('#race-date').textContent = monthLabel(months[i]);
+    $('.rd', root).textContent = monthLabel(months[i]);
   };
   draw(pos);
-  const slider = $('#race-pos');
+  const slider = $('.rs', root);
   slider.addEventListener('input', () => { stop(); pos = +slider.value; draw(pos); });
-  const stop = () => { if (playing) cancelAnimationFrame(playing); playing = null; $('#race-play').textContent = '▶ Přehrát'; };
-  $('#race-play').addEventListener('click', () => {
+  const stop = () => { if (playing) cancelAnimationFrame(playing); playing = null; $('.rp', root).textContent = '▶ Přehrát'; };
+  $('.rp', root).addEventListener('click', () => {
     if (playing) return stop();
     if (pos >= months.length - 1) pos = 0;
-    $('#race-play').textContent = '❚❚ Pauza';
+    $('.rp', root).textContent = '❚❚ Pauza';
     let last = performance.now();
     const tick = t => {
       pos = Math.min(months.length - 1, pos + (t - last) / 220); last = t;
@@ -659,7 +667,7 @@ function race() {
     };
     playing = requestAnimationFrame(tick);
   });
-  cleanup = stop;
+  return stop;
 }
 
 function lifelines(el) {
