@@ -1094,7 +1094,7 @@ async function akceHome() {
   const hk = AK.hk.events.filter(e => !e.future), br = AK.br.events;
   const hkB = hk.reduce((a, e) => a + e.pairs.length, 0), brB = br.reduce((a, e) => a + e.bottles.length, 0);
   app.innerHTML = `<div class="kicker">Mimo fórum</div><h1>Soukromé akce</h1>
-  <p class="lead muted" style="max-width:62ch">Fórum nebyly jen recenze. Pár party se pravidelně scházelo u jednoho stolu, ochutnávalo, bodovalo a pak o tom psalo. Tyhle dvě akce měly i vlastní webové stránky, které tu žijí dál v novém kabátě.</p>
+  <p class="lead muted" style="max-width:62ch">Fórum nebyly jen recenze. Partičky přátel z fóra se pravidelně scházely u jednoho stolu, ochutnávaly, bodovaly a pak o tom psaly. Tyhle dvě akce měly i vlastní webové stránky, které tu žijí dál v novém kabátě.</p>
   <div class="ak-doors">
     <a class="ak-door" href="#/akce/hradec" style="--bg:url(../img/akce/hk/hruska.jpg)">
       <div class="ak-door-img">${akImg('hk/hruska.jpg', 'Hruška dušená v čaji a bílém víně s GlenDronach 14 yo Sauternes')}</div>
