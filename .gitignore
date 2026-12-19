@@ -1,0 +1,6 @@
+*.sql
+*.sql.gz
+příkazy.txt
+venv/
+__pycache__/
+.DS_Store
