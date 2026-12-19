@@ -361,7 +361,7 @@ button.yt:hover span { background: var(--series-1); }
 button.yt em { position: absolute; left: 10px; bottom: 8px; font-style: normal; font-size: .85rem; text-shadow: 0 1px 4px #000; }
 iframe.yt { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
 .ak-nav { display: flex; justify-content: space-between; gap: 12px; margin: 30px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
-.ak-br-head { display: grid; grid-template-columns: 1fr 320px; gap: 18px; align-items: start; }
+.ak-br-head { display: block; }
 .ak-shelf { display: flex; gap: 10px; overflow-x: auto; padding: 14px 4px 6px; border-bottom: 6px solid #3a2414; background: linear-gradient(0deg, rgba(233, 168, 74, .07), transparent 40%); }
 .ak-bt { flex: 0 0 118px; text-align: center; font-size: .85rem; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .ak-bt img { height: 170px; width: auto; object-fit: contain; transition: transform .25s; cursor: zoom-in; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }

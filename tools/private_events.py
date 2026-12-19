@@ -183,7 +183,7 @@ def br(dirn):
     for m in re.finditer(r'<h3>([IVX]+)\. degustace</h3>\s*<iframe[^>]*embed/([\w-]+)', raw):
         vids[ROMAN[m.group(1)]] = m.group(2)
     for e in events:
-        if e['n'] in vids: e['video'] = vids[e['n']]
+        pass  # videos are private on YouTube now (Martin 2026-12-20), not exported
     photos = {}
     for m in re.finditer(r'prettyPhotoImages/degu(\d+)-(\d+)\.jpg', raw):
         photos.setdefault(int(m.group(1)), []).append(f'f{m.group(1)}-{m.group(2)}.jpg')

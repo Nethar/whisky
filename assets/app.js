@@ -1252,7 +1252,7 @@ async function brView() {
   <h2>Oddegustované lahve</h2>
   ${events.map(e => `<section class="ak-br-ev panel" id="br${e.n}">
     <div class="ak-br-head"><div><div class="kicker">${esc(e.place)} · ${esc(akDate(e.date))}</div><h3>${ROMAN_N[e.n]}. degustace</h3>${e.notes.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</div>
-    ${e.video ? `<div class="ak-br-video">${akVideo(e.video, ROMAN_N[e.n] + '. degustace')}</div>` : ''}</div>
+</div>
     ${e.photos?.length ? `<div class="ak-strip">${e.photos.map(p => akImg('br/' + p, ROMAN_N[e.n] + '. degustace · ' + e.place)).join('')}</div>` : ''}
     <div class="ak-shelf">${e.bottles.map(b => `<div class="ak-bt">${akImg('br/' + b.img, b.name)}<div>${akBottle(b.name, b.topic)}</div>${b.who ? `<small>${akWho(b.who)}</small>` : ''}${b.wb ? `<small>${akWB(b.wb)}</small>` : ''}</div>`).join('')}</div>
   </section>`).join('')}
