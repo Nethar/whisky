@@ -710,7 +710,8 @@ function funView() {
   const { reviews, stats } = D;
   const colors = [-3, -2, -1, 0, 1, 2, 3].map(c => [c, reviews.filter(r => r.color != null && Math.round(r.color) === c).length]);
   const abv = {};
-  for (const r of reviews) if (r.abv >= 15 && r.abv <= 75) { const k = Math.floor(r.abv / 2.5) * 2.5; abv[k] = (abv[k] || 0) + 1; }
+  for (let k = 35; k <= 66; k++) abv[k] = 0;
+  for (const r of reviews) if (r.abv >= 35 && r.abv < 67) { const k = Math.floor(r.abv); abv[k] = (abv[k] || 0) + 1; }
   const strongest = [...reviews].filter(r => r.abv && r.abv <= 80).sort((a, b) => b.abv - a.abv).slice(0, 5);
   const longest = [...reviews].sort((a, b) => b.len - a.len).slice(0, 5);
   const popular = [...D.bottles].sort((a, b) => b.reviews.length - a.reviews.length).slice(0, 10);
@@ -738,7 +739,7 @@ function funView() {
     <div class="spectrum">${colors.map(([c, n]) => `<div style="flex:${n};background:${colorFor(c)}" data-tip="barva ${c > 0 ? '+' + c : c}: <b>${fmt(n)}</b> recenzí"></div>`).join('')}</div>
     <div class="legend" style="justify-content:space-between"><span>−3 světlá sláma</span><span>0 jantar</span><span>+3 mahagon</span></div></div>
   <div class="grid2">
-    <div class="panel"><h3>Síla alkoholu</h3><p class="muted">Kolik recenzí připadá na kterou sílu. Vidíte ten skok na 40 % a&nbsp;46 %?</p><div id="abv"></div></div>
+    <div class="panel"><h3>Síla alkoholu</h3><p class="muted">Kolik recenzí připadá na kterou sílu (po 1 %). Nejvíc lahví má 40 %, tedy zákonné minimum pro whisky. Druhý vrchol na 46 % je typický pro lahve, které se nefiltrují za studena, a vpravo se táhne sudová síla.</p><div id="abv"></div></div>
     <div class="panel"><h3>Nejsilnější kousky</h3>${strongest.map(r => `<div style="margin:4px 0"><b class="bignum" style="font-size:1.4rem">${String(r.abv).replace('.', ',')} %</b> <a href="#/t/${r.t}?p=${r.p}">${esc(r.name)}</a> <span class="dim">(${esc(D.U[r.u]?.name)})</span></div>`).join('')}
       <h3 style="margin-top:20px">Nejdelší recenze</h3>${longest.map(r => `<div style="margin:4px 0"><a href="#/t/${r.t}?p=${r.p}">${esc(r.name)}</a> <span class="dim">· ${esc(D.U[r.u]?.name)} · ${fmt(r.len)} znaků</span></div>`).join('')}</div>
   </div>
@@ -753,8 +754,9 @@ function funView() {
   $('#rand-btn').onclick = () => { $('#rand').innerHTML = reviewCard(reviews[Math.floor(Math.random() * reviews.length)]); };
   // ABV histogram
   const ks = Object.keys(abv).map(Number).sort((a, b) => a - b), max = Math.max(...Object.values(abv));
-  const W = 540, H = 200, B = 22, bw = W / ks.length;
-  $('#abv').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${ks.map((k, i) => { const h = abv[k] / max * (H - B - 8); return `<rect x="${i * bw + 1}" y="${H - B - h}" width="${bw - 2}" height="${h}" rx="3" fill="var(--series-1)" data-tip="${String(k).replace('.', ',')}–${String(k + 2.5).replace('.', ',')} %: <b>${fmt(abv[k])}</b>"/>${k % 10 === 0 ? `<text x="${i * bw}" y="${H - 6}">${k} %</text>` : ''}`; }).join('')}</svg>`;
+  const W = 540, H = 220, B = 22, T = 24, bw = W / ks.length;
+  const notes = { 40: '40 %', 43: '43 %', 46: '46 %' };
+  $('#abv').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${ks.map((k, i) => { const h = abv[k] / max * (H - B - T); return `<rect x="${i * bw + 1}" y="${H - B - h}" width="${bw - 2}" height="${h}" rx="2" fill="var(--series-1)" data-tip="${k} %: <b>${fmt(abv[k])}</b> recenzí"/>${notes[k] ? `<text x="${i * bw + bw / 2}" y="${H - B - h - 6}" text-anchor="middle" style="fill:var(--text-primary);font-weight:600">${notes[k]}</text>` : ''}${k % 5 === 0 ? `<text x="${i * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${k}</text>` : ''}`; }).join('')}</svg>`;
   // flavour map (heat table)
   const fls = stats.flavours, cw = 78, L = 150, rh = 30;
   let s = `<svg class="chart" viewBox="0 0 ${L + fls.length * cw} ${prof.length * rh + 60}" style="min-width:900px">`;
