@@ -212,3 +212,31 @@ a.card.ucard, a.card.bcard, a.card.rv-card { display: grid; }
 .post .who .rank-badge { display: flex; margin: 6px 0 4px; }
 .post.hl { background: #2a1c0f; border-radius: 14px; padding: 20px; border: 1px solid #5a3d1e; scroll-margin-top: 90px; }
 .post .body { min-width: 0; }
+/* quiz */
+.quiz-bar { display: flex; justify-content: space-between; color: var(--text-secondary); margin: 10px 2px; }
+.quiz .clue { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.quiz .clue dt { color: var(--amber); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+.quiz .clue dd { margin: 0; font-size: 1.05rem; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 12px; }
+@media (max-width: 700px) { .opts { grid-template-columns: 1fr; } .quiz .clue { grid-template-columns: 1fr; gap: 2px; } }
+.opt { background: var(--surface-2); border: 1px solid var(--line); color: var(--text-primary); border-radius: 12px; padding: 14px; font: 500 1rem var(--sans); cursor: pointer; text-align: left; transition: border-color .15s, background .15s; }
+.opt:hover:not(:disabled) { border-color: var(--amber); }
+.opt.ok { background: #18392c; border-color: #2fae7c; }
+.opt.bad { background: #3b1a17; border-color: #d0533f; }
+.quiz-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+/* map */
+.map-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .map-wrap { grid-template-columns: 1fr; } }
+.scot .dist { cursor: pointer; }
+.scot .dist:hover circle { fill: var(--amber-strong); }
+.scot .map-label { fill: var(--text-primary); font-size: 7.5px; paint-order: stroke; stroke: #120e0a; stroke-width: 2.5px; pointer-events: none; }
+.map-row { display: flex; justify-content: space-between; padding: 3px 0; }
+#mapside { max-height: 80vh; overflow: auto; position: sticky; top: 80px; }
+/* extra stats */
+.hbars .hb { display: grid; grid-template-columns: 80px 1fr 56px; gap: 8px; align-items: center; font-size: .85rem; margin: 3px 0; }
+.hbars .hb div { height: 12px; background: var(--surface-2); border-radius: 6px; }
+.hbars .hb i { display: block; height: 100%; background: var(--series-1); border-radius: 6px; }
+.hbars .hb em { font-style: normal; color: var(--text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+.ms { margin: 6px 0; }
+.qnet.focus line { stroke-opacity: .06; }
+.qnet.focus line.on { stroke-opacity: .85; }

@@ -98,6 +98,9 @@ const routes = [
   [/^\/u\/(.+)$/, m => userView(decodeURIComponent(m[1]))],
   [/^\/statistiky$/, statsView],
   [/^\/hratky$/, funView],
+  [/^\/kvizy$/, quizHome],
+  [/^\/kvizy\/(\w+)$/, m => quizGame(m[1])],
+  [/^\/mapa$/, mapView],
   [/^\/hledat\/(.*)$/, m => searchView(decodeURIComponent(m[1]))],
 ];
 let cleanup = null;
@@ -608,6 +611,7 @@ function statsView() {
   const yrs = {};
   for (const r of D.reviews) yrs[year(r.time)] = (yrs[year(r.time)] || 0) + 1;
   yearBars($('#ryear'), yrs);
+  extraStats();
 }
 function rankList(list, val) {
   return `<ol style="padding-left:1.4em;margin:0">${list.map(u => `<li style="margin:3px 0">${userLink(u.id)} <span class="muted" style="float:right">${val(u)}</span></li>`).join('')}</ol>`;
@@ -774,6 +778,239 @@ function funView() {
     v.forEach((x, j) => { const k = Math.min(1, x / .8); s += `<rect x="${L + j * cw + 2}" y="${50 + i * rh + 2}" width="${cw - 4}" height="${rh - 4}" rx="4" fill="hsl(28 ${50 + k * 35}% ${10 + k * 50}%)" data-tip="${esc(f.name)} · ${esc(fls[j])}: <b>${Math.round(x * 100)} %</b> recenzí"/><text x="${L + j * cw + cw / 2}" y="${50 + i * rh + 19}" text-anchor="middle" style="fill:${k > .55 ? '#1a1510' : 'var(--text-secondary)'}">${Math.round(x * 100)}</text>`; });
   });
   $('#flmap').innerHTML = s + '</svg>';
+}
+
+
+// ======================================================================
+// QUIZZES
+// ======================================================================
+const QUIZ_REGIONS = [18, 23, 19, 20, 21, 22, 7, 15, 17, 29];
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let QUIZ = null;
+async function quizData() { return QUIZ ||= await fetch('data/quiz.json').then(r => r.json()); }
+const RV = () => (D.RV ||= Object.fromEntries(D.reviews.map(r => [r.id, r])));
+function mask(text, title) {
+  let t = text;
+  for (const w of String(title).split(/[\s'’.,()-]+/).filter(w => w.length >= 4 && !/^\d+$/.test(w))) t = t.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '▒▒▒');
+  return t;
+}
+const QUIZZES = {
+  lahev: { title: 'Poznej lahev', desc: 'Z popisu recenze uhodni, o jakou lahev jde. Možnosti jsou ze stejné kategorie.', icon: '🥃' },
+  region: { title: 'Odkud je?', desc: 'Islay, Speyside, rum, nebo Japonsko? Pozná se to podle aroma a chuti?', icon: '🗺️' },
+  autor: { title: 'Kdo to napsal?', desc: 'Úryvek z náhodného příspěvku. Poznáš, kdo z fóra tohle psal?', icon: '✍️' },
+  rok: { title: 'Kdy to bylo?', desc: 'Uhodni rok, kdy příspěvek vznikl. Indicie pomůžou.', icon: '📅' },
+};
+function quizHome() {
+  const best = JSON.parse(localStorage.getItem('quizBest') || '{}');
+  app.innerHTML = `<h1>Kvízy</h1><p class="muted">Otázky se skládají náhodně z ${fmt(D.reviews.length)} recenzí a ${fmt(D.users.reduce((a, u) => a + u.posts, 0))} příspěvků, takže se skoro neopakují. Každá hra má 10 otázek. Začneš jednou indicií a když si nejsi jistý, můžeš odkrýt další, jen za ni dostaneš méně bodů (5 → 1).</p>
+  <div class="cards">${Object.entries(QUIZZES).map(([k, q]) => `<a class="card" href="#/kvizy/${k}"><div style="font-size:2rem">${q.icon}</div><h3>${q.title}</h3><div class="meta">${q.desc}</div>${best[k] != null ? `<div class="meta" style="margin-top:6px">Tvůj rekord: <b>${best[k]}</b> / 50</div>` : ''}</a>`).join('')}</div>`;
+}
+async function makeQuestion(kind) {
+  const quiz = await quizData(), rv = RV();
+  if (kind === 'lahev' || kind === 'region') {
+    for (let tries = 0; tries < 50; tries++) {
+      const [id, a, c, d] = pick(quiz); const r = rv[id]; if (!r) continue;
+      const t = D.T[r.t]; if (!t) continue;
+      const user = D.U[r.u]?.name, yr = year(r.time);
+      if (kind === 'lahev') {
+        const sameForum = D.bottles.filter(b => b.f === r.f && b.id !== r.t && b.reviews.length);
+        const pool = sameForum.length >= 3 ? sameForum : D.bottles.filter(b => b.section === D.F[r.f].section && b.id !== r.t && b.reviews.length);
+        const opts = shuffle([t.title, ...shuffle(pool.slice()).map(b => b.title).filter((x, i, arr) => x !== t.title && arr.indexOf(x) === i).slice(0, 3)]);
+        if (opts.length < 4) continue;
+        return { answer: t.title, opts, link: `#/t/${r.t}?p=${r.p}`, clues: [
+          ['Aroma', mask(esc(a), t.title)], ['Chuť', mask(esc(c), t.title)], d ? ['Dozvuk', mask(esc(d), t.title)] : null,
+          (r.abv || r.color != null) ? ['Síla a barva', `${r.abv ? String(r.abv).replace('.', ',') + ' %' : ''}${r.color != null ? ` · barva ${r.color > 0 ? '+' : ''}${r.color}` : ''}`] : null,
+          ['Recenzent', `${esc(user)}, ${yr}`]].filter(Boolean) };
+      } else {
+        const reg = QUIZ_REGIONS.find(id => D.F[r.f].path.some(p => p.id === id)); if (!reg) continue;
+        const opts = shuffle([reg, ...shuffle(QUIZ_REGIONS.filter(x => x !== reg)).slice(0, 3)]).map(id => D.F[id].name);
+        return { answer: D.F[reg].name, opts, link: `#/t/${r.t}?p=${r.p}`, reveal: t.title, clues: [
+          ['Aroma', mask(esc(a), t.title)], ['Chuť', mask(esc(c), t.title)], d ? ['Dozvuk', mask(esc(d), t.title)] : null,
+          (r.abv || r.color != null) ? ['Síla a barva', `${r.abv ? String(r.abv).replace('.', ',') + ' %' : ''}${r.color != null ? ` · barva ${r.color > 0 ? '+' : ''}${r.color}` : ''}`] : null,
+          ['Recenzent', `${esc(user)}, ${yr}`]].filter(Boolean) };
+      }
+    }
+  }
+  // post-based: autor / rok
+  const regulars = D.users.filter(u => u.posts >= 150);
+  const regIds = new Set(regulars.map(u => u.id));
+  const topics = D.topics.filter(t => t.n >= 3);
+  for (let tries = 0; tries < 12; tries++) {
+    const t = pick(topics);
+    const posts = await fetch(`data/t/${t.id}.json`).then(r => r.json());
+    const cands = shuffle(posts.filter(p => kind !== 'autor' || regIds.has(p.u)));
+    for (const p of cands) {
+      const div = document.createElement('div'); div.innerHTML = p.h;
+      div.querySelectorAll('blockquote, .review, .att, a.yt').forEach(e => e.remove());
+      let txt = div.textContent.replace(/\s+/g, ' ').trim();
+      if (txt.length < 70) continue;
+      if (txt.length > 380) txt = txt.slice(0, 380).replace(/\s\S*$/, '') + '…';
+      const u = D.U[p.u], yr = year(p.t);
+      for (const n of [u?.name].filter(n => n && n.length > 2)) txt = txt.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '▒▒▒');
+      if (kind === 'autor') {
+        const opts = shuffle([u.name, ...shuffle(regulars.filter(x => x.id !== u.id && x.first <= p.t && x.last >= p.t)).slice(0, 3).map(x => x.name)]);
+        if (opts.length < 4) continue;
+        return { answer: u.name, opts, link: `#/t/${t.id}?p=${p.id}`, clues: [['Úryvek', esc(txt)], ['Vlákno', esc(t.title)], ['Kdy', `${MONTHS[new Date(p.t * 1000).getMonth()]} ${yr}`]] };
+      }
+      const years = [...new Set([yr, ...shuffle([-3, -2, -1, 1, 2, 3].map(d => yr + d).filter(y => y >= 2011 && y <= 2026))])].slice(0, 4);
+      return { answer: String(yr), opts: shuffle(years.map(String)), link: `#/t/${t.id}?p=${p.id}`, clues: [['Úryvek', esc(txt)], ['Vlákno', esc(t.title)], ['Autor', esc(u?.name || '')]] };
+    }
+  }
+  return null;
+}
+async function quizGame(kind) {
+  const q = QUIZZES[kind]; if (!q) return route404();
+  let n = 0, score = 0, streak = 0;
+  app.innerHTML = `<div class="muted"><a href="#/kvizy">Kvízy</a></div><h1>${q.icon} ${q.title}</h1><div class="quiz-bar"><span id="qn"></span><span id="qs"></span></div><div class="panel quiz" id="qbox"><div class="loading" style="padding:40px"><div class="glass-fill"></div></div></div>`;
+  const box = $('#qbox');
+  const next = async () => {
+    if (n >= 10) return finish();
+    n++;
+    $('#qn').textContent = `Otázka ${n} / 10`; $('#qs').innerHTML = `Body: <b>${score}</b>${streak >= 2 ? ` · série ${streak} 🔥` : ''}`;
+    box.innerHTML = '<div class="loading" style="padding:40px"><div class="glass-fill"></div></div>';
+    const Q = await makeQuestion(kind);
+    if (!Q) { box.innerHTML = '<p>Nepodařilo se sestavit otázku, zkus to znovu.</p>'; return; }
+    let shown = 1, done = false;
+    const render = () => {
+      box.innerHTML = `<div class="clues">${Q.clues.slice(0, shown).map(([k, v]) => `<div class="clue fade-in"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</div>
+        <div class="opts">${Q.opts.map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+        <div class="quiz-actions">${!done && shown < Q.clues.length ? `<button class="btn ghost" id="qmore">Další indicie (za ${Math.max(1, 5 - shown)} b.)</button>` : ''}<span class="muted" id="qpts">${done ? '' : `Teď za ${Math.max(1, 6 - shown)} b.`}</span></div>`;
+      $('#qmore')?.addEventListener('click', () => { shown++; render(); });
+      for (const b of $$('.opt', box)) b.addEventListener('click', () => {
+        if (done) return; done = true;
+        const ok = b.dataset.o === Q.answer, pts = ok ? Math.max(1, 6 - shown) : 0;
+        score += pts; streak = ok ? streak + 1 : 0;
+        shown = Q.clues.length; render();
+        for (const o of $$('.opt', box)) { o.disabled = true; if (o.dataset.o === Q.answer) o.classList.add('ok'); else if (o.dataset.o === b.dataset.o) o.classList.add('bad'); }
+        $('.quiz-actions', box).innerHTML = `<b>${ok ? `Správně! +${pts} b.` : `Vedle. Správně je ${esc(Q.answer)}.`}</b>${Q.reveal ? ` <span class="muted">(${esc(Q.reveal)})</span>` : ''} <a href="${Q.link}" target="_blank">Zobrazit na fóru ↗</a> <button class="btn" id="qnext">${n >= 10 ? 'Výsledek' : 'Další otázka →'}</button>`;
+        $('#qs').innerHTML = `Body: <b>${score}</b>${streak >= 2 ? ` · série ${streak} 🔥` : ''}`;
+        $('#qnext').addEventListener('click', next);
+      });
+    };
+    render();
+  };
+  const finish = () => {
+    const best = JSON.parse(localStorage.getItem('quizBest') || '{}');
+    const rec = best[kind] == null || score > best[kind];
+    if (rec) { best[kind] = score; localStorage.setItem('quizBest', JSON.stringify(best)); }
+    const verdict = score >= 40 ? 'Master Blender 🏆' : score >= 28 ? 'Znalec 🥃' : score >= 15 ? 'New-make 🌱' : 'Abstinent 😇';
+    box.innerHTML = `<div style="text-align:center;padding:20px"><div class="bignum">${score} / 50</div><h2>${verdict}</h2>${rec ? '<p>Nový osobní rekord!</p>' : `<p class="muted">Rekord: ${best[kind]}</p>`}<p><button class="btn" id="qagain">Hrát znovu</button> <a href="#/kvizy"><button class="btn ghost">Jiný kvíz</button></a></p></div>`;
+    $('#qagain').addEventListener('click', () => quizGame(kind));
+  };
+  next();
+}
+
+// ======================================================================
+// MAP OF SCOTLAND
+// ======================================================================
+async function mapView() {
+  if (cleanup) { cleanup(); cleanup = null; }
+  const [geo, dist] = await Promise.all([fetch('data/scotland.json').then(r => r.json()), fetch('data/distilleries.json').then(r => r.json())]);
+  const nm = s => norm(s).replace(/[^a-z0-9]/g, '');
+  const keys = []; for (const d of dist) for (const a of [d[0], ...d[1]]) keys.push([nm(a), d[0]]);
+  keys.sort((a, b) => b[0].length - a[0].length);
+  const scot = D.bottles.filter(b => D.F[b.f].path.some(p => p.id === 6));
+  const byD = {};
+  for (const b of scot) { const k = nm(b.title), m = keys.find(([a]) => k.includes(a)); if (m) (byD[m[1]] ||= []).push(b); }
+  const P = (lon, lat) => [(lon - geo.lon0) * geo.k * geo.scale, (geo.lat0 - lat) * geo.scale];
+  const seen = new Set();
+  const pts = dist.filter(d => !seen.has(d[0]) && seen.add(d[0])).map(d => { const bs = byD[d[0]] || []; return { name: d[0], region: d[4], xy: P(d[3], d[2]), bottles: bs, reviews: bs.reduce((a, b) => a + b.reviews.length, 0) }; }).filter(p => p.bottles.length);
+  pts.sort((a, b) => b.reviews - a.reviews);
+  const maxR = pts[0]?.reviews || 1;
+  const circles = [...pts].reverse().map(p => {
+    const r = 2.2 + Math.sqrt(p.reviews / maxR) * 13;
+    return `<g class="dist" data-n="${esc(p.name)}" data-tip="<b>${esc(p.name)}</b> · ${esc(p.region)}<br>${plural(p.bottles.length, 'lahev', 'lahve', 'lahví')}, ${plural(p.reviews, 'recenze', 'recenze', 'recenzí')}"><circle cx="${p.xy[0].toFixed(1)}" cy="${p.xy[1].toFixed(1)}" r="${r.toFixed(1)}" fill="var(--series-1)" fill-opacity=".75" stroke="var(--surface-1)" stroke-width="1"/></g>`;
+  }).join('');
+  const placed = [];
+  const labels = pts.slice(0, 40).map(p => {
+    const r = 2.2 + Math.sqrt(p.reviews / maxR) * 13, w = p.name.length * 4.1, h = 8;
+    for (const [dx, anchor] of [[r + 3, 'start'], [-(r + 3), 'end']]) {
+      const x0 = anchor === 'start' ? p.xy[0] + dx : p.xy[0] + dx - w, box = [x0, p.xy[1] - 5, x0 + w, p.xy[1] + h - 5];
+      if (placed.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
+      placed.push(box);
+      return `<text x="${(p.xy[0] + dx).toFixed(1)}" y="${(p.xy[1] + 3).toFixed(1)}" text-anchor="${anchor}" class="map-label">${esc(p.name)}</text>`;
+    }
+    return '';
+  }).join('');
+  app.innerHTML = `<h1>Mapa Skotska</h1><p class="muted">Palírny, jejichž lahve jsme recenzovali. Velikost kruhu odpovídá počtu recenzí. Klikni na palírnu a uvidíš její lahve. Blendy a lahve bez jasné palírny na mapě nejsou (${fmt(scot.length - pts.reduce((a, p) => a + p.bottles.length, 0))} z ${fmt(scot.length)}).</p>
+  <div class="map-wrap"><div class="panel" style="padding:8px"><svg class="chart scot" viewBox="0 150 370 495"><path d="${geo.path}" fill="#2a2119" stroke="#4a3a2a" stroke-width=".8"/>${circles}${labels}</svg>
+  <div class="dim" style="font-size:.72rem;padding:4px 8px">Obrys: Contains OS data © Crown copyright and database right (martinjc/UK-GeoJSON).</div></div>
+  <div class="panel" id="mapside"><h3>Nejrecenzovanější palírny</h3>${pts.slice(0, 25).map((p, i) => `<div class="map-row" data-n="${esc(p.name)}"><span>${i + 1}. <a href="#" data-n="${esc(p.name)}">${esc(p.name)}</a> <span class="dim">${esc(p.region)}</span></span><b>${p.reviews}</b></div>`).join('')}</div></div>`;
+  const show = name => {
+    const p = pts.find(x => x.name === name); if (!p) return;
+    $$('.dist circle').forEach(c => c.setAttribute('fill', 'var(--series-1)'));
+    $(`.dist[data-n="${CSS.escape(name)}"] circle`)?.setAttribute('fill', 'var(--amber-strong)');
+    $('#mapside').innerHTML = `<p><a href="#" id="mapback">← všechny palírny</a></p><h2 style="margin-top:0">${esc(p.name)}</h2><p class="muted">${esc(p.region)} · ${plural(p.bottles.length, 'lahev', 'lahve', 'lahví')} · ${plural(p.reviews, 'recenze', 'recenze', 'recenzí')}</p>
+      ${p.bottles.sort((a, b) => b.reviews.length - a.reviews.length).map(b => `<div style="display:flex;gap:8px;align-items:center;margin:3px 0">${bottleSVG(b.id, b.color, 12, 24)}<a href="#/lahev/${b.id}" style="flex:1">${esc(b.title)}</a><span class="dim">${b.reviews.length}</span></div>`).join('')}`;
+    $('#mapback').addEventListener('click', e => { e.preventDefault(); mapView(); });
+  };
+  const onClick = e => { const g = e.target.closest('[data-n]'); if (!g) return; e.preventDefault(); show(g.dataset.n); };
+  app.addEventListener('click', onClick);
+  cleanup = () => app.removeEventListener('click', onClick);
+}
+
+// ======================================================================
+// EXTRA STATS: activity, milestones, quotes network
+// ======================================================================
+function extraStats() {
+  const { stats, reviews } = D;
+  // activity by calendar month, weekday, hour
+  const byMonth = Array(12).fill(0);
+  stats.months.forEach((m, i) => { const mm = +m.slice(5) - 1; for (const k in stats.sectionMonthly) byMonth[mm] += stats.sectionMonthly[k][i]; });
+  const days = ['pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota', 'neděle'];
+  const byDay = stats.heat.map(r => r.reduce((a, b) => a + b, 0));
+  const byHour = stats.heat[0].map((_, h) => stats.heat.reduce((a, r) => a + r[h], 0));
+  const bars = (vals, labels, hi) => { const max = Math.max(...vals); return `<div class="hbars">${vals.map((v, i) => `<div class="hb" data-tip="${labels[i]}: <b>${fmt(v)}</b> příspěvků"><span>${labels[i]}</span><div><i style="width:${v / max * 100}%;${v === max ? 'background:var(--amber-strong)' : ''}"></i></div><em>${fmt(v)}</em></div>`).join('')}</div>`; };
+  const sorted = [...reviews].sort((a, b) => a.time - b.time);
+  const ms = [1, 100, 1000, 5000, 10000, sorted.length].filter(n => n <= sorted.length).map(n => [n, sorted[n - 1]]);
+  const longTopics = [...D.topics].sort((a, b) => b.n - a.n).slice(0, 6);
+  const fmtDay = d => new Date(d).toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const el = document.createElement('div');
+  el.innerHTML = `<h2>Kdy fórum žilo</h2>
+  <div class="grid3"><div class="panel"><h3>Měsíce v roce</h3>${bars(byMonth, MONTHS)}</div><div class="panel"><h3>Dny v týdnu</h3>${bars(byDay, days)}</div><div class="panel"><h3>Nejrušnější dny</h3>${stats.days.slice(0, 10).map(([d, n]) => `<div style="margin:3px 0">${fmtDay(d)} <span class="muted" style="float:right">${n}</span></div>`).join('')}</div></div>
+  <div class="panel"><h3>Hodiny dne</h3>${bars(byHour, byHour.map((_, h) => h + ':00'))}</div>
+  <h2>Milníky a rekordy</h2>
+  <div class="grid3">
+    <div class="panel"><h3>Milníky recenzí</h3>${ms.map(([n, r]) => `<div class="ms"><b>${n === sorted.length ? 'poslední' : fmt(n) + '.'}</b> <a href="#/t/${r.t}?p=${r.p}">${esc(r.name)}</a><div class="dim">${esc(D.U[r.u]?.name)}, ${date(r.time)}</div></div>`).join('')}</div>
+    <div class="panel"><h3>Nejdelší vlákna</h3>${longTopics.map(t => `<div class="ms"><a href="#/t/${t.id}">${esc(t.title)}</a><div class="dim">${fmt(t.n)} příspěvků · ${year(t.first)}–${year(t.last)}</div></div>`).join('')}</div>
+    <div class="panel"><h3>Nejdelší pauza a návrat</h3><p class="muted" style="font-size:.85rem">Kdo se po nejdelší odmlce zase ozval.</p>${stats.gaps.slice(0, 8).map(([u, d, a, b]) => `<div class="ms">${userLink(u)} <span class="muted" style="float:right">${fmt(d)} dní</span><div class="dim">${date(a)} → ${date(b)}</div></div>`).join('')}</div>
+  </div>
+  <h2>Kdo koho citoval</h2><div class="panel"><p class="muted">Síť citací mezi 30 nejcitovanějšími lidmi. Čím tlustší čára, tím víc citací mezi dvojicí, velikost kruhu podle toho, jak často byl člověk citován. Najeď myší na člověka.</p><div id="qnet"></div>
+  <details class="table-view"><summary>Nejčastější dvojice</summary>${stats.quotes.slice(0, 20).map(([a, b, n]) => `<div>${userLink(a)} citoval(a) ${userLink(b)} <span class="muted" style="float:right">${n}×</span></div>`).join('')}</details></div>`;
+  app.appendChild(el);
+  quoteNet($('#qnet'), stats.quotes);
+}
+
+function quoteNet(el, edges) {
+  const cited = {};
+  for (const [a, b, n] of edges) { cited[b] = (cited[b] || 0) + n; cited[a] = cited[a] || 0; }
+  const vol = {};
+  for (const [a, b, n] of edges) { vol[a] = (vol[a] || 0) + n; vol[b] = (vol[b] || 0) + n; }
+  const ids = Object.keys(vol).sort((a, b) => vol[b] - vol[a]).slice(0, 30);
+  const set = new Set(ids);
+  const pair = {};
+  for (const [a, b, n] of edges) if (set.has(a) && set.has(b)) { const k = a < b ? a + '|' + b : b + '|' + a; pair[k] = (pair[k] || 0) + n; }
+  const links = Object.entries(pair).map(([k, n]) => [...k.split('|'), n]).filter(l => l[2] >= 3);
+  const W = 900, H = 560;
+  const nodes = ids.map((id, i) => ({ id, x: W / 2 + Math.cos(i / ids.length * 6.283) * 220, y: H / 2 + Math.sin(i / ids.length * 6.283) * 200, vx: 0, vy: 0 }));
+  const N = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const maxL = Math.max(...links.map(l => l[2]));
+  for (let it = 0; it < 400; it++) {
+    for (const a of nodes) for (const b of nodes) { if (a === b) continue; const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + 0.01, f = 9000 / d2; a.vx += dx * f / Math.sqrt(d2); a.vy += dy * f / Math.sqrt(d2); }
+    for (const [a, b, n] of links) { const A = N[a], B = N[b], dx = B.x - A.x, dy = B.y - A.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 200) * 0.002 * (0.4 + n / maxL); A.vx += dx / d * f * d * .05; A.vy += dy / d * f * d * .05; B.vx -= dx / d * f * d * .05; B.vy -= dy / d * f * d * .05; }
+    for (const n of nodes) { n.vx += (W / 2 - n.x) * 0.002; n.vy += (H / 2 - n.y) * 0.002; n.x += Math.max(-10, Math.min(10, n.vx)); n.y += Math.max(-10, Math.min(10, n.vy)); n.vx *= .5; n.vy *= .5; n.x = Math.max(60, Math.min(W - 60, n.x)); n.y = Math.max(20, Math.min(H - 20, n.y)); }
+  }
+  const maxC = Math.max(...ids.map(i => cited[i] || 0), 1);
+  let s = `<svg class="chart qnet" viewBox="0 0 ${W} ${H}">`;
+  for (const [a, b, n] of links) s += `<line data-a="${esc(a)}" data-b="${esc(b)}" x1="${N[a].x.toFixed(1)}" y1="${N[a].y.toFixed(1)}" x2="${N[b].x.toFixed(1)}" y2="${N[b].y.toFixed(1)}" stroke="var(--amber)" stroke-opacity=".28" stroke-width="${(0.6 + n / maxL * 7).toFixed(1)}" data-tip="${esc(D.U[a]?.name)} ↔ ${esc(D.U[b]?.name)}: <b>${n}</b> citací"/>`;
+  for (const n of nodes) { const r = 4 + Math.sqrt((cited[n.id] || 0) / maxC) * 16; s += `<a href="#/u/${encodeURIComponent(n.id)}"><g class="qn" data-id="${esc(n.id)}" data-tip="<b>${esc(D.U[n.id]?.name)}</b><br>citován(a) ${fmt(cited[n.id] || 0)}×"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${colorFor(D.U[n.id]?.avgColor) || avatarColor(n.id)}" stroke="var(--surface-1)" stroke-width="2"/></g></a>`; }
+  for (const n of nodes) { const r = 4 + Math.sqrt((cited[n.id] || 0) / maxC) * 16; s += `<text x="${n.x.toFixed(1)}" y="${(n.y + r + 12).toFixed(1)}" text-anchor="middle" class="map-label" style="font-size:12px;stroke-width:3px">${esc(D.U[n.id]?.name)}</text>`; }
+  el.innerHTML = s + '</svg>';
+  const svg = $('svg', el);
+  svg.addEventListener('mouseover', e => { const g = e.target.closest('.qn'); if (!g) return; const id = g.dataset.id; svg.classList.add('focus'); $$('line', svg).forEach(l => l.classList.toggle('on', l.dataset.a === id || l.dataset.b === id)); });
+  svg.addEventListener('mouseleave', () => { svg.classList.remove('focus'); });
 }
 
 // ---------- boot ----------

@@ -84,6 +84,7 @@ class Renderer:
 
     def __init__(self):
         self.reviews = []
+        self.quotes = []
 
     def text_of(self, el):
         """Plain text of an element, without the [tag] markers."""
@@ -138,6 +139,8 @@ class Renderer:
             return '[e-mail skryt]'
         if t == 'QUOTE':
             a = el.get('author')
+            if a:
+                self.quotes.append(a.strip())
             head = f'<cite>{escape(a)} napsal:</cite>' if a else ''
             return f'<blockquote>{head}{self.children(el)}</blockquote>'
         if t == 'URL':
@@ -313,6 +316,10 @@ def main():
     heat = [[0] * 24 for _ in range(7)]
     user_hours = defaultdict(lambda: [0] * 24)
     words = Counter()
+    quotes = Counter()
+    days = Counter()
+    post_times = defaultdict(list)
+    quiz = []
     for post_id, tid, pid, pname, ptime, text in cur.fetchall():
         if tid not in topics:
             continue
@@ -346,6 +353,10 @@ def main():
             html = escape(scrub(re.sub(r'<[^>]+>', '', text)))
         plain_len = len(re.sub(r'<[^>]+>', '', html))
         u['chars'] += plain_len
+        for qa in rnd.quotes:
+            quotes[(uk, qa.lower())] += 1
+        days[local.strftime('%Y-%m-%d')] += 1
+        post_times[uk].append(ptime)
         topics[tid]['n'] += 1
         t = topics[tid]
         t.setdefault('first', ptime)
@@ -368,6 +379,9 @@ def main():
                 'fl': flav_mask(' '.join(r['parts'].get(k, '') for k in ('aroma', 'chut', 'dozvuk')).lower()),
             }
             reviews.append(rv)
+            pa, pc, pd = (r['parts'].get(k, '').strip() for k in ('aroma', 'chut', 'dozvuk'))
+            if len(pa) >= 25 and len(pc) >= 15:
+                quiz.append([rv['id'], pa[:260], pc[:220], pd[:180]])
             u['reviews'] += 1
             t['rv'] += 1
             for k in ('aroma', 'chut', 'dozvuk'):
@@ -422,6 +436,23 @@ def main():
                    'first': t.get('first'), 'last': t.get('last'), 'by': t.get('by'), 'views': t['views']}
                   for t in topics.values() if t['n']]
 
+    by_name = {}
+    for u in users.values():
+        by_name.setdefault(u['name'].lower(), u['id'])
+    quote_edges = Counter()
+    for (src, name), n in quotes.items():
+        dst = by_name.get(name)
+        if dst and dst != src:
+            quote_edges[(src, dst)] += n
+    gaps = []
+    for uk, tl in post_times.items():
+        if len(tl) < 20:
+            continue
+        best = max(((b - a, a, b) for a, b in zip(tl, tl[1:])), default=None)
+        if best:
+            gaps.append([uk, round(best[0] / 86400), best[1], best[2]])
+    gaps.sort(key=lambda g: -g[1])
+
     months = sorted({m for c in monthly.values() for m in c})
     stats = {
         'months': months,
@@ -432,6 +463,9 @@ def main():
         'userHours': {uk: h for uk, h in user_hours.items() if sum(h) >= 100},
         'words': words.most_common(200),
         'flavours': [n for n, _ in FLAVOURS],
+        'quotes': [[a, b, n] for (a, b), n in quote_edges.most_common(400)],
+        'days': days.most_common(15),
+        'gaps': gaps[:15],
         'generated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
     }
 
@@ -442,6 +476,7 @@ def main():
     dump('users.json', user_list)
     dump('topics.json', topic_list)
     dump('reviews.json', reviews)
+    dump('quiz.json', quiz)
     dump('stats.json', stats)
     # post id -> topic id, used by 404.html to redirect old viewtopic.php?p= links
     dump('postmap.json', {p['id']: tid for tid, pl in posts_by_topic.items() for p in pl})
