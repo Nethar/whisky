@@ -1161,7 +1161,7 @@ async function hkView() {
   const pairs = evs.flatMap(e => e.pairs.map(p => ({ ...p, n: e.n })));
   const people = AK.hk.people;
   const brought = {};
-  for (const p of pairs) if (p.who) brought[p.who] = (brought[p.who] || 0) + 1;
+  for (const p of pairs) if (p.who && !p.nom) brought[p.who] = (brought[p.who] || 0) + 1;
   const attend = {};
   for (const e of evs) for (const t of e.tables.slice(0, 1)) for (const r of t.rows) attend[r.who] = (attend[r.who] || 0) + 1;
   // hall of fame: winning whisky / dish / combo per evening
@@ -1175,7 +1175,7 @@ async function hkView() {
   }).filter(x => Object.keys(x.w).length);
   const courses = pairs.filter(p => p.food && !/^\(/.test(p.food)).length;
   const brRes = akBrought(evs);
-  const known = evs.filter(e => e.pairs.some(p => p.who));
+  const known = evs.filter(e => e.pairs.some(p => p.who && !p.nom)); // 9.-11.: bottles bought jointly, only nominated
   app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › Hradecké degustace</p>
   <section class="hero ak-hero">
     <div>
@@ -1201,11 +1201,11 @@ async function hkView() {
   <div class="scroll-x"><table class="data ak-fame"><thead><tr><th>Večer</th><th>🥃 Whisky</th><th>🍽️ Jídlo</th><th>💞 Kombinace</th></tr></thead><tbody>
   ${fame.map(({ e, w }) => `<tr><td><a href="#/akce/hradec/${e.n}">${e.n}. · ${esc(akYear(e.date))}</a></td><td>${(w.whisky || []).map(esc).join(', ')}</td><td>${(w.food || []).map(esc).join(', ')}</td><td>${(w.combo || []).map(esc).join(', ')}</td></tr>`).join('')}
   </tbody></table></div></div>
-  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru. Od 9. degustace se lahve kupovaly společně, takže se počítá, kdo kterou navrhl.</p><div id="ak-race"></div></div>
+  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru. Od 9. degustace už nikdo nenosil vlastní lahev: každý navrhl až tři, hlasovalo se a vítěznou pětku salam15 koupil za společné peníze. Proto závod končí 8. večerem a u lahví z 9. až 11. večera je jen, kdo je navrhl.</p><div id="ak-race"></div></div>
   <div class="ak-anim">
     <div class="panel"><h3>Kdo u toho byl nejčastěji</h3><p class="muted">Počítáno z bodovacích tabulek (ty máme pro ${evs.filter(e => e.tables.length).length} večerů).</p>${Object.entries(attend).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(attend)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
   </div>
-  <div class="panel ak-anim"><h3>Čí lahev chutnala nejvíc</h3><p class="muted">Průměrné umístění whisky, kterou kdo přinesl, v bodování whisky daného večera (100 % = vždycky vyhrála, 0 % = vždycky poslední). Jen pro večery, kdy se whisky bodovaly.</p>
+  <div class="panel ak-anim"><h3>Čí lahev chutnala nejvíc</h3><p class="muted">Průměrné umístění whisky, kterou kdo přinesl (od 9. večera navrhl), v bodování whisky daného večera (100 % = vždycky vyhrála, 0 % = vždycky poslední). Jen pro večery, kdy se whisky bodovaly.</p>
   ${(() => { const by = {}; for (const r of brRes) (by[r.who] ||= []).push(r); return Object.entries(by).map(([w, rs]) => [w, rs, rs.reduce((a, r) => a + r.score, 0) / rs.length]).sort((a, b) => b[2] - a[2]).map(([w, rs, sc]) => `<div class="ak-bar ak-bar-wide"><span>${akWho(w)}</span><i style="width:${Math.max(3, sc * 100).toFixed(0)}%" data-tip="${rs.map(r => `${r.n}. degustace: <b>${esc(r.whisky)}</b> – ${r.place}. z ${r.of}`).join('<br>')}"></i><b>${Math.round(sc * 100)} %</b></div>`).join(''); })()}
   <p class="dim">Najeď na pruh a uvidíš jednotlivé lahve.</p></div>
   <h2>Účastníci</h2><p class="muted">${esc(AK.hk.peopleIntro)}</p>
