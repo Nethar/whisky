@@ -1161,7 +1161,7 @@ async function hkView() {
   const pairs = evs.flatMap(e => e.pairs.map(p => ({ ...p, n: e.n })));
   const people = AK.hk.people;
   const brought = {};
-  for (const p of pairs) if (p.who && !p.nom) brought[p.who] = (brought[p.who] || 0) + 1;
+  for (const p of pairs) if (p.who) brought[p.who] = (brought[p.who] || 0) + 1;
   const attend = {};
   for (const e of evs) for (const t of e.tables.slice(0, 1)) for (const r of t.rows) attend[r.who] = (attend[r.who] || 0) + 1;
   // hall of fame: winning whisky / dish / combo per evening
@@ -1175,7 +1175,7 @@ async function hkView() {
   }).filter(x => Object.keys(x.w).length);
   const courses = pairs.filter(p => p.food && !/^\(/.test(p.food)).length;
   const brRes = akBrought(evs);
-  const known = evs.filter(e => e.pairs.some(p => p.who && !p.nom)); // 9.-11.: bottles bought jointly, only nominated
+  const known = evs.filter(e => e.pairs.some(p => p.who)); // 9.-11.: nominator of each voted-in bottle
   app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › Hradecké degustace</p>
   <section class="hero ak-hero">
     <div>
@@ -1201,7 +1201,7 @@ async function hkView() {
   <div class="scroll-x"><table class="data ak-fame"><thead><tr><th>Večer</th><th>🥃 Whisky</th><th>🍽️ Jídlo</th><th>💞 Kombinace</th></tr></thead><tbody>
   ${fame.map(({ e, w }) => `<tr><td><a href="#/akce/hradec/${e.n}">${e.n}. · ${esc(akYear(e.date))}</a></td><td>${(w.whisky || []).map(esc).join(', ')}</td><td>${(w.food || []).map(esc).join(', ')}</td><td>${(w.combo || []).map(esc).join(', ')}</td></tr>`).join('')}
   </tbody></table></div></div>
-  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru. Od 9. degustace už nikdo nenosil vlastní lahev: každý navrhl až tři, hlasovalo se a vítěznou pětku salam15 koupil za společné peníze. Proto závod končí 8. večerem a u lahví z 9. až 11. večera je jen, kdo je navrhl.</p><div id="ak-race"></div></div>
+  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru. Od 9. degustace už nikdo nenosil vlastní lahev: každý navrhl až tři, hlasovalo se a vítěznou pětku salam15 koupil za společné peníze. Od 9. večera se proto počítá, čí návrh prošel.</p><div id="ak-race"></div></div>
   <div class="ak-anim">
     <div class="panel"><h3>Kdo u toho byl nejčastěji</h3><p class="muted">Počítáno z bodovacích tabulek (ty máme pro ${evs.filter(e => e.tables.length).length} večerů).</p>${Object.entries(attend).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(attend)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
   </div>
