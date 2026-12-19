@@ -1035,7 +1035,7 @@ const akYear = s => (s.match(/(\d{4})/) || [])[1];
 function akLightbox() {
   const h = e => {
     const im = e.target.closest('[data-zoom]');
-    if (!im) return;
+    if (!im || im.closest('a')) return;
     const box = document.createElement('div');
     box.className = 'lightbox';
     box.innerHTML = `<img src="${im.dataset.zoom}" alt="${esc(im.alt)}"><p>${esc(im.alt)}</p>`;
@@ -1145,7 +1145,7 @@ async function hkView() {
   </section>
   <h2>Večer po večeru</h2>
   <div class="ak-timeline">${evs.map(e => {
-    const img = e.pairs.find(p => p.img)?.img;
+    const img = e.pairs.find(p => p.img)?.img || e.photos[0] || e.group;
     return `<a class="ak-tl" href="#/akce/hradec/${e.n}">${img ? akImg('hk/' + img, e.title) : '<div class="ak-noimg">🍽️</div>'}<b>${e.n}.</b><span>${esc(akDate(e.date))}</span><small>${plural(e.pairs.length, 'lahev', 'lahve', 'lahví')}</small></a>`;
   }).join('')}</div>
   <h2>Síň slávy</h2>
