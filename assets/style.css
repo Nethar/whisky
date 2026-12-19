@@ -209,3 +209,6 @@ a.card.ucard, a.card.bcard, a.card.rv-card { display: grid; }
 .post .who .rank-badge { white-space: normal; max-width: 100%; line-height: 1.25; }
 .post .who { min-width: 0; }
 .post .who .rank-badge { width: fit-content; border-radius: 10px; }
+.post .who .rank-badge { display: flex; margin: 6px 0 4px; }
+.post.hl { background: #2a1c0f; border-radius: 14px; padding: 20px; border: 1px solid #5a3d1e; scroll-margin-top: 90px; }
+.post .body { min-width: 0; }
