@@ -1175,7 +1175,6 @@ async function hkView() {
   }).filter(x => Object.keys(x.w).length);
   const courses = pairs.filter(p => p.food && !/^\(/.test(p.food)).length;
   const brRes = akBrought(evs);
-  const known = evs.filter(e => e.pairs.some(p => p.who && !p.nom)); // 9.-11.: bottles bought jointly, not counted
   app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › Hradecké degustace</p>
   <section class="hero ak-hero">
     <div>
@@ -1201,7 +1200,6 @@ async function hkView() {
   <div class="scroll-x"><table class="data ak-fame"><thead><tr><th>Večer</th><th>🥃 Whisky</th><th>🍽️ Jídlo</th><th>💞 Kombinace</th></tr></thead><tbody>
   ${fame.map(({ e, w }) => `<tr><td><a href="#/akce/hradec/${e.n}">${e.n}. · ${esc(akYear(e.date))}</a></td><td>${(w.whisky || []).map(esc).join(', ')}</td><td>${(w.food || []).map(esc).join(', ')}</td><td>${(w.combo || []).map(esc).join(', ')}</td></tr>`).join('')}
   </tbody></table></div></div>
-  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru. Od 9. degustace už nikdo nenosil vlastní lahev: každý navrhl až tři, hlasovalo se a vítěznou pětku salam15 koupil za společné peníze. Proto závod končí 8. večerem.</p><div id="ak-race"></div></div>
   <div class="ak-anim">
     <div class="panel"><h3>Kdo u toho byl nejčastěji</h3><p class="muted">Počítáno z bodovacích tabulek (ty máme pro ${evs.filter(e => e.tables.length).length} večerů).</p>${Object.entries(attend).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(attend)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
   </div>
@@ -1216,8 +1214,7 @@ async function hkView() {
   </tbody></table></div></div>`;
   animateCounters(app);
   const slides = evs.filter(e => e.group).map(e => ({ img: 'img/akce/hk/' + e.group, href: '#/akce/hradec/' + e.n, title: e.title, sub: ' · ' + akDate(e.date) }));
-  akCleanups(akLightbox(), akReveal(), akSlides($('#ak-slides'), slides),
-    akRace($('#ak-race'), known.map(e => `${e.n}. degustace · ${akDate(e.date)}`), akCumulative(known, 'pairs'), akWho));
+  akCleanups(akLightbox(), akReveal(), akSlides($('#ak-slides'), slides));
 }
 
 // rank table rendered as a heat grid (1 = best) + total bar per column
