@@ -45,3 +45,6 @@ Body si každý dával na jiné škále, proto je web nesčítá napříč lidmi
 python3 -m http.server
 # http://localhost:8000
 ```
+
+Po změně `assets/` zvyšte `?v=` u odkazů v `index.html`, ať prohlížeče nevezmou starou verzi z mezipaměti
+(GitHub Pages ji drží až 10 minut).
