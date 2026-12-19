@@ -52,7 +52,7 @@ def hk(dirn):
                 if t: paras.append(txt(p.decode_contents().replace('<br>', ' · ').replace('<br/>', ' · ')))
         paras = [BeautifulSoup(x, 'html.parser').get_text() for x in paras]
         ev = {'n': n, 'title': txt(h2.get_text()), 'date': date, 'text': paras, 'pairs': [], 'tables': [], 'photos': [], 'recipes': []}
-        if date.startswith('XX'): ev['future'] = True
+        if date.startswith('XX'): continue  # 12th never happened (Martin 2026-12-20)
         g = s.find('span', class_='image')
         if g and g.find('img'): ev['group'] = g.find('img')['src'].split('/')[-1]
         j = secs.get(f'degustace{n}_jidla')

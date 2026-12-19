@@ -1147,7 +1147,7 @@ async function hkView() {
   <div class="ak-timeline">${evs.map(e => {
     const img = e.pairs.find(p => p.img)?.img;
     return `<a class="ak-tl" href="#/akce/hradec/${e.n}">${img ? akImg('hk/' + img, e.title) : '<div class="ak-noimg">🍽️</div>'}<b>${e.n}.</b><span>${esc(akDate(e.date))}</span><small>${plural(e.pairs.length, 'lahev', 'lahve', 'lahví')}</small></a>`;
-  }).join('')}${AK.hk.events.filter(e => e.future).map(e => `<div class="ak-tl ak-secret">${akImg('hk/' + e.group, 'Tajemství')}<b>${e.n}.</b><span>${esc(e.text.join(' '))}</span><small>XX. XX. 20XX</small></div>`).join('')}</div>
+  }).join('')}</div>
   <h2>Síň slávy</h2>
   <div class="panel"><p class="muted">Vítěz každého večera podle součtu pořadí všech účastníků (nejnižší součet vyhrává). Ne každý večer se bodovaly všechny tři kategorie.</p>
   <div class="scroll-x"><table class="data ak-fame"><thead><tr><th>Večer</th><th>🥃 Whisky</th><th>🍽️ Jídlo</th><th>💞 Kombinace</th></tr></thead><tbody>
