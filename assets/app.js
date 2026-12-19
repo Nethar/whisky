@@ -578,10 +578,10 @@ function statsView() {
   const active = users.filter(u => u.posts >= 1);
   const onePost = active.filter(u => u.posts === 1).length;
   app.innerHTML = `<h1>Statistiky</h1>
-  <div class="panel" id="race-posts"><h3>Závod v počtu příspěvků</h3><p class="muted">Kumulativní počet příspěvků (bez skrytých sekcí). Pusťte si to a sledujte, jak se střídali tahouni fóra.</p>
+  <div class="panel" id="race-reviews"><h3>Závod v počtu recenzí</h3><p class="muted">Kumulativní počet recenzí. Kdo kdy nasadil tempo a kdo vydržel nejdéle?</p>
     <div class="race-controls"><button class="btn rp">▶ Přehrát</button><input type="range" class="rs" min="0" max="${stats.months.length - 1}" value="${stats.months.length - 1}"><div class="race-date rd"></div></div>
     <div class="rc"></div></div>
-  <div class="panel" id="race-reviews"><h3>Závod v počtu recenzí</h3><p class="muted">Kumulativní počet recenzí. Kdo kdy nasadil tempo a kdo vydržel nejdéle?</p>
+  <div class="panel" id="race-posts"><h3>Závod v počtu příspěvků</h3><p class="muted">Kumulativní počet příspěvků (bez skrytých sekcí). Pusťte si to a sledujte, jak se střídali tahouni fóra.</p>
     <div class="race-controls"><button class="btn rp">▶ Přehrát</button><input type="range" class="rs" min="0" max="${stats.months.length - 1}" value="${stats.months.length - 1}"><div class="race-date rd"></div></div>
     <div class="rc"></div></div>
   <div class="panel"><h3>Kdo kdy přišel a odešel</h3><p class="muted">Každá čára je jeden člověk s aspoň 30 příspěvky: od prvního po poslední příspěvek. Tloušťka podle počtu příspěvků.</p><div id="life"></div></div>
