@@ -220,6 +220,35 @@ def add_bratrstvo_x(br):
     br['events'].append({'n': 10, 'date': '16.–17. 10. 2015', 'place': 'Hradec Králové', 'notes': ['Téma: sherry'],
         'photos': [f'f10-{i}.jpg' for i in range(1, 6)], 'bottles': [{'name': n, 'who': None, 'img': f'10{i+1:02d}.png', 'wb': w, 'topic': None} for i, (n, w) in enumerate(names)]})
 
+
+# Who nominated / brought the bottles the old sites don't credit. Only this who->bottle mapping is
+# taken from the members' organising threads; no text from those threads is published.
+# HK 9-11: bottles were nominated by members and bought jointly, hence nom=True ("navrhl(a)").
+HK_WHO = {
+    9: {'Glenfarclas 2002': 'Nethar', 'Glengoyne The Legacy Series': 'salam15', 'Glen Els Manque': 'josé',
+        'Port Askaig 100° Proof SMS': 'zombice', 'Dalmore Port Wood Reserve': 'salam15'},
+    10: {'Glenlivet 12 yo Illicit Still': 'Karel', 'Mannochmore 10 yo 2009 TSCL': 'josé', 'M&H Elements Red Wine Cask': 'Nethar',
+         "Nc'nean Organic": 'Nethar', 'Tullibardine The Murray': 'josé'},
+    11: {'Tamdhu Gran Reserva': 'Jerry1', 'Tomatin 10 yo 2011 Single Cask': 'nidan', 'Glenturret 15 yo': 'josé',
+         'Starward Barrossa Valley Single Barrel': 'josé', 'Highland park 13 yo Single Cask': 'salam15'},
+}
+BR_WHO = {10: {'Glendronach 1996': 'Hunter', 'Slyrs Oloroso Faß': 'Hunter', 'Tullibardine 1993 Sherry Wood': 'Króča',
+               'Kilkerran Work in Progress': 'Króča', 'Glenfarclas 21 yo': 'Nethar', 'Tobermory 15 yo': 'Nethar'}}
+
+
+def add_who(out):
+    for e in out['hk']['events']:
+        for p in e['pairs']:
+            w = HK_WHO.get(e['n'], {}).get(p['whisky'])
+            if w and not p.get('who'): p['who'] = w; p['nom'] = True
+    for e in out['br']['events']:
+        for b in e['bottles']:
+            w = BR_WHO.get(e['n'], {}).get(b['name'])
+            if w and not b.get('who'): b['who'] = w
+    left = [(e['n'], p['whisky']) for e in out['hk']['events'] for p in e['pairs'] if not p.get('who') and e['n'] in HK_WHO] + \
+           [(e['n'], b['name']) for e in out['br']['events'] for b in e['bottles'] if not b.get('who')]
+    if left: print('WARNING unassigned:', left)
+
 def link_bottles(out, datadir):
     """attach forum bottle topic id (= #/lahev/<id>) by WhiskyBase id, else by name"""
     import unicodedata
@@ -258,5 +287,5 @@ def link_bottles(out, datadir):
 
 if __name__ == '__main__':
     out = {'hk': hk(sys.argv[1]), 'br': br(sys.argv[2])}
-    add_bratrstvo_x(out['br']); link_bottles(out, sys.argv[4] if len(sys.argv) > 4 else 'data')
+    add_bratrstvo_x(out['br']); add_who(out); link_bottles(out, sys.argv[4] if len(sys.argv) > 4 else 'data')
     json.dump(out, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

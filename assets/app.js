@@ -1201,9 +1201,8 @@ async function hkView() {
   <div class="scroll-x"><table class="data ak-fame"><thead><tr><th>Večer</th><th>🥃 Whisky</th><th>🍽️ Jídlo</th><th>💞 Kombinace</th></tr></thead><tbody>
   ${fame.map(({ e, w }) => `<tr><td><a href="#/akce/hradec/${e.n}">${e.n}. · ${esc(akYear(e.date))}</a></td><td>${(w.whisky || []).map(esc).join(', ')}</td><td>${(w.food || []).map(esc).join(', ')}</td><td>${(w.combo || []).map(esc).join(', ')}</td></tr>`).join('')}
   </tbody></table></div></div>
-  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru. Od 9. degustace starý web neuvádí, kdo co přinesl, proto závod končí 8. večerem.</p><div id="ak-race"></div></div>
-  <div class="grid2 ak-anim">
-    <div class="panel"><h3>Kdo přinesl kolik lahví</h3>${Object.entries(brought).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(brought)) * 100}%"></i><b>${n}</b></div>`).join('')}</div>
+  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru. Od 9. degustace se lahve kupovaly společně, takže se počítá, kdo kterou navrhl.</p><div id="ak-race"></div></div>
+  <div class="ak-anim">
     <div class="panel"><h3>Kdo u toho byl nejčastěji</h3><p class="muted">Počítáno z bodovacích tabulek (ty máme pro ${evs.filter(e => e.tables.length).length} večerů).</p>${Object.entries(attend).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(attend)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
   </div>
   <div class="panel ak-anim"><h3>Čí lahev chutnala nejvíc</h3><p class="muted">Průměrné umístění whisky, kterou kdo přinesl, v bodování whisky daného večera (100 % = vždycky vyhrála, 0 % = vždycky poslední). Jen pro večery, kdy se whisky bodovaly.</p>
@@ -1213,7 +1212,7 @@ async function hkView() {
   <div class="cards ak-people">${people.map(p => `<div class="card"><img class="ak-portrait" src="img/akce/hk/p_${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><h3>${akWho(p.name)}</h3><p class="muted">${esc(p.bio)}</p><div class="meta">${brought[p.name] ? plural(brought[p.name], 'lahev', 'lahve', 'lahví') + ' na stole' : ''}</div></div>`).join('')}</div>
   <h2>Všechny lahve a chody</h2>
   <div class="panel"><div class="scroll-x"><table class="data"><thead><tr><th>#</th><th>Whisky</th><th>Chod</th><th>Přinesl(a)</th></tr></thead><tbody>
-  ${pairs.map(p => `<tr><td><a href="#/akce/hradec/${p.n}">${p.n}.</a></td><td>${akBottle(p.whisky, p.topic)}${p.bonus ? ' <span class="pill">bonus</span>' : ''}</td><td>${esc(p.food || '')}</td><td>${akWho(p.who)}</td></tr>`).join('')}
+  ${pairs.map(p => `<tr><td><a href="#/akce/hradec/${p.n}">${p.n}.</a></td><td>${akBottle(p.whisky, p.topic)}${p.bonus ? ' <span class="pill">bonus</span>' : ''}</td><td>${esc(p.food || '')}</td><td>${akWho(p.who)}${p.nom ? ' <span class="dim">(návrh)</span>' : ''}</td></tr>`).join('')}
   </tbody></table></div></div>`;
   animateCounters(app);
   const slides = evs.filter(e => e.group).map(e => ({ img: 'img/akce/hk/' + e.group, href: '#/akce/hradec/' + e.n, title: e.title, sub: ' · ' + akDate(e.date) }));
@@ -1258,8 +1257,8 @@ async function hkEvent(n) {
     <div class="ak-course-img">${p.img ? akImg('hk/' + p.img, `${p.food || ''} · ${p.whisky}`) : ''}${p.imgW ? akImg('hk/' + p.imgW, p.whisky, 'ak-w') : ''}</div>
     <div><div class="kicker">${i + 1}. chod</div>${p.food ? `<h3>${esc(p.food)}</h3>` : ''}${p.foodOrig && p.foodOrig !== p.food ? `<p class="dim"><i>${esc(p.foodOrig)}</i></p>` : ''}
     <p class="ak-dram">🥃 ${akBottle(p.whisky, p.topic)} ${akWB(p.wb)}${p.link ? ` <a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener">odkaz</a>` : ''}</p>
-    ${p.who ? `<p class="meta">přinesl(a) ${akWho(p.who)}</p>` : ''}</div></li>`).join('')}</ol>` : ''}
-  ${extra.length ? `<h2>${courses.length ? 'Navíc na stole' : 'Degustované lahve'}</h2><div class="panel">${extra.map(p => `<p class="ak-dram">🥃 ${akBottle(p.whisky, p.topic)} ${akWB(p.wb)}${p.bonus ? ' <span class="pill">bonusová lahev</span>' : ''}${p.who ? ` <span class="meta">· ${akWho(p.who)}</span>` : ''}</p>`).join('')}</div>` : ''}
+    ${p.who ? `<p class="meta">${p.nom ? 'navrhl(a)' : 'přinesl(a)'} ${akWho(p.who)}</p>` : ''}</div></li>`).join('')}</ol>` : ''}
+  ${extra.length ? `<h2>${courses.length ? 'Navíc na stole' : 'Degustované lahve'}</h2><div class="panel">${extra.map(p => `<p class="ak-dram">🥃 ${akBottle(p.whisky, p.topic)} ${akWB(p.wb)}${p.bonus ? ' <span class="pill">bonusová lahev</span>' : ''}${p.who ? ` <span class="meta">· ${p.nom ? 'navrhl(a) ' : ''}${akWho(p.who)}</span>` : ''}</p>`).join('')}</div>` : ''}
   ${e.recipes.length ? `<h2>Recepty</h2><p class="muted">Salam15 uvařil a nafotit zapomněl, tak aspoň recepty, ať si to můžete zkusit doma.</p><div class="grid2 ak-recipes">${e.recipes.map(r => `<div class="panel"><h3>${esc(r.title)}</h3><ul>${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p>${esc(r.steps)}</p></div>`).join('')}</div>` : ''}
   ${e.tables.length ? `<h2>Bodování</h2>${e.tables.map(akRankTable).join('')}` : ''}
   ${e.photos.length ? `<h2>Fotky</h2><div class="ak-gallery">${e.photos.map(p => akImg('hk/' + p, e.title)).join('')}</div>` : ''}
@@ -1307,9 +1306,8 @@ async function brView() {
     ${e.photos?.length ? `<div class="ak-strip">${e.photos.map(p => akImg('br/' + p, ROMAN_N[e.n] + '. degustace · ' + e.place)).join('')}</div>` : ''}
     <div class="ak-shelf ak-anim">${e.bottles.map(b => `<div class="ak-bt">${akImg('br/' + b.img, b.name)}<div>${akBottle(b.name, b.topic)}</div>${b.who ? `<small>${akWho(b.who)}</small>` : ''}${b.wb ? `<small>${akWB(b.wb)}</small>` : ''}</div>`).join('')}</div>
   </section>`).join('')}
-  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, degustace po degustaci. U X. degustace nevíme, kdo co přinesl, proto závod končí IX.</p><div id="ak-race"></div></div>
-  <div class="grid2 ak-anim">
-    <div class="panel"><h3>Kdo kolik lahví přinesl</h3>${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(by)) * 100}%"></i><b>${n}</b></div>`).join('')}<p class="dim">U X. degustace nevíme, kdo co přinesl.</p></div>
+  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, degustace po degustaci.</p><div id="ak-race"></div></div>
+  <div class="ak-anim">
     <div class="panel"><h3>Kde se degustovalo</h3>${Object.entries(places).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<div class="ak-bar"><span>${esc(p)}</span><i style="width:${n / Math.max(...Object.values(places)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
   </div>
   <h2>Co o nás říkají kolegové</h2>

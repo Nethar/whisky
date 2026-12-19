@@ -2016,26 +2016,36 @@
      {
       "whisky": "Glenfarclas 2002",
       "wb": 117037,
+      "who": "Nethar",
+      "nom": true,
       "topic": 4946
      },
      {
       "whisky": "Glengoyne The Legacy Series",
       "wb": 125088,
+      "who": "salam15",
+      "nom": true,
       "topic": 5010
      },
      {
       "whisky": "Glen Els Manque",
       "wb": 90539,
+      "who": "josé",
+      "nom": true,
       "topic": 7121
      },
      {
       "whisky": "Port Askaig 100° Proof SMS",
       "wb": 133932,
+      "who": "zombice",
+      "nom": true,
       "topic": 5883
      },
      {
       "whisky": "Dalmore Port Wood Reserve",
       "wb": 111966,
+      "who": "salam15",
+      "nom": true,
       "topic": 4269
      }
     ],
@@ -2119,6 +2129,8 @@
       "foodOrig": "Foie Gras con Cagliata di Limone",
       "img": "degu10_1b.jpg",
       "imgW": "degu10_1a.jpg",
+      "who": "Karel",
+      "nom": true,
       "topic": 5250
      },
      {
@@ -2128,6 +2140,8 @@
       "foodOrig": "Risotto Milanese",
       "img": "degu10_2b.jpg",
       "imgW": "degu10_2a.jpg",
+      "who": "josé",
+      "nom": true,
       "topic": 5877
      },
      {
@@ -2137,6 +2151,8 @@
       "foodOrig": "Pasta con Taleggio e Tartuffo",
       "img": "degu10_3b.jpg",
       "imgW": "degu10_3a.jpg",
+      "who": "Nethar",
+      "nom": true,
       "topic": 5417
      },
      {
@@ -2146,6 +2162,8 @@
       "foodOrig": "Anatra All'Arancia",
       "img": "degu10_4b.jpg",
       "imgW": "degu10_4a.jpg",
+      "who": "Nethar",
+      "nom": true,
       "topic": 5880
      },
      {
@@ -2155,6 +2173,8 @@
       "foodOrig": "Crème Brûlée",
       "img": "degu10_5b.jpg",
       "imgW": "degu10_5a.jpg",
+      "who": "josé",
+      "nom": true,
       "topic": 5881
      }
     ],
@@ -2471,6 +2491,8 @@
       "foodOrig": null,
       "img": "degu11_1a.jpg",
       "imgW": "degu11_1b.jpg",
+      "who": "Jerry1",
+      "nom": true,
       "topic": 6005
      },
      {
@@ -2480,6 +2502,8 @@
       "foodOrig": null,
       "img": "degu11_2b.jpg",
       "imgW": "degu11_2a.jpg",
+      "who": "nidan",
+      "nom": true,
       "topic": 6002
      },
      {
@@ -2489,6 +2513,8 @@
       "foodOrig": null,
       "img": "degu11_3a.jpg",
       "imgW": "degu11_3b.jpg",
+      "who": "josé",
+      "nom": true,
       "topic": 6004
      },
      {
@@ -2498,6 +2524,8 @@
       "foodOrig": null,
       "img": "degu11_4a.jpg",
       "imgW": "degu11_4b.jpg",
+      "who": "josé",
+      "nom": true,
       "topic": 6003
      },
      {
@@ -2507,6 +2535,8 @@
       "foodOrig": null,
       "img": "degu11_5b.jpg",
       "imgW": "degu11_5a.jpg",
+      "who": "salam15",
+      "nom": true,
       "topic": 6006
      }
     ],
@@ -3375,42 +3405,42 @@
     "bottles": [
      {
       "name": "Glendronach 1996",
-      "who": null,
+      "who": "Hunter",
       "img": "1001.png",
       "wb": 18797,
       "topic": 1250
      },
      {
       "name": "Glenfarclas 21 yo",
-      "who": null,
+      "who": "Nethar",
       "img": "1002.png",
       "wb": 139,
       "topic": 1875
      },
      {
       "name": "Kilkerran Work in Progress",
-      "who": null,
+      "who": "Króča",
       "img": "1003.png",
       "wb": 55185,
       "topic": 2024
      },
      {
       "name": "Slyrs Oloroso Faß",
-      "who": null,
+      "who": "Hunter",
       "img": "1004.png",
       "wb": 54578,
       "topic": 30
      },
      {
       "name": "Tobermory 15 yo",
-      "who": null,
+      "who": "Nethar",
       "img": "1005.png",
       "wb": 2948,
       "topic": 1876
      },
      {
       "name": "Tullibardine 1993 Sherry Wood",
-      "who": null,
+      "who": "Króča",
       "img": "1006.png",
       "wb": 20616,
       "topic": 2025
