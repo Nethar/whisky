@@ -394,3 +394,4 @@ iframe.yt { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
 .ak-bar-wide { grid-template-columns: 110px 1fr 52px; }
 .ak-bar i[data-tip] { cursor: help; }
 @media (max-width: 760px) { .ak-strip img { height: 100px; } }
+.ak-nav.ak-nav-top { margin: 0 0 14px; padding: 0 0 12px; border-top: 0; border-bottom: 1px solid var(--line); font-size: .9rem; }

@@ -1200,6 +1200,7 @@ async function hkEvent(n) {
   const courses = e.pairs.filter(p => p.food || p.img);
   const extra = e.pairs.filter(p => !p.food && !p.img);
   app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › <a href="#/akce/hradec">Hradecké degustace</a> › ${n}.</p>
+  ${nav.replace('ak-nav', 'ak-nav ak-nav-top')}
   ${e.group ? `<div class="ak-cover">${akImg('hk/' + e.group, e.title)}</div>` : ''}<div class="kicker">${esc(akDate(e.date))}</div><h1>${esc(e.title)}</h1>
   <div class="ak-text">${e.text.map(t => `<p>${esc(t).replaceAll(' · ', '<br>')}</p>`).join('')}</div>
   ${courses.length ? `<h2>Menu</h2><ol class="ak-menu">${courses.map((p, i) => `<li class="ak-course">
@@ -1212,7 +1213,13 @@ async function hkEvent(n) {
   ${e.tables.length ? `<h2>Bodování</h2>${e.tables.map(akRankTable).join('')}` : ''}
   ${e.photos.length || e.videos ? `<h2>Fotky a videa</h2><div class="ak-gallery">${e.photos.map(p => akImg('hk/' + p, e.title)).join('')}${(e.videos || []).map(v => akVideo(v, e.title)).join('')}</div>` : ''}
   ${nav}`;
-  akCleanups(akLightbox(), akVideoClicks());
+  const keys = ev => {
+    if (document.querySelector('.lightbox') || /input|textarea/i.test(ev.target.tagName)) return;
+    if (ev.key === 'ArrowLeft' && prev) location.hash = `#/akce/hradec/${prev.n}`;
+    if (ev.key === 'ArrowRight' && next) location.hash = `#/akce/hradec/${next.n}`;
+  };
+  document.addEventListener('keydown', keys);
+  akCleanups(akLightbox(), akVideoClicks(), () => document.removeEventListener('keydown', keys));
 }
 
 async function brView() {
