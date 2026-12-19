@@ -1142,8 +1142,8 @@ async function akceHome() {
   app.innerHTML = `<div class="kicker">Mimo fórum</div><h1>Soukromé akce</h1>
   <p class="lead muted" style="max-width:62ch">Fórum nebyly jen recenze. Partičky přátel z fóra se pravidelně scházely u jednoho stolu, ochutnávaly, bodovaly a pak o tom psaly. Tyhle dvě akce měly i vlastní webové stránky, které tu žijí dál v novém kabátě.</p>
   <div class="ak-doors">
-    <a class="ak-door" href="#/akce/hradec" style="--bg:url(../img/akce/hk/hruska.jpg)">
-      <div class="ak-door-img">${akImg('hk/hruska.jpg', 'Hruška dušená v čaji a bílém víně s GlenDronach 14 yo Sauternes')}</div>
+    <a class="ak-door" href="#/akce/hradec" >
+      <div class="ak-door-img">${akImg('hk/cover.jpg', 'Tři chody z hradeckých degustací i s jejich whisky')}</div>
       <div class="ak-door-body"><div class="kicker">Párování whisky s jídlem</div><h2>Hradecké degustace</h2>
       <p class="muted">${hk.length} večerů v Hradci Králové (${akYear(hk[0].date)}–${akYear(hk[hk.length - 1].date)}), ${hkB} lahví, ke každé chod od kuchaře. Všechno se bodovalo: whisky, jídlo i kombinace.</p><span class="btn-like">Prostřít ke stolu →</span></div>
     </a>
