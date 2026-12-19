@@ -134,7 +134,7 @@ def hk(dirn):
         else: vid_map[m.group(3)] = last
     for vid, n in vid_map.items():
         for ev in events:
-            if ev['n'] == n: ev.setdefault('videos', []).append(vid)
+            pass  # videos are private on YouTube now (Martin 2026-12-20)
     people = []
     for s in secs['people'].find_all('section'):
         if s.get('id') == 'people': continue

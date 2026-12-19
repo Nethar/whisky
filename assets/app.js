@@ -1211,7 +1211,7 @@ async function hkEvent(n) {
   ${extra.length ? `<h2>${courses.length ? 'Navíc na stole' : 'Degustované lahve'}</h2><div class="panel">${extra.map(p => `<p class="ak-dram">🥃 ${akBottle(p.whisky, p.topic)} ${akWB(p.wb)}${p.bonus ? ' <span class="pill">bonusová lahev</span>' : ''}${p.who ? ` <span class="meta">· ${akWho(p.who)}</span>` : ''}</p>`).join('')}</div>` : ''}
   ${e.recipes.length ? `<h2>Recepty</h2><p class="muted">Salam15 uvařil a nafotit zapomněl, tak aspoň recepty, ať si to můžete zkusit doma.</p><div class="grid2 ak-recipes">${e.recipes.map(r => `<div class="panel"><h3>${esc(r.title)}</h3><ul>${r.ingredients.map(i => `<li>${esc(i)}</li>`).join('')}</ul><p>${esc(r.steps)}</p></div>`).join('')}</div>` : ''}
   ${e.tables.length ? `<h2>Bodování</h2>${e.tables.map(akRankTable).join('')}` : ''}
-  ${e.photos.length || e.videos ? `<h2>Fotky a videa</h2><div class="ak-gallery">${e.photos.map(p => akImg('hk/' + p, e.title)).join('')}${(e.videos || []).map(v => akVideo(v, e.title)).join('')}</div>` : ''}
+  ${e.photos.length ? `<h2>Fotky</h2><div class="ak-gallery">${e.photos.map(p => akImg('hk/' + p, e.title)).join('')}</div>` : ''}
   ${nav}`;
   const keys = ev => {
     if (document.querySelector('.lightbox') || /input|textarea/i.test(ev.target.tagName)) return;
