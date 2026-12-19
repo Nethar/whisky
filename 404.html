@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Přesměrování…</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{background:#120e0a;color:#b9a891;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#e9a84a}</style>
+</head><body><p>Přesměrovávám na archiv… <a href="/">pokračovat</a></p>
+<script>
+// Old phpBB links (whisky.nethar.cz/forum/...) are mapped to the archive's routes.
+(async () => {
+  const path = location.pathname.toLowerCase(), q = new URLSearchParams(location.search);
+  const t = q.get('t'), f = q.get('f'), u = q.get('u');
+  const p = q.get('p') || (location.hash.match(/^#p(\d+)/) || [])[1];
+  let target = '#/';
+  if (/lahve\.php/.test(path)) target = '#/lahve';
+  else if (/\/forum\/recenze/.test(path)) target = '#/recenze';
+  else if (/viewtopic\.php/.test(path) && (t || p)) {
+    let tid = t;
+    if (!tid && p) { try { tid = (await fetch('/data/postmap.json').then(r => r.json()))[p]; } catch (e) {} }
+    target = tid ? `#/t/${tid}${p ? '?p=' + p : ''}` : '#/forum';
+  } else if (/viewforum\.php/.test(path) && f) target = `#/f/${f}`;
+  else if (/memberlist\.php/.test(path) && u) target = `#/u/${u}`;
+  else if (/\/forum/.test(path)) target = '#/forum';
+  location.replace('/' + target);
+})();
+</script></body></html>

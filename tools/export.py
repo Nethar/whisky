@@ -443,6 +443,8 @@ def main():
     dump('topics.json', topic_list)
     dump('reviews.json', reviews)
     dump('stats.json', stats)
+    # post id -> topic id, used by 404.html to redirect old viewtopic.php?p= links
+    dump('postmap.json', {p['id']: tid for tid, pl in posts_by_topic.items() for p in pl})
     print(f'forums={len(forum_list)} topics={len(topic_list)} users={len(user_list)} '
           f'posts={sum(len(v) for v in posts_by_topic.values())} reviews={len(reviews)}')
 
