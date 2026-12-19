@@ -1174,6 +1174,7 @@ async function hkView() {
   }).filter(x => Object.keys(x.w).length);
   const courses = pairs.filter(p => p.food && !/^\(/.test(p.food)).length;
   const brRes = akBrought(evs);
+  const known = evs.filter(e => e.pairs.some(p => p.who));
   app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › Hradecké degustace</p>
   <section class="hero ak-hero">
     <div>
@@ -1199,7 +1200,7 @@ async function hkView() {
   <div class="scroll-x"><table class="data ak-fame"><thead><tr><th>Večer</th><th>🥃 Whisky</th><th>🍽️ Jídlo</th><th>💞 Kombinace</th></tr></thead><tbody>
   ${fame.map(({ e, w }) => `<tr><td><a href="#/akce/hradec/${e.n}">${e.n}. · ${esc(akYear(e.date))}</a></td><td>${(w.whisky || []).map(esc).join(', ')}</td><td>${(w.food || []).map(esc).join(', ')}</td><td>${(w.combo || []).map(esc).join(', ')}</td></tr>`).join('')}
   </tbody></table></div></div>
-  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru.</p><div id="ak-race"></div></div>
+  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, večer po večeru. Od 9. degustace starý web neuvádí, kdo co přinesl, proto závod končí 8. večerem.</p><div id="ak-race"></div></div>
   <div class="grid2 ak-anim">
     <div class="panel"><h3>Kdo přinesl kolik lahví</h3>${Object.entries(brought).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(brought)) * 100}%"></i><b>${n}</b></div>`).join('')}</div>
     <div class="panel"><h3>Kdo u toho byl nejčastěji</h3><p class="muted">Počítáno z bodovacích tabulek (ty máme pro ${evs.filter(e => e.tables.length).length} večerů).</p>${Object.entries(attend).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(attend)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
@@ -1216,7 +1217,7 @@ async function hkView() {
   animateCounters(app);
   const slides = evs.filter(e => e.group).map(e => ({ img: 'img/akce/hk/' + e.group, href: '#/akce/hradec/' + e.n, title: e.title, sub: ' · ' + akDate(e.date) }));
   akCleanups(akLightbox(), akReveal(), akSlides($('#ak-slides'), slides),
-    akRace($('#ak-race'), evs.map(e => `${e.n}. degustace · ${akDate(e.date)}`), akCumulative(evs, 'pairs'), akWho));
+    akRace($('#ak-race'), known.map(e => `${e.n}. degustace · ${akDate(e.date)}`), akCumulative(known, 'pairs'), akWho));
 }
 
 // rank table rendered as a heat grid (1 = best) + total bar per column
@@ -1305,7 +1306,7 @@ async function brView() {
     ${e.photos?.length ? `<div class="ak-strip">${e.photos.map(p => akImg('br/' + p, ROMAN_N[e.n] + '. degustace · ' + e.place)).join('')}</div>` : ''}
     <div class="ak-shelf ak-anim">${e.bottles.map(b => `<div class="ak-bt">${akImg('br/' + b.img, b.name)}<div>${akBottle(b.name, b.topic)}</div>${b.who ? `<small>${akWho(b.who)}</small>` : ''}${b.wb ? `<small>${akWB(b.wb)}</small>` : ''}</div>`).join('')}</div>
   </section>`).join('')}
-  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, degustace po degustaci (u X. degustace nevíme, kdo co přinesl).</p><div id="ak-race"></div></div>
+  <div class="panel"><h3>Závod lahví</h3><p class="muted">Kdo přinesl kolik lahví, degustace po degustaci. U X. degustace nevíme, kdo co přinesl, proto závod končí IX.</p><div id="ak-race"></div></div>
   <div class="grid2 ak-anim">
     <div class="panel"><h3>Kdo kolik lahví přinesl</h3>${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([w, n]) => `<div class="ak-bar"><span>${akWho(w)}</span><i style="width:${n / Math.max(...Object.values(by)) * 100}%"></i><b>${n}</b></div>`).join('')}<p class="dim">U X. degustace nevíme, kdo co přinesl.</p></div>
     <div class="panel"><h3>Kde se degustovalo</h3>${Object.entries(places).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<div class="ak-bar"><span>${esc(p)}</span><i style="width:${n / Math.max(...Object.values(places)) * 100}%"></i><b>${n}×</b></div>`).join('')}</div>
@@ -1313,7 +1314,7 @@ async function brView() {
   <h2>Co o nás říkají kolegové</h2>
   <div class="grid2 ak-quotes">${about.quotes.map(q => `<blockquote class="panel">„${esc(q)}“<footer class="dim">člen fóra, který si nepřál být jmenován</footer></blockquote>`).join('')}</div>`;
   animateCounters(app);
-  akCleanups(akLightbox(), akReveal(), akRace($('#ak-race'), events.map(e => `${ROMAN_N[e.n]}. degustace · ${e.place}`), akCumulative(events, 'bottles'), akWho));
+  akCleanups(akLightbox(), akReveal(), akRace($('#ak-race'), events.filter(e => e.bottles.some(b => b.who)).map(e => `${ROMAN_N[e.n]}. degustace · ${e.place}`), akCumulative(events.filter(e => e.bottles.some(b => b.who)), 'bottles'), akWho));
 }
 
 // ---------- boot ----------
