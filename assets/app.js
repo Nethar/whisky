@@ -39,6 +39,9 @@ async function load() {
     b.section = F[b.f].section;
     b.key = norm(b.title);
   }
+  const uc = {};
+  for (const r of reviews) if (r.color != null) (uc[r.u] ||= []).push(r.color);
+  for (const u of users) if (uc[u.id]) u.avgColor = uc[u.id].reduce((a, c) => a + c, 0) / uc[u.id].length;
   D = { forums, users, topics, reviews, stats, F, U, T, bottles, byTopic };
 }
 
@@ -201,10 +204,25 @@ function rankBadge(u, big) {
   return `<span class="rank-badge ${staff ? 'staff' : ''} ${big ? 'big' : ''}" title="${esc(u.rank)}">${GLASS.repeat(n)}<span>${esc(u.rank)}</span></span>`;
 }
 function initials(n) { return esc((n || '?').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase() || '?'); }
-function avatarColor(id) { const h = hash(id) % 360; return `hsl(${(h % 60) + 15} 65% ${45 + (h % 20)}%)`; }
+function avatarColor(id) { const h = hash(id); return `hsl(${22 + (h % 22)} ${55 + (h >> 3) % 25}% ${42 + (h >> 6) % 22}%)`; }
+// Avatar: a tasting glass filled with the member's "own" whisky colour (average barva of their reviews)
+// and filled higher the more they wrote.
+function avatar(u, size = 54) {
+  const liquid = colorFor(u.avgColor) || avatarColor(u.id);
+  const level = Math.min(1, Math.log10(u.posts + 1) / 4);  // 0 … 1 (10 000 posts = full)
+  const top = 30 - level * 17;                               // liquid surface y (bowl spans 13 … 30)
+  const id = 'av' + hash(u.id);
+  return `<svg class="avatar" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">
+    <defs><clipPath id="${id}"><path d="M13 6h14c0 5 2 8 2 13a9 9 0 0 1-18 0c0-5 2-8 2-13z"/></clipPath></defs>
+    <circle cx="20" cy="20" r="20" fill="var(--surface-3)"/>
+    <rect x="0" y="${top.toFixed(1)}" width="40" height="40" fill="${liquid}" clip-path="url(#${id})"/>
+    <path d="M13 6h14c0 5 2 8 2 13a9 9 0 0 1-18 0c0-5 2-8 2-13z" fill="none" stroke="#f3e9dc" stroke-opacity=".75" stroke-width="1.3"/>
+    <path d="M20 28v4M15 33.5h10" stroke="#f3e9dc" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M15.5 9c-.6 3-1.4 5-1.4 9" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`;
+}
 function userCard(u) {
   return `<a class="card ucard ${u.deleted ? 'gone' : ''}" href="#/u/${encodeURIComponent(u.id)}">
-    <div class="avatar" style="background:${avatarColor(u.id)}">${initials(u.name)}</div>
+    ${avatar(u)}
     <div><b>${esc(u.name)}</b>${u.deleted ? '<span class="badge-gone">bývalý člen</span>' : ''} ${rankBadge(u)}
       <div class="meta">${plural(u.reviews, 'recenze', 'recenze', 'recenzí')} · ${plural(u.posts, 'příspěvek', 'příspěvky', 'příspěvků')}</div>
       <div class="meta">${year(u.first)}–${year(u.last)}</div></div></a>`;
@@ -407,7 +425,7 @@ async function topicView(id, asBottle, page = 1) {
 // ======================================================================
 function peopleView(m, params) {
   const st = { sort: params.get('sort') || 'posts', q: params.get('q') || '', gone: params.get('gone') ?? '1' };
-  app.innerHTML = `<h1>Lidé</h1><p class="muted">Všichni, kdo kdy napsali veřejný příspěvek. Šedivější avatary patří bývalým členům, jejichž účet byl později smazán, ale jejich slova zůstala.</p>
+  app.innerHTML = `<h1>Lidé</h1><p class="muted">Všichni, kdo kdy napsali veřejný příspěvek. Ve skleničce je „barva“ whisky, kterou člověk v průměru recenzoval, a čím víc psal, tím víc má nalito. Šedivější skleničky patří bývalým členům, jejichž účet byl později smazán, ale jejich slova zůstala.</p>
   <div class="filters"><input type="search" id="pq" placeholder="Hledat přezdívku…" value="${esc(st.q)}">
   <label>Řadit <select id="psort">${Object.entries({ posts: 'příspěvky', reviews: 'recenze', first: 'kdo přišel dřív', last: 'kdo vydržel déle', name: 'abecedně', chars: 'nejukecanější (znaků na příspěvek)' }).map(([k, v]) => `<option value="${k}" ${st.sort === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
   <label><input type="checkbox" id="pgone" ${st.gone === '1' ? 'checked' : ''}> i bývalí členové</label></div><div class="count-line" id="pcount"></div><div class="cards" id="plist"></div>`;
@@ -425,6 +443,15 @@ function peopleView(m, params) {
   render();
 }
 
+function span(a, b) {
+  const d1 = new Date(a * 1000), d2 = new Date(b * 1000);
+  let m = (d2.getFullYear() - d1.getFullYear()) * 12 + d2.getMonth() - d1.getMonth() - (d2.getDate() < d1.getDate() ? 1 : 0);
+  const y = Math.floor(m / 12); m %= 12;
+  const parts = [];
+  if (y) parts.push(y === 1 ? '1 rok' : y <= 4 ? `${y} roky` : `${y} let`);
+  if (m || !y) parts.push(m === 1 ? '1 měsíc' : m >= 2 && m <= 4 ? `${m} měsíce` : `${m} měsíců`);
+  return parts.join(' a ');
+}
 function userView(id) {
   const u = D.U[id];
   if (!u) return route404();
@@ -443,9 +470,9 @@ function userView(id) {
   const buddies = Object.entries(buddy).map(([k, s]) => [k, s.size]).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const days = Math.round((u.last - u.first) / 86400);
   app.innerHTML = `<div class="hero" style="grid-template-columns:auto 1fr;gap:24px;padding-top:10px">
-    <div class="avatar" style="width:110px;height:110px;font-size:2.6rem;background:${avatarColor(u.id)}">${initials(u.name)}</div>
+    ${avatar(u, 120)}
     <div><div class="kicker">${u.deleted ? 'Bývalý člen' : 'Člen fóra'}</div><h1>${esc(u.name)}</h1>${rankBadge(u, true)}
-    <p class="muted">${u.reg ? `Registrace ${date(u.reg)} · ` : ''}první příspěvek ${date(u.first)}, poslední ${date(u.last)} (${fmt(days)} dní na fóru)</p></div></div>
+    <p class="muted">${u.reg ? `Registrace ${date(u.reg)} · ` : ''}první příspěvek ${date(u.first)}, poslední ${date(u.last)} (${fmt(days)} dní na fóru, tedy ${span(u.first, u.last)})</p></div></div>
     <div class="counters" style="grid-template-columns:repeat(4,1fr)">
       <div class="counter"><b data-count="${u.posts}">0</b><span>příspěvků</span></div>
       <div class="counter"><b data-count="${u.reviews}">0</b><span>recenzí</span></div>
