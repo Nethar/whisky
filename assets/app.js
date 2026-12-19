@@ -1145,7 +1145,7 @@ async function akceHome() {
     <a class="ak-door" href="#/akce/hradec" >
       <div class="ak-door-img">${akImg('hk/cover.jpg', 'Tři chody z hradeckých degustací i s jejich whisky')}</div>
       <div class="ak-door-body"><div class="kicker">Párování whisky s jídlem</div><h2>Hradecké degustace</h2>
-      <p class="muted">${hk.length} večerů v Hradci Králové (${akYear(hk[0].date)}–${akYear(hk[hk.length - 1].date)}), ${hkB} lahví, ke každé chod od kuchaře. Všechno se bodovalo: whisky, jídlo i kombinace.</p><span class="btn-like">Prostřít ke stolu →</span></div>
+      <p class="muted">${hk.length} večerů v Hradci Králové (${akYear(hk[0].date)}–${akYear(hk[hk.length - 1].date)}), ${hkB} zapsaných lahví, ke každé chod od kuchaře. Všechno se bodovalo: whisky, jídlo i kombinace.</p><span class="btn-like">Prostřít ke stolu →</span></div>
     </a>
     <a class="ak-door" href="#/akce/bratrstvo">
       <div class="ak-door-img ak-logo">${akImg('br/logo.png', 'Logo Bratrstva rašeliny')}</div>
@@ -1193,7 +1193,7 @@ async function hkView() {
   <h2>Večer po večeru</h2>
   <div class="ak-timeline">${evs.map(e => {
     const img = e.pairs.find(p => p.img)?.img || e.photos[0] || e.group;
-    return `<a class="ak-tl" href="#/akce/hradec/${e.n}">${img ? akImg('hk/' + img, e.title) : '<div class="ak-noimg">🍽️</div>'}<b>${e.n}.</b><span>${esc(akDate(e.date))}</span><small>${plural(e.pairs.length, 'lahev', 'lahve', 'lahví')}</small></a>`;
+    return `<a class="ak-tl" href="#/akce/hradec/${e.n}">${img ? akImg('hk/' + img, e.title) : '<div class="ak-noimg">🍽️</div>'}<b>${e.n}.</b><span>${esc(akDate(e.date))}</span><small>${e.lite ? 'lahve neznámé' : plural(e.pairs.length, 'lahev', 'lahve', 'lahví')}</small></a>`;
   }).join('')}</div>
   <h2>Síň slávy</h2>
   <div class="panel"><p class="muted">Vítěz každého večera podle součtu pořadí všech účastníků (nejnižší součet vyhrává). Ne každý večer se bodovaly všechny tři kategorie.</p>
@@ -1250,6 +1250,7 @@ async function hkEvent(n) {
   ${nav.replace('ak-nav', 'ak-nav ak-nav-top')}
   ${e.group ? `<div class="ak-cover">${akImg('hk/' + e.group, e.title)}</div>` : ''}<div class="kicker">${esc(akDate(e.date))}</div><h1>${esc(e.title)}</h1>
   <div class="ak-text">${e.text.map(t => `<p>${esc(t).replaceAll(' · ', '<br>')}</p>`).join('')}</div>
+  ${e.came ? `<div class="panel"><h3>Přihlášení</h3><p>${e.came.map(akWho).join(', ')} a dva hosté.</p></div>` : ''}
   ${courses.length ? `<h2>Menu</h2><ol class="ak-menu">${courses.map((p, i) => `<li class="ak-course">
     <div class="ak-course-img">${p.img ? akImg('hk/' + p.img, `${p.food || ''} · ${p.whisky}`) : ''}${p.imgW ? akImg('hk/' + p.imgW, p.whisky, 'ak-w') : ''}</div>
     <div><div class="kicker">${i + 1}. chod</div>${p.food ? `<h3>${esc(p.food)}</h3>` : ''}${p.foodOrig && p.foodOrig !== p.food ? `<p class="dim"><i>${esc(p.foodOrig)}</i></p>` : ''}

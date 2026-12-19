@@ -236,6 +236,24 @@ BR_WHO = {10: {'Glendronach 1996': 'Hunter', 'Slyrs Oloroso Faß': 'Hunter', 'Tu
                'Kilkerran Work in Progress': 'Króča', 'Glenfarclas 21 yo': 'Nethar', 'Tobermory 15 yo': 'Nethar'}}
 
 
+
+# Evenings 12-14 happened but the old web never recorded them. Only bare facts (date, how the bottles
+# were chosen, who came) are known, from the members' organising threads; no thread text is published.
+HK_LATER = [
+    (12, '25. 11. 2022', ['Dvanáctý večer, znovu v salamově kuchyni. Lahve se tentokrát nominovaly z nabídky whiskysite.nl, každý navrhl až tři, pak se tajně hlasovalo a vítězné lahve salam15 koupil za společné peníze. Na stole bylo mimo jiné sushi a filetovaná pražma.',
+                          'Starý web už tenhle večer nezapsal. Které lahve vyhrály, celé menu, výsledky bodování ani fotky se nezachovaly.'], None),
+    (13, '24. 11. 2023', ['Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD.',
+                          'Které lahve vyhrály, menu, výsledky ani fotky se nezachovaly.'], None),
+    (14, '15. 11. 2024', ['Zatím poslední hradecká degustace. Lahve se vybíraly z nabídky delicando.com: patnáct nominací, tajné hlasování a nákup vítězů, jak bylo zvykem. Nethar tentokrát vynechal.',
+                          'Které lahve vyhrály, menu, výsledky ani fotky se nezachovaly.'], ['nidan', 'zombice', 'Jerry1', 'josé', 'LukeD', 'salam15']),
+]
+
+
+def add_hk_later(hk):
+    for n, date, text, came in HK_LATER:
+        hk['events'].append({'n': n, 'title': f'{n}. hradecká degustace', 'date': date, 'text': text, 'pairs': [], 'tables': [],
+                             'photos': [], 'recipes': [], 'group': None, 'lite': True, 'came': came})
+
 def add_who(out):
     for e in out['hk']['events']:
         for p in e['pairs']:
@@ -287,5 +305,5 @@ def link_bottles(out, datadir):
 
 if __name__ == '__main__':
     out = {'hk': hk(sys.argv[1]), 'br': br(sys.argv[2])}
-    add_bratrstvo_x(out['br']); add_who(out); link_bottles(out, sys.argv[4] if len(sys.argv) > 4 else 'data')
+    add_bratrstvo_x(out['br']); add_hk_later(out['hk']); add_who(out); link_bottles(out, sys.argv[4] if len(sys.argv) > 4 else 'data')
     json.dump(out, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
