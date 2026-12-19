@@ -1252,7 +1252,7 @@ async function hkEvent(n) {
   <div class="ak-text">${e.text.map(t => `<p>${esc(t).replaceAll(' · ', '<br>')}</p>`).join('')}</div>
   ${e.came ? `<div class="panel"><h3>Přihlášení</h3><p>${e.came.map(akWho).join(', ')} a dva hosté.</p></div>` : ''}
   ${courses.length ? `<h2>Menu</h2><ol class="ak-menu">${courses.map((p, i) => `<li class="ak-course">
-    <div class="ak-course-img">${p.img ? akImg('hk/' + p.img, `${p.food || ''} · ${p.whisky}`) : ''}${p.imgW ? akImg('hk/' + p.imgW, p.whisky, 'ak-w') : ''}</div>
+    <div class="ak-course-img${p.img || p.imgW ? '' : ' ak-empty'}">${p.img ? akImg('hk/' + p.img, `${p.food || ''} · ${p.whisky}`) : ''}${p.imgW ? akImg('hk/' + p.imgW, p.whisky, 'ak-w') : ''}</div>
     <div><div class="kicker">${i + 1}. chod</div>${p.food ? `<h3>${esc(p.food)}</h3>` : ''}${p.foodOrig && p.foodOrig !== p.food ? `<p class="dim"><i>${esc(p.foodOrig)}</i></p>` : ''}
     <p class="ak-dram">🥃 ${akBottle(p.whisky, p.topic)} ${akWB(p.wb)}${p.link ? ` <a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener">odkaz</a>` : ''}</p>
     ${p.who ? `<p class="meta">${p.nom ? 'navrhl(a)' : 'přinesl(a)'} ${akWho(p.who)}</p>` : ''}</div></li>`).join('')}</ol>` : ''}

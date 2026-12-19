@@ -428,3 +428,6 @@ iframe.yt { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
 .ak-race-row b { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .ak-anim .ak-bar i, .ak-anim .ak-bt, .ak-anim.ak-totals > div, .ak-anim.ak-totals > div i { transition: none; transform: none; opacity: 1; } .ak-slide.on img { animation: none; } }
 @media (max-width: 760px) { .ak-slides { height: 300px; } .ak-slide-cap b { font-size: 1.1rem; } .ak-race-row { grid-template-columns: 84px 1fr 30px; } }
+
+.ak-course-img.ak-empty { display: none; }
+.ak-course:has(.ak-empty) { grid-template-columns: 1fr; }

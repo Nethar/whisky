@@ -2849,15 +2849,363 @@
     "title": "12. hradecká degustace",
     "date": "25. 11. 2022",
     "text": [
-     "Dvanáctý večer, znovu v salamově kuchyni. Lahve se tentokrát nominovaly z nabídky whiskysite.nl, každý navrhl až tři, pak se tajně hlasovalo a vítězné lahve salam15 koupil za společné peníze. Na stole bylo mimo jiné sushi a filetovaná pražma.",
-     "Starý web už tenhle večer nezapsal. Které lahve vyhrály, celé menu, výsledky bodování ani fotky se nezachovaly."
+     "Dvanáctý večer, znovu v salamově kuchyni. Lahve se tentokrát nominovaly z nabídky whiskysite.nl, každý navrhl až tři, pak se tajně hlasovalo a vítězné lahve salam15 koupil za společné peníze. Kuchař zůstal u párování: pět lahví, pět chodů a bodování všeho.",
+     "Starý web už tenhle večer nezapsal, menu i výsledky jsou z hlasovacích tabulek. Fotky se nezachovaly."
     ],
-    "pairs": [],
-    "tables": [],
+    "pairs": [
+     {
+      "whisky": "Bunnahabhain Abhainn Araig Fèis Ìle 2022",
+      "wb": 203498,
+      "food": "California rolls",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": "josé",
+      "nom": true,
+      "topic": 6347
+     },
+     {
+      "whisky": "Ardlair 11 yo Reserve Casks #8 SMOS",
+      "wb": 215490,
+      "food": "Krém z batátů s pečenými langustýnami",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": "salam15",
+      "nom": true,
+      "topic": null
+     },
+     {
+      "whisky": "Invergordon 1995 Hart Brothers",
+      "wb": 191377,
+      "food": "Filetovaná pražma se sauce béarnaise a grilovanými bramborami",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": "nidan",
+      "nom": true,
+      "topic": null
+     },
+     {
+      "whisky": "Blended Malt 18 yo 2001 The Whisky Trail",
+      "wb": 192630,
+      "food": "Sauté de porc",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": "salam15",
+      "nom": true,
+      "topic": null
+     },
+     {
+      "whisky": "Highland Park 15 yo Viking Heart",
+      "wb": 192350,
+      "food": "Tiramisu",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": "nidan",
+      "nom": true,
+      "topic": 912
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Bunnahabhain",
+       "Ardlair",
+       "Invergordon",
+       "Blended Malt 18",
+       "Highland Park"
+      ],
+      "total": [
+       18.0,
+       23.0,
+       19.0,
+       21.0,
+       24.0
+      ],
+      "order": [
+       "1.",
+       "4.",
+       "2.",
+       "3.",
+       "5."
+      ],
+      "rows": [
+       {
+        "who": "Nethar",
+        "v": [
+         3.0,
+         5.0,
+         2.0,
+         4.0,
+         1.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         1.0,
+         5.0,
+         3.0,
+         2.0,
+         4.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         5.0,
+         2.0,
+         4.0,
+         1.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         2.0,
+         1.0,
+         3.0,
+         5.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         1.0,
+         4.0,
+         3.0,
+         2.0,
+         5.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         5.0,
+         4.0,
+         1.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Petr",
+        "v": [
+         1.0,
+         2.0,
+         3.0,
+         5.0,
+         4.0
+        ]
+       }
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "California rolls",
+       "Batáty s langustýnami",
+       "Pražma",
+       "Sauté de porc",
+       "Tiramisu"
+      ],
+      "total": [
+       21.0,
+       28.0,
+       17.0,
+       20.0,
+       19.0
+      ],
+      "order": [
+       "4.",
+       "5.",
+       "1.",
+       "3.",
+       "2."
+      ],
+      "rows": [
+       {
+        "who": "Nethar",
+        "v": [
+         5.0,
+         2.0,
+         1.0,
+         3.0,
+         4.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         1.0,
+         3.0,
+         5.0,
+         2.0,
+         4.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         1.0,
+         5.0,
+         4.0,
+         3.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         2.0,
+         5.0,
+         1.0,
+         3.0,
+         4.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         5.0,
+         4.0,
+         1.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         4.0,
+         5.0,
+         3.0,
+         2.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Petr",
+        "v": [
+         3.0,
+         4.0,
+         2.0,
+         5.0,
+         1.0
+        ]
+       }
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky kombinace",
+      "cols": [
+       "Bunnarolls",
+       "Ardlangustýny",
+       "Invergražma",
+       "Blended sauté",
+       "Tiramisu Park"
+      ],
+      "total": [
+       18.0,
+       31.0,
+       18.0,
+       27.0,
+       11.0
+      ],
+      "order": [
+       "2.",
+       "5.",
+       "3.",
+       "4.",
+       "1."
+      ],
+      "rows": [
+       {
+        "who": "Nethar",
+        "v": [
+         2.0,
+         4.0,
+         3.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         2.0,
+         5.0,
+         3.0,
+         4.0,
+         1.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         2.0,
+         4.0,
+         3.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Jarek",
+        "v": [
+         3.0,
+         5.0,
+         1.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Karel",
+        "v": [
+         2.0,
+         4.0,
+         5.0,
+         3.0,
+         1.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         4.0,
+         5.0,
+         2.0,
+         1.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Petr",
+        "v": [
+         3.0,
+         4.0,
+         1.0,
+         5.0,
+         2.0
+        ]
+       }
+      ]
+     }
+    ],
     "photos": [],
     "recipes": [],
     "group": null,
-    "lite": true,
+    "lite": false,
     "came": null
    },
    {
@@ -2865,15 +3213,418 @@
     "title": "13. hradecká degustace",
     "date": "24. 11. 2023",
     "text": [
-     "Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD.",
-     "Které lahve vyhrály, menu, výsledky ani fotky se nezachovaly."
+     "Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD, u stolu byl i host Oli.",
+     "Výsledky jsou z bodovací tabulky, kde jsou lahve i chody jen pod přezdívkami, takže přesné lahve (kromě Lagavulinu a Glen Scotie) neznáme. Fotky se nezachovaly."
     ],
-    "pairs": [],
-    "tables": [],
+    "pairs": [
+     {
+      "whisky": "Benrinnes",
+      "wb": null,
+      "food": "Karotky",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": null,
+      "topic": null
+     },
+     {
+      "whisky": "Makarena",
+      "wb": null,
+      "food": "Lasagne",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": null,
+      "topic": null
+     },
+     {
+      "whisky": "Glenturret",
+      "wb": null,
+      "food": "Stroganov",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": null,
+      "topic": null
+     },
+     {
+      "whisky": "Lagavulin",
+      "wb": null,
+      "food": "Steak",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": null,
+      "topic": null
+     },
+     {
+      "whisky": "Glen Scotia",
+      "wb": null,
+      "food": "Mars",
+      "foodOrig": null,
+      "img": null,
+      "imgW": null,
+      "who": null,
+      "topic": null
+     }
+    ],
+    "tables": [
+     {
+      "unit": null,
+      "name": "Výsledky whisky",
+      "cols": [
+       "Benrinnes",
+       "Makarena",
+       "Glenturret",
+       "Lagavulin",
+       "Glen Scotia"
+      ],
+      "total": [
+       12.0,
+       30.0,
+       32.0,
+       34.0,
+       27.0
+      ],
+      "order": [
+       "1.",
+       "3.",
+       "4.",
+       "5.",
+       "2."
+      ],
+      "rows": [
+       {
+        "who": "Nethar",
+        "v": [
+         1.0,
+         2.0,
+         5.0,
+         4.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Oli (host)",
+        "v": [
+         1.0,
+         4.0,
+         2.0,
+         3.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Jirka",
+        "v": [
+         1.0,
+         3.0,
+         5.0,
+         4.0,
+         2.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         1.0,
+         2.0,
+         3.0,
+         5.0,
+         4.0
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         1.0,
+         5.0,
+         4.0,
+         2.0,
+         3.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         3.0,
+         5.0,
+         2.0,
+         1.0,
+         4.0
+        ]
+       },
+       {
+        "who": "LukeD",
+        "v": [
+         1.0,
+         4.0,
+         3.0,
+         5.0,
+         2.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         2.0,
+         3.0,
+         4.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         1.0,
+         2.0,
+         4.0,
+         5.0,
+         3.0
+        ]
+       }
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky jídlo",
+      "cols": [
+       "Karotky",
+       "Lasagne",
+       "Stroganov",
+       "Steak",
+       "Mars"
+      ],
+      "total": [
+       16.0,
+       37.0,
+       24.0,
+       37.0,
+       21.0
+      ],
+      "order": [
+       "1.",
+       "4.",
+       "3.",
+       "5.",
+       "2."
+      ],
+      "rows": [
+       {
+        "who": "Nethar",
+        "v": [
+         2.0,
+         4.0,
+         1.0,
+         5.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Oli (host)",
+        "v": [
+         1.0,
+         5.0,
+         2.0,
+         4.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Jirka",
+        "v": [
+         3.0,
+         4.0,
+         2.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         1.0,
+         2.0,
+         3.0,
+         4.0,
+         5.0
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         2.0,
+         5.0,
+         3.0,
+         4.0,
+         1.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         2.0,
+         4.0,
+         5.0,
+         1.0,
+         3.0
+        ]
+       },
+       {
+        "who": "LukeD",
+        "v": [
+         2.0,
+         5.0,
+         3.0,
+         4.0,
+         1.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         2.0,
+         4.0,
+         3.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         1.0,
+         4.0,
+         2.0,
+         5.0,
+         3.0
+        ]
+       }
+      ]
+     },
+     {
+      "unit": null,
+      "name": "Výsledky kombinace",
+      "cols": [
+       "Benkarot",
+       "Makasagne",
+       "Glenanov",
+       "Lagasteak",
+       "ScoMars"
+      ],
+      "total": [
+       25.0,
+       24.0,
+       21.0,
+       38.0,
+       29.0
+      ],
+      "order": [
+       "3.",
+       "2.",
+       "1.",
+       "5.",
+       "4."
+      ],
+      "rows": [
+       {
+        "who": "Nethar",
+        "v": [
+         3.0,
+         1.0,
+         2.0,
+         4.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Oli (host)",
+        "v": [
+         1.0,
+         5.0,
+         2.0,
+         4.0,
+         3.0
+        ]
+       },
+       {
+        "who": "Jirka",
+        "v": [
+         4.0,
+         2.0,
+         1.0,
+         5.0,
+         3.0
+        ]
+       },
+       {
+        "who": "nidan",
+        "v": [
+         1.0,
+         2.0,
+         4.0,
+         5.0,
+         3.0
+        ]
+       },
+       {
+        "who": "zombice",
+        "v": [
+         2.0,
+         3.0,
+         1.0,
+         4.0,
+         5.0
+        ]
+       },
+       {
+        "who": "josé",
+        "v": [
+         4.0,
+         2.0,
+         5.0,
+         3.0,
+         1.0
+        ]
+       },
+       {
+        "who": "LukeD",
+        "v": [
+         4.0,
+         1.0,
+         2.0,
+         3.0,
+         5.0
+        ]
+       },
+       {
+        "who": "Jerry1",
+        "v": [
+         2.0,
+         4.0,
+         3.0,
+         5.0,
+         1.0
+        ]
+       },
+       {
+        "who": "salam15",
+        "v": [
+         4.0,
+         4.0,
+         1.0,
+         5.0,
+         3.0
+        ]
+       }
+      ]
+     }
+    ],
     "photos": [],
     "recipes": [],
     "group": null,
-    "lite": true,
+    "lite": false,
     "came": null
    },
    {

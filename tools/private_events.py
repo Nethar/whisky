@@ -240,19 +240,88 @@ BR_WHO = {10: {'Glendronach 1996': 'Hunter', 'Slyrs Oloroso Faß': 'Hunter', 'Tu
 # Evenings 12-14 happened but the old web never recorded them. Only bare facts (date, how the bottles
 # were chosen, who came) are known, from the members' organising threads; no thread text is published.
 HK_LATER = [
-    (12, '25. 11. 2022', ['Dvanáctý večer, znovu v salamově kuchyni. Lahve se tentokrát nominovaly z nabídky whiskysite.nl, každý navrhl až tři, pak se tajně hlasovalo a vítězné lahve salam15 koupil za společné peníze. Na stole bylo mimo jiné sushi a filetovaná pražma.',
-                          'Starý web už tenhle večer nezapsal. Které lahve vyhrály, celé menu, výsledky bodování ani fotky se nezachovaly.'], None),
-    (13, '24. 11. 2023', ['Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD.',
-                          'Které lahve vyhrály, menu, výsledky ani fotky se nezachovaly.'], None),
+    (12, '25. 11. 2022', ['Dvanáctý večer, znovu v salamově kuchyni. Lahve se tentokrát nominovaly z nabídky whiskysite.nl, každý navrhl až tři, pak se tajně hlasovalo a vítězné lahve salam15 koupil za společné peníze. Kuchař zůstal u párování: pět lahví, pět chodů a bodování všeho.',
+                          'Starý web už tenhle večer nezapsal, menu i výsledky jsou z hlasovacích tabulek. Fotky se nezachovaly.'], None),
+    (13, '24. 11. 2023', ['Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD, u stolu byl i host Oli.',
+                          'Výsledky jsou z bodovací tabulky, kde jsou lahve i chody jen pod přezdívkami, takže přesné lahve (kromě Lagavulinu a Glen Scotie) neznáme. Fotky se nezachovaly.'], None),
     (14, '15. 11. 2024', ['Zatím poslední hradecká degustace. Lahve se vybíraly z nabídky delicando.com: patnáct nominací, tajné hlasování a nákup vítězů, jak bylo zvykem. Nethar tentokrát vynechal.',
                           'Které lahve vyhrály, menu, výsledky ani fotky se nezachovaly.'], ['nidan', 'zombice', 'Jerry1', 'josé', 'LukeD', 'salam15']),
 ]
+
+
+# 12th evening: full results from Martin's spreadsheet (Hlasování.xlsx, sheet 12.HKDEGU). Raters in sheet order:
+# Martin, José, Jirka (= salam15, the cook who kept the sheets), Jaroslav, Karel, Nidan, Petr. 1 = best.
+HK12_RATERS = ['Nethar', 'josé', 'salam15', 'Jarek', 'Karel', 'nidan', 'Petr']
+HK12_PAIRS = [  # course order: whisky, WhiskyBase id, nominated by, dish
+    ('Bunnahabhain Abhainn Araig Fèis Ìle 2022', 203498, 'josé', 'California rolls'),
+    ('Ardlair 11 yo Reserve Casks #8 SMOS', 215490, 'salam15', 'Krém z batátů s pečenými langustýnami'),
+    ('Invergordon 1995 Hart Brothers', 191377, 'nidan', 'Filetovaná pražma se sauce béarnaise a grilovanými bramborami'),
+    ('Blended Malt 18 yo 2001 The Whisky Trail', 192630, 'salam15', 'Sauté de porc'),
+    ('Highland Park 15 yo Viking Heart', 192350, 'nidan', 'Tiramisu'),
+]
+HK12_TABLES = [  # name, column labels (course order), per-column scores by rater
+    ('Výsledky whisky', ['Bunnahabhain', 'Ardlair', 'Invergordon', 'Blended Malt 18', 'Highland Park'],
+     [[3, 1, 5, 2, 1, 5, 1], [5, 5, 2, 1, 4, 4, 2], [2, 3, 4, 3, 3, 1, 3], [4, 2, 1, 5, 2, 2, 5], [1, 4, 3, 4, 5, 3, 4]]),
+    ('Výsledky jídlo', ['California rolls', 'Batáty s langustýnami', 'Pražma', 'Sauté de porc', 'Tiramisu'],
+     [[5, 1, 1, 2, 5, 4, 3], [2, 3, 5, 5, 4, 5, 4], [1, 5, 4, 1, 1, 3, 2], [3, 2, 3, 3, 2, 2, 5], [4, 4, 2, 4, 3, 1, 1]]),
+    ('Výsledky kombinace', ['Bunnarolls', 'Ardlangustýny', 'Invergražma', 'Blended sauté', 'Tiramisu Park'],
+     [[2, 2, 2, 3, 2, 4, 3], [4, 5, 4, 5, 4, 5, 4], [3, 3, 3, 1, 5, 2, 1], [5, 4, 5, 4, 3, 1, 5], [1, 1, 1, 2, 1, 3, 2]]),
+]
+
+
+def hk12_full(e):
+    e['pairs'] = [{'whisky': w, 'wb': wb, 'food': f, 'foodOrig': None, 'img': None, 'imgW': None, 'who': who, 'nom': True}
+                  for w, wb, who, f in HK12_PAIRS]
+    e['tables'] = []
+    for name, cols, colv in HK12_TABLES:
+        tot = [float(sum(c)) for c in colv]
+        rank = sorted(range(5), key=lambda i: tot[i])
+        order = [''] * 5
+        for r, i in enumerate(rank): order[i] = f'{r + 1}.'
+        e['tables'].append({'unit': None, 'name': name, 'cols': cols, 'total': tot, 'order': order,
+                            'rows': [{'who': who, 'v': [float(c[k]) for c in colv]} for k, who in enumerate(HK12_RATERS)]})
+    e['lite'] = False
+
+
+# 13th evening: results sheet from Martin (vysledky.xlsx). Martin: higher = better there, so scores are
+# flipped (6 - x) to the usual 1 = best. "Jirka" is unknown, Oli was a guest. Course order as in the sheet.
+HK13_RATERS = ['Nethar', 'Oli (host)', 'Jirka', 'nidan', 'zombice', 'josé', 'LukeD', 'Jerry1', 'salam15']
+HK13_PAIRS = [('Benrinnes', 'Karotky'), ('Makarena', 'Lasagne'), ('Glenturret', 'Stroganov'), ('Lagavulin', 'Steak'), ('Glen Scotia', 'Mars')]
+HK13_TABLES = [
+    ('Výsledky whisky', ['Benrinnes', 'Makarena', 'Glenturret', 'Lagavulin', 'Glen Scotia'],
+     [[5, 5, 5, 5, 5, 3, 5, 4, 5], [4, 2, 3, 4, 1, 1, 2, 3, 4], [1, 4, 1, 3, 2, 4, 3, 2, 2], [2, 3, 2, 1, 4, 5, 1, 1, 1], [3, 1, 4, 2, 3, 2, 4, 5, 3]]),
+    ('Výsledky jídlo', ['Karotky', 'Lasagne', 'Stroganov', 'Steak', 'Mars'],
+     [[4, 5, 3, 5, 4, 4, 4, 4, 5], [2, 1, 2, 4, 1, 2, 1, 2, 2], [5, 4, 4, 3, 3, 1, 3, 3, 4], [1, 2, 1, 2, 2, 5, 2, 1, 1], [3, 3, 5, 1, 5, 3, 5, 5, 3]]),
+    ('Výsledky kombinace', ['Benkarot', 'Makasagne', 'Glenanov', 'Lagasteak', 'ScoMars'],
+     [[3, 5, 2, 5, 4, 2, 2, 4, 2], [5, 1, 4, 4, 3, 4, 5, 2, 2], [4, 4, 5, 2, 5, 1, 4, 3, 5], [2, 2, 1, 1, 2, 3, 3, 1, 1], [1, 3, 3, 3, 1, 5, 1, 5, 3]]),
+]
+
+
+def hk_tables(raters, tables, flip=False):
+    out = []
+    for name, cols, colv in tables:
+        if flip: colv = [[6 - x for x in c] for c in colv]
+        tot = [float(sum(c)) for c in colv]
+        rank = sorted(range(len(cols)), key=lambda i: tot[i])
+        order = [''] * len(cols)
+        for r, i in enumerate(rank): order[i] = f'{r + 1}.'
+        out.append({'unit': None, 'name': name, 'cols': cols, 'total': tot, 'order': order,
+                    'rows': [{'who': who, 'v': [float(c[k]) for c in colv]} for k, who in enumerate(raters)]})
+    return out
+
+
+def hk13_full(e):
+    e['pairs'] = [{'whisky': w, 'wb': None, 'food': f, 'foodOrig': None, 'img': None, 'imgW': None, 'who': None} for w, f in HK13_PAIRS]
+    e['tables'] = hk_tables(HK13_RATERS, HK13_TABLES, flip=True)
+    e['lite'] = False
 
 
 def add_hk_later(hk):
     for n, date, text, came in HK_LATER:
         hk['events'].append({'n': n, 'title': f'{n}. hradecká degustace', 'date': date, 'text': text, 'pairs': [], 'tables': [],
                              'photos': [], 'recipes': [], 'group': None, 'lite': True, 'came': came})
+        if n == 12: hk12_full(hk['events'][-1])
+        if n == 13: hk13_full(hk['events'][-1])
 
 def add_who(out):
     for e in out['hk']['events']:
@@ -306,4 +375,7 @@ def link_bottles(out, datadir):
 if __name__ == '__main__':
     out = {'hk': hk(sys.argv[1]), 'br': br(sys.argv[2])}
     add_bratrstvo_x(out['br']); add_hk_later(out['hk']); add_who(out); link_bottles(out, sys.argv[4] if len(sys.argv) > 4 else 'data')
+    for e in out['hk']['events']:
+        if e['n'] == 13:
+            for pr in e['pairs']: pr['topic'] = None  # nicknames only, don't guess a bottle
     json.dump(out, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
