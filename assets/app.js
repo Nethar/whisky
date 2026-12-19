@@ -1200,7 +1200,7 @@ async function hkEvent(n) {
   const courses = e.pairs.filter(p => p.food || p.img);
   const extra = e.pairs.filter(p => !p.food && !p.img);
   app.innerHTML = `<p class="crumbs"><a href="#/akce">Soukromé akce</a> › <a href="#/akce/hradec">Hradecké degustace</a> › ${n}.</p>
-  ${e.group ? `<div class="ak-cover">${akImg('hk/' + e.group, e.title)}<div><div class="kicker">${esc(akDate(e.date))}</div><h1>${esc(e.title)}</h1></div></div>` : `<div class="kicker">${esc(akDate(e.date))}</div><h1>${esc(e.title)}</h1>`}
+  ${e.group ? `<div class="ak-cover">${akImg('hk/' + e.group, e.title)}</div>` : ''}<div class="kicker">${esc(akDate(e.date))}</div><h1>${esc(e.title)}</h1>
   <div class="ak-text">${e.text.map(t => `<p>${esc(t).replaceAll(' · ', '<br>')}</p>`).join('')}</div>
   ${courses.length ? `<h2>Menu</h2><ol class="ak-menu">${courses.map((p, i) => `<li class="ak-course">
     <div class="ak-course-img">${p.img ? akImg('hk/' + p.img, `${p.food || ''} · ${p.whisky}`) : ''}${p.imgW ? akImg('hk/' + p.imgW, p.whisky, 'ak-w') : ''}</div>
