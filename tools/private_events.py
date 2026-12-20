@@ -244,7 +244,7 @@ HK_LATER = [
                           'Starý web už tenhle večer nezapsal, menu a výsledky jsou z hlasovacích tabulek a fotky z Martinova telefonu. Na stole se objevily i lahve navíc, třeba Springbank plněný ručně přímo v palírně, německé ElsBurny a Heartgow nebo Duncan Taylor.'], None),
     (13, '24. 11. 2023', ['Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD, u stolu byl i host Oli.',
                           'Výsledky jsou z bodovací tabulky, menu a lahve z Martinových fotek. Lagavulin a Glen Scotia byly samostatné plnění s malovanou a bílou etiketou, přesnou edici už nevíme. Na stole se objevila i lahev navíc, Whisky Essence No 02.'], None),
-    (14, '15. 11. 2024', ['Zatím poslední hradecká degustace. Lahve se vybíraly z nabídky delicando.com: patnáct nominací, tajné hlasování a nákup vítězů, jak bylo zvykem. Nethar tentokrát vynechal.',
+    (14, '15. 11. 2024', ['Zatím poslední hradecká degustace. Lahve se vybíraly z nabídky delicando.com: patnáct nominací, tajné hlasování a nákup vítězů, jak bylo zvykem.',
                           'Které lahve vyhrály, menu, výsledky ani fotky se nezachovaly.'], ['nidan', 'zombice', 'Jerry1', 'josé', 'LukeD', 'salam15']),
 ]
 
