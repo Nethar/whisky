@@ -3226,56 +3226,56 @@
     "date": "24. 11. 2023",
     "text": [
      "Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD, u stolu byl i host Oli.",
-     "Výsledky jsou z bodovací tabulky, kde jsou lahve i chody jen pod přezdívkami, takže přesné lahve (kromě Lagavulinu a Glen Scotie) neznáme. Fotky se nezachovaly."
+     "Výsledky jsou z bodovací tabulky, menu a lahve z Martinových fotek. Lagavulin a Glen Scotia byly samostatné plnění s malovanou a bílou etiketou, přesnou edici už nevíme. Na stole se objevila i lahev navíc, Whisky Essence No 02."
     ],
     "pairs": [
      {
-      "whisky": "Benrinnes",
+      "whisky": "Benrinnes 2011 Wilson & Morgan Barrel Selection",
       "wb": null,
-      "food": "Karotky",
+      "food": "Mrkvový krém se zázvorem a kokosovým mlékem",
       "foodOrig": null,
-      "img": null,
-      "imgW": null,
+      "img": "degu13_1a.jpg",
+      "imgW": "degu13_1b.jpg",
       "who": null,
       "topic": null
      },
      {
-      "whisky": "Makarena",
+      "whisky": "Mancarella 18 yo 2001 Blended Malt Sherry Butt",
       "wb": null,
-      "food": "Lasagne",
+      "food": "Lasagne bolognese",
       "foodOrig": null,
-      "img": null,
-      "imgW": null,
+      "img": "degu13_2a.jpg",
+      "imgW": "degu13_2b.jpg",
       "who": null,
       "topic": null
      },
      {
-      "whisky": "Glenturret",
+      "whisky": "Glenturret Eye for Spirits III Sherry Butt Single Cask",
       "wb": null,
-      "food": "Stroganov",
+      "food": "Kuřecí Stroganov se spätzle",
       "foodOrig": null,
-      "img": null,
-      "imgW": null,
+      "img": "degu13_3a.jpg",
+      "imgW": "degu13_3b.jpg",
       "who": null,
       "topic": null
      },
      {
       "whisky": "Lagavulin",
       "wb": null,
-      "food": "Steak",
+      "food": "Bistecca fiorentina s périgordskou omáčkou",
       "foodOrig": null,
-      "img": null,
-      "imgW": null,
+      "img": "degu13_4a.jpg",
+      "imgW": "degu13_4b.jpg",
       "who": null,
       "topic": null
      },
      {
-      "whisky": "Glen Scotia",
+      "whisky": "Glen Scotia Single Cask",
       "wb": null,
-      "food": "Mars",
+      "food": "Smažená tyčinka Mars s vanilkovou zmrzlinou a amarenou",
       "foodOrig": null,
-      "img": null,
-      "imgW": null,
+      "img": "degu13_5a.jpg",
+      "imgW": "degu13_5b.jpg",
       "who": null,
       "topic": null
      }
@@ -3286,7 +3286,7 @@
       "name": "Výsledky whisky",
       "cols": [
        "Benrinnes",
-       "Makarena",
+       "Mancarella",
        "Glenturret",
        "Lagavulin",
        "Glen Scotia"
@@ -3402,10 +3402,10 @@
       "unit": null,
       "name": "Výsledky jídlo",
       "cols": [
-       "Karotky",
+       "Mrkvový krém",
        "Lasagne",
        "Stroganov",
-       "Steak",
+       "Bistecca",
        "Mars"
       ],
       "total": [
@@ -3633,9 +3633,16 @@
       ]
      }
     ],
-    "photos": [],
+    "photos": [
+     "degu13_photo1.jpg",
+     "degu13_photo2.jpg",
+     "degu13_photo3.jpg",
+     "degu13_photo4.jpg",
+     "degu13_photo5.jpg",
+     "degu13_photo6.jpg"
+    ],
     "recipes": [],
-    "group": null,
+    "group": "degu13people.jpg",
     "lite": false,
     "came": null
    },

@@ -243,7 +243,7 @@ HK_LATER = [
     (12, '25. 11. 2022', ['Dvanáctý večer, znovu v salamově kuchyni. Lahve se tentokrát nominovaly z nabídky whiskysite.nl, každý navrhl až tři, pak se tajně hlasovalo a vítězné lahve salam15 koupil za společné peníze. Kuchař zůstal u párování: pět lahví, pět chodů a bodování všeho.',
                           'Starý web už tenhle večer nezapsal, menu a výsledky jsou z hlasovacích tabulek a fotky z Martinova telefonu. Na stole se objevily i lahve navíc, třeba Springbank plněný ručně přímo v palírně, německé ElsBurny a Heartgow nebo Duncan Taylor.'], None),
     (13, '24. 11. 2023', ['Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD, u stolu byl i host Oli.',
-                          'Výsledky jsou z bodovací tabulky, kde jsou lahve i chody jen pod přezdívkami, takže přesné lahve (kromě Lagavulinu a Glen Scotie) neznáme. Fotky se nezachovaly.'], None),
+                          'Výsledky jsou z bodovací tabulky, menu a lahve z Martinových fotek. Lagavulin a Glen Scotia byly samostatné plnění s malovanou a bílou etiketou, přesnou edici už nevíme. Na stole se objevila i lahev navíc, Whisky Essence No 02.'], None),
     (14, '15. 11. 2024', ['Zatím poslední hradecká degustace. Lahve se vybíraly z nabídky delicando.com: patnáct nominací, tajné hlasování a nákup vítězů, jak bylo zvykem. Nethar tentokrát vynechal.',
                           'Které lahve vyhrály, menu, výsledky ani fotky se nezachovaly.'], ['nidan', 'zombice', 'Jerry1', 'josé', 'LukeD', 'salam15']),
 ]
@@ -288,11 +288,15 @@ def hk12_full(e):
 # 13th evening: results sheet from Martin (vysledky.xlsx). Martin: higher = better there, so scores are
 # flipped (6 - x) to the usual 1 = best. "Jirka" is unknown, Oli was a guest. Course order as in the sheet.
 HK13_RATERS = ['Nethar', 'Oli (host)', 'Jirka', 'nidan', 'zombice', 'josé', 'LukeD', 'Jerry1', 'salam15']
-HK13_PAIRS = [('Benrinnes', 'Karotky'), ('Makarena', 'Lasagne'), ('Glenturret', 'Stroganov'), ('Lagavulin', 'Steak'), ('Glen Scotia', 'Mars')]
+HK13_PAIRS = [('Benrinnes 2011 Wilson & Morgan Barrel Selection', 'Mrkvový krém se zázvorem a kokosovým mlékem'),
+              ('Mancarella 18 yo 2001 Blended Malt Sherry Butt', 'Lasagne bolognese'),
+              ('Glenturret Eye for Spirits III Sherry Butt Single Cask', 'Kuřecí Stroganov se spätzle'),
+              ('Lagavulin', 'Bistecca fiorentina s périgordskou omáčkou'),
+              ('Glen Scotia Single Cask', 'Smažená tyčinka Mars s vanilkovou zmrzlinou a amarenou')]  # names from Martin's photos of menu and bottles
 HK13_TABLES = [
-    ('Výsledky whisky', ['Benrinnes', 'Makarena', 'Glenturret', 'Lagavulin', 'Glen Scotia'],
+    ('Výsledky whisky', ['Benrinnes', 'Mancarella', 'Glenturret', 'Lagavulin', 'Glen Scotia'],
      [[5, 5, 5, 5, 5, 3, 5, 4, 5], [4, 2, 3, 4, 1, 1, 2, 3, 4], [1, 4, 1, 3, 2, 4, 3, 2, 2], [2, 3, 2, 1, 4, 5, 1, 1, 1], [3, 1, 4, 2, 3, 2, 4, 5, 3]]),
-    ('Výsledky jídlo', ['Karotky', 'Lasagne', 'Stroganov', 'Steak', 'Mars'],
+    ('Výsledky jídlo', ['Mrkvový krém', 'Lasagne', 'Stroganov', 'Bistecca', 'Mars'],
      [[4, 5, 3, 5, 4, 4, 4, 4, 5], [2, 1, 2, 4, 1, 2, 1, 2, 2], [5, 4, 4, 3, 3, 1, 3, 3, 4], [1, 2, 1, 2, 2, 5, 2, 1, 1], [3, 3, 5, 1, 5, 3, 5, 5, 3]]),
     ('Výsledky kombinace', ['Benkarot', 'Makasagne', 'Glenanov', 'Lagasteak', 'ScoMars'],
      [[3, 5, 2, 5, 4, 2, 2, 4, 2], [5, 1, 4, 4, 3, 4, 5, 2, 2], [4, 4, 5, 2, 5, 1, 4, 3, 5], [2, 2, 1, 1, 2, 3, 3, 1, 1], [1, 3, 3, 3, 1, 5, 1, 5, 3]]),
@@ -313,7 +317,10 @@ def hk_tables(raters, tables, flip=False):
 
 
 def hk13_full(e):
-    e['pairs'] = [{'whisky': w, 'wb': None, 'food': f, 'foodOrig': None, 'img': None, 'imgW': None, 'who': None} for w, f in HK13_PAIRS]
+    e['pairs'] = [{'whisky': w, 'wb': None, 'food': f, 'foodOrig': None, 'img': f'degu13_{i}a.jpg', 'imgW': f'degu13_{i}b.jpg', 'who': None}
+                  for i, (w, f) in enumerate(HK13_PAIRS, 1)]
+    e['group'] = 'degu13people.jpg'
+    e['photos'] = [f'degu13_photo{i}.jpg' for i in range(1, 7)]
     e['tables'] = hk_tables(HK13_RATERS, HK13_TABLES, flip=True)
     e['lite'] = False
 
