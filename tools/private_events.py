@@ -256,7 +256,7 @@ HK12_PAIRS = [  # course order: whisky, WhiskyBase id, nominated by, dish
     ('Bunnahabhain Abhainn Araig Fèis Ìle 2022', 203498, 'josé', 'California rolls'),
     ('Ardlair 11 yo Reserve Casks #8 SMOS', 215490, 'salam15', 'Batátový krém s krevetami'),
     ('Invergordon 1995 Hart Brothers', 191377, 'nidan', 'Filetovaná pražma s béarnskou omáčkou a grilovanými bramborami'),
-    ('Blended Malt 18 yo 2001 The Whisky Trail', 192630, 'salam15', 'Vepřové sauté po pyrenejsku'),
+    ('Blended Malt 18 yo 2001 The Whisky Trail', 192630, 'salam15', 'Vepřové sauté po pyrenejském způsobu'),
     ('Highland Park 15 yo Viking Heart', 192350, 'nidan', 'Tiramisu'),
 ]
 HK12_TABLES = [  # name, column labels (course order), per-column scores by rater
