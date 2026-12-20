@@ -2850,7 +2850,7 @@
     "date": "25. 11. 2022",
     "text": [
      "Dvanáctý večer, znovu v salamově kuchyni. Lahve se tentokrát nominovaly z nabídky whiskysite.nl, každý navrhl až tři, pak se tajně hlasovalo a vítězné lahve salam15 koupil za společné peníze. Kuchař zůstal u párování: pět lahví, pět chodů a bodování všeho.",
-     "Starý web už tenhle večer nezapsal, menu i výsledky jsou z hlasovacích tabulek. Fotky se nezachovaly."
+     "Starý web už tenhle večer nezapsal, menu a výsledky jsou z hlasovacích tabulek a fotky z Martinova telefonu. Na stole se objevily i lahve navíc, třeba Springbank plněný ručně přímo v palírně, německé ElsBurny a Heartgow nebo Duncan Taylor."
     ],
     "pairs": [
      {
@@ -2858,7 +2858,7 @@
       "wb": 203498,
       "food": "California rolls",
       "foodOrig": null,
-      "img": null,
+      "img": "degu12_1a.jpg",
       "imgW": null,
       "who": "josé",
       "nom": true,
@@ -2867,9 +2867,9 @@
      {
       "whisky": "Ardlair 11 yo Reserve Casks #8 SMOS",
       "wb": 215490,
-      "food": "Krém z batátů s pečenými langustýnami",
+      "food": "Batátový krém s krevetami",
       "foodOrig": null,
-      "img": null,
+      "img": "degu12_2a.jpg",
       "imgW": null,
       "who": "salam15",
       "nom": true,
@@ -2878,9 +2878,9 @@
      {
       "whisky": "Invergordon 1995 Hart Brothers",
       "wb": 191377,
-      "food": "Filetovaná pražma se sauce béarnaise a grilovanými bramborami",
+      "food": "Filetovaná pražma s béarnskou omáčkou a grilovanými bramborami",
       "foodOrig": null,
-      "img": null,
+      "img": "degu12_3a.jpg",
       "imgW": null,
       "who": "nidan",
       "nom": true,
@@ -2889,9 +2889,9 @@
      {
       "whisky": "Blended Malt 18 yo 2001 The Whisky Trail",
       "wb": 192630,
-      "food": "Sauté de porc",
+      "food": "Vepřové sauté po pyrenejsku",
       "foodOrig": null,
-      "img": null,
+      "img": "degu12_4a.jpg",
       "imgW": null,
       "who": "salam15",
       "nom": true,
@@ -2902,7 +2902,7 @@
       "wb": 192350,
       "food": "Tiramisu",
       "foodOrig": null,
-      "img": null,
+      "img": "degu12_5a.jpg",
       "imgW": null,
       "who": "nidan",
       "nom": true,
@@ -3012,9 +3012,9 @@
       "name": "Výsledky jídlo",
       "cols": [
        "California rolls",
-       "Batáty s langustýnami",
+       "Batátový krém",
        "Pražma",
-       "Sauté de porc",
+       "Vepřové sauté",
        "Tiramisu"
       ],
       "total": [
@@ -3109,7 +3109,7 @@
       "name": "Výsledky kombinace",
       "cols": [
        "Bunnarolls",
-       "Ardlangustýny",
+       "Ardlairový krém",
        "Invergražma",
        "Blended sauté",
        "Tiramisu Park"
@@ -3202,9 +3202,21 @@
       ]
      }
     ],
-    "photos": [],
+    "photos": [
+     "degu12_photo1.jpg",
+     "degu12_photo2.jpg",
+     "degu12_photo3.jpg",
+     "degu12_photo6.jpg",
+     "degu12_photo7.jpg",
+     "degu12_photo4.jpg",
+     "degu12_photo5.jpg",
+     "degu12_photo8.jpg",
+     "degu12_photo9.jpg",
+     "degu12_photo10.jpg",
+     "degu12_photo11.jpg"
+    ],
     "recipes": [],
-    "group": null,
+    "group": "degu12people.jpg",
     "lite": false,
     "came": null
    },

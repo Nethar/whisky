@@ -241,7 +241,7 @@ BR_WHO = {10: {'Glendronach 1996': 'Hunter', 'Slyrs Oloroso Faß': 'Hunter', 'Tu
 # were chosen, who came) are known, from the members' organising threads; no thread text is published.
 HK_LATER = [
     (12, '25. 11. 2022', ['Dvanáctý večer, znovu v salamově kuchyni. Lahve se tentokrát nominovaly z nabídky whiskysite.nl, každý navrhl až tři, pak se tajně hlasovalo a vítězné lahve salam15 koupil za společné peníze. Kuchař zůstal u párování: pět lahví, pět chodů a bodování všeho.',
-                          'Starý web už tenhle večer nezapsal, menu i výsledky jsou z hlasovacích tabulek. Fotky se nezachovaly.'], None),
+                          'Starý web už tenhle večer nezapsal, menu a výsledky jsou z hlasovacích tabulek a fotky z Martinova telefonu. Na stole se objevily i lahve navíc, třeba Springbank plněný ručně přímo v palírně, německé ElsBurny a Heartgow nebo Duncan Taylor.'], None),
     (13, '24. 11. 2023', ['Třináctý večer, opět u salama a opět s nominacemi a tajným hlasováním. Karel tentokrát chyběl a poprvé místo něj dorazil LukeD, u stolu byl i host Oli.',
                           'Výsledky jsou z bodovací tabulky, kde jsou lahve i chody jen pod přezdívkami, takže přesné lahve (kromě Lagavulinu a Glen Scotie) neznáme. Fotky se nezachovaly.'], None),
     (14, '15. 11. 2024', ['Zatím poslední hradecká degustace. Lahve se vybíraly z nabídky delicando.com: patnáct nominací, tajné hlasování a nákup vítězů, jak bylo zvykem. Nethar tentokrát vynechal.',
@@ -254,24 +254,26 @@ HK_LATER = [
 HK12_RATERS = ['Nethar', 'josé', 'salam15', 'Jarek', 'Karel', 'nidan', 'Petr']
 HK12_PAIRS = [  # course order: whisky, WhiskyBase id, nominated by, dish
     ('Bunnahabhain Abhainn Araig Fèis Ìle 2022', 203498, 'josé', 'California rolls'),
-    ('Ardlair 11 yo Reserve Casks #8 SMOS', 215490, 'salam15', 'Krém z batátů s pečenými langustýnami'),
-    ('Invergordon 1995 Hart Brothers', 191377, 'nidan', 'Filetovaná pražma se sauce béarnaise a grilovanými bramborami'),
-    ('Blended Malt 18 yo 2001 The Whisky Trail', 192630, 'salam15', 'Sauté de porc'),
+    ('Ardlair 11 yo Reserve Casks #8 SMOS', 215490, 'salam15', 'Batátový krém s krevetami'),
+    ('Invergordon 1995 Hart Brothers', 191377, 'nidan', 'Filetovaná pražma s béarnskou omáčkou a grilovanými bramborami'),
+    ('Blended Malt 18 yo 2001 The Whisky Trail', 192630, 'salam15', 'Vepřové sauté po pyrenejsku'),
     ('Highland Park 15 yo Viking Heart', 192350, 'nidan', 'Tiramisu'),
 ]
 HK12_TABLES = [  # name, column labels (course order), per-column scores by rater
     ('Výsledky whisky', ['Bunnahabhain', 'Ardlair', 'Invergordon', 'Blended Malt 18', 'Highland Park'],
      [[3, 1, 5, 2, 1, 5, 1], [5, 5, 2, 1, 4, 4, 2], [2, 3, 4, 3, 3, 1, 3], [4, 2, 1, 5, 2, 2, 5], [1, 4, 3, 4, 5, 3, 4]]),
-    ('Výsledky jídlo', ['California rolls', 'Batáty s langustýnami', 'Pražma', 'Sauté de porc', 'Tiramisu'],
+    ('Výsledky jídlo', ['California rolls', 'Batátový krém', 'Pražma', 'Vepřové sauté', 'Tiramisu'],
      [[5, 1, 1, 2, 5, 4, 3], [2, 3, 5, 5, 4, 5, 4], [1, 5, 4, 1, 1, 3, 2], [3, 2, 3, 3, 2, 2, 5], [4, 4, 2, 4, 3, 1, 1]]),
-    ('Výsledky kombinace', ['Bunnarolls', 'Ardlangustýny', 'Invergražma', 'Blended sauté', 'Tiramisu Park'],
+    ('Výsledky kombinace', ['Bunnarolls', 'Ardlairový krém', 'Invergražma', 'Blended sauté', 'Tiramisu Park'],
      [[2, 2, 2, 3, 2, 4, 3], [4, 5, 4, 5, 4, 5, 4], [3, 3, 3, 1, 5, 2, 1], [5, 4, 5, 4, 3, 1, 5], [1, 1, 1, 2, 1, 3, 2]]),
 ]
 
 
 def hk12_full(e):
-    e['pairs'] = [{'whisky': w, 'wb': wb, 'food': f, 'foodOrig': None, 'img': None, 'imgW': None, 'who': who, 'nom': True}
-                  for w, wb, who, f in HK12_PAIRS]
+    e['pairs'] = [{'whisky': w, 'wb': wb, 'food': f, 'foodOrig': None, 'img': f'degu12_{i}a.jpg', 'imgW': None,
+                   'who': who, 'nom': True} for i, (w, wb, who, f) in enumerate(HK12_PAIRS, 1)]
+    e['group'] = 'degu12people.jpg'  # photos sent by Martin
+    e['photos'] = [f'degu12_photo{i}.jpg' for i in (1, 2, 3, 6, 7, 4, 5, 8, 9, 10, 11)]
     e['tables'] = []
     for name, cols, colv in HK12_TABLES:
         tot = [float(sum(c)) for c in colv]
